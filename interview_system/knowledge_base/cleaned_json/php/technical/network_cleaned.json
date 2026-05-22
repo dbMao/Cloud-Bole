@@ -1,0 +1,200 @@
+[
+  {
+    "id": "PHP-T-055",
+    "role": "php",
+    "type": "technical",
+    "topic": "network",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "http_https",
+      "network",
+      "php",
+      "technical",
+      "tls"
+    ],
+    "question": "HTTP 和 HTTPS 的核心区别是什么？",
+    "key_points": [
+      "明文与加密传输",
+      "证书体系",
+      "安全价值"
+    ],
+    "answer": "先讲结论：HTTP 默认是明文传输，HTTPS 在 HTTP 之下增加了 TLS，提供加密、完整性校验和服务端身份校验。\n\n在工程里，对登录、支付、后台接口和任何包含敏感信息的场景，HTTPS 基本都是默认要求。\n\n容易踩坑的是 如果只回答“HTTPS 更安全”，最好再补一句它具体解决了窃听、篡改和伪装问题。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "TLS 只解决加密，不解决业务权限，对吗？",
+      "为什么证书校验失败时浏览器会报警？"
+    ],
+    "related_knowledge": [
+      "HTTPS",
+      "TLS",
+      "证书"
+    ],
+    "original_md_path": "question_bank/php/01_technical/network/PHP-T-055.md",
+    "embedding_text": "HTTP 和 HTTPS 的核心区别是什么？\n\n明文与加密传输\n证书体系\n安全价值\n\n先讲结论：HTTP 默认是明文传输，HTTPS 在 HTTP 之下增加了 TLS，提供加密、完整性校验和服务端身份校验。\n\n在工程里，对登录、支付、后台接口和任何包含敏感信息的场景，HTTPS 基本都是默认要求。\n\n容易踩坑的是 如果只回答“HTTPS 更安全”，最好再补一句它具体解决了窃听、篡改和伪装问题。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\nTLS 只解决加密，不解决业务权限，对吗？\n为什么证书校验失败时浏览器会报警？"
+  },
+  {
+    "id": "PHP-T-056",
+    "role": "php",
+    "type": "technical",
+    "topic": "network",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "auth",
+      "jwt",
+      "network",
+      "php",
+      "technical"
+    ],
+    "question": "Session、Token、JWT 分别适合什么认证场景？",
+    "key_points": [
+      "认证方式对比",
+      "有状态与无状态",
+      "服务端协作"
+    ],
+    "answer": "先讲结论：Session 更偏服务端有状态会话，Token 是更宽泛的令牌概念，JWT 则是一种自包含声明的 Token 格式。\n\n在工程里，单体后台系统常用 Session，多服务接口和移动端更常见 Token/JWT，但具体选型还要看注销、续期、风控和权限变更需求。\n\n容易踩坑的是 误区是把 JWT 当成“天然更高级”的方案，实际上它也会带来撤销困难和载荷膨胀等问题。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "JWT 为什么在强制下线场景里比较麻烦？",
+      "Session 在多节点下通常怎么共享？"
+    ],
+    "related_knowledge": [
+      "Session",
+      "Token",
+      "JWT"
+    ],
+    "original_md_path": "question_bank/php/01_technical/network/PHP-T-056.md",
+    "embedding_text": "Session、Token、JWT 分别适合什么认证场景？\n\n认证方式对比\n有状态与无状态\n服务端协作\n\n先讲结论：Session 更偏服务端有状态会话，Token 是更宽泛的令牌概念，JWT 则是一种自包含声明的 Token 格式。\n\n在工程里，单体后台系统常用 Session，多服务接口和移动端更常见 Token/JWT，但具体选型还要看注销、续期、风控和权限变更需求。\n\n容易踩坑的是 误区是把 JWT 当成“天然更高级”的方案，实际上它也会带来撤销困难和载荷膨胀等问题。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\nJWT 为什么在强制下线场景里比较麻烦？\nSession 在多节点下通常怎么共享？"
+  },
+  {
+    "id": "PHP-T-057",
+    "role": "php",
+    "type": "technical",
+    "topic": "network",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "handshake",
+      "network",
+      "php",
+      "tcp",
+      "technical"
+    ],
+    "question": "TCP 为什么要三次握手、四次挥手？",
+    "key_points": [
+      "连接建立与关闭",
+      "可靠传输基础",
+      "状态同步"
+    ],
+    "answer": "先讲结论：三次握手的关键目的是让双方都确认收发能力和初始序列号；四次挥手则因为 TCP 连接是全双工的，两个方向的关闭通常要分别完成。\n\n在工程里，理解这一点有助于分析连接建立失败、半关闭、TIME_WAIT 和连接异常释放等网络问题。\n\n容易踩坑的是 如果只把它当成背诵题，后面一旦问到 TIME_WAIT、半连接队列就容易接不上。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么不能只两次握手？",
+      "TIME_WAIT 为什么通常出现在主动关闭方？"
+    ],
+    "related_knowledge": [
+      "TCP 三次握手",
+      "四次挥手",
+      "TIME_WAIT"
+    ],
+    "original_md_path": "question_bank/php/01_technical/network/PHP-T-057.md",
+    "embedding_text": "TCP 为什么要三次握手、四次挥手？\n\n连接建立与关闭\n可靠传输基础\n状态同步\n\n先讲结论：三次握手的关键目的是让双方都确认收发能力和初始序列号；四次挥手则因为 TCP 连接是全双工的，两个方向的关闭通常要分别完成。\n\n在工程里，理解这一点有助于分析连接建立失败、半关闭、TIME_WAIT 和连接异常释放等网络问题。\n\n容易踩坑的是 如果只把它当成背诵题，后面一旦问到 TIME_WAIT、半连接队列就容易接不上。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么不能只两次握手？\nTIME_WAIT 为什么通常出现在主动关闭方？"
+  },
+  {
+    "id": "PHP-T-058",
+    "role": "php",
+    "type": "technical",
+    "topic": "network",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "connection_pool",
+      "keepalive",
+      "network",
+      "php",
+      "technical"
+    ],
+    "question": "HTTP Keep-Alive 和连接复用为什么能提升接口性能？",
+    "key_points": [
+      "减少建连成本",
+      "长连接复用",
+      "网关性能"
+    ],
+    "answer": "先讲结论：复用连接可以减少频繁 TCP 建连和 TLS 握手带来的成本，在高并发接口和服务间调用里效果很明显。\n\n在工程里，这也是为什么 Nginx、网关、RPC 和数据库连接池都强调连接复用，因为重复建连本身就会吞掉不少延迟和资源。\n\n容易踩坑的是 但连接不是越多越好，池子过大、空闲连接过多和超时配置不合理也会带来副作用。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么连接池配置不当反而会拖慢系统？",
+      "Keep-Alive 和 HTTP/2 多路复用的关系是什么？"
+    ],
+    "related_knowledge": [
+      "Keep-Alive",
+      "连接池",
+      "TLS 握手"
+    ],
+    "original_md_path": "question_bank/php/01_technical/network/PHP-T-058.md",
+    "embedding_text": "HTTP Keep-Alive 和连接复用为什么能提升接口性能？\n\n减少建连成本\n长连接复用\n网关性能\n\n先讲结论：复用连接可以减少频繁 TCP 建连和 TLS 握手带来的成本，在高并发接口和服务间调用里效果很明显。\n\n在工程里，这也是为什么 Nginx、网关、RPC 和数据库连接池都强调连接复用，因为重复建连本身就会吞掉不少延迟和资源。\n\n容易踩坑的是 但连接不是越多越好，池子过大、空闲连接过多和超时配置不合理也会带来副作用。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么连接池配置不当反而会拖慢系统？\nKeep-Alive 和 HTTP/2 多路复用的关系是什么？"
+  },
+  {
+    "id": "PHP-T-059",
+    "role": "php",
+    "type": "technical",
+    "topic": "network",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "fastcgi",
+      "network",
+      "nginx",
+      "php",
+      "technical"
+    ],
+    "question": "Nginx 为什么经常和 PHP-FPM 配合使用？",
+    "key_points": [
+      "反向代理与应用执行",
+      "静态动态分工",
+      "FastCGI"
+    ],
+    "answer": "先讲结论：Nginx 很擅长处理高并发连接、静态资源和反向代理，PHP-FPM 负责管理 PHP worker 执行脚本，两者分工明确。\n\n在工程里，这样既能发挥 Nginx 的网络处理能力，也能通过 PHP-FPM 管理 worker 数量、超时和进程生命周期。\n\n容易踩坑的是 如果把所有问题都归因于“PHP 慢”，而忽略 Nginx 和 FPM 的分工边界，排障思路就会失真。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么 PHP 本身不直接像常驻 Web Server 那样处理所有连接？",
+      "502 在这套链路里通常意味着什么？"
+    ],
+    "related_knowledge": [
+      "Nginx",
+      "PHP-FPM",
+      "FastCGI"
+    ],
+    "original_md_path": "question_bank/php/01_technical/network/PHP-T-059.md",
+    "embedding_text": "Nginx 为什么经常和 PHP-FPM 配合使用？\n\n反向代理与应用执行\n静态动态分工\nFastCGI\n\n先讲结论：Nginx 很擅长处理高并发连接、静态资源和反向代理，PHP-FPM 负责管理 PHP worker 执行脚本，两者分工明确。\n\n在工程里，这样既能发挥 Nginx 的网络处理能力，也能通过 PHP-FPM 管理 worker 数量、超时和进程生命周期。\n\n容易踩坑的是 如果把所有问题都归因于“PHP 慢”，而忽略 Nginx 和 FPM 的分工边界，排障思路就会失真。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么 PHP 本身不直接像常驻 Web Server 那样处理所有连接？\n502 在这套链路里通常意味着什么？"
+  },
+  {
+    "id": "PHP-T-060",
+    "role": "php",
+    "type": "technical",
+    "topic": "network",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "idempotency",
+      "network",
+      "php",
+      "retry",
+      "technical"
+    ],
+    "question": "为什么高并发接口常常要额外设计幂等和重试边界？",
+    "key_points": [
+      "网络不可靠性",
+      "重复请求",
+      "业务一致性"
+    ],
+    "answer": "先讲结论：网络调用天然可能超时、重试、重复提交，所以“客户端只会发一次”通常是危险假设。\n\n在工程里，在支付、下单、退款、回调处理这类接口里，幂等设计是业务正确性的基础，而不是性能优化项。常见做法包括幂等号、状态机、去重表或唯一约束。\n\n容易踩坑的是 如果没有先定义“什么叫同一请求”，后面讨论重试和补偿通常都落不了地。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么接口超时并不代表服务端一定没执行成功？",
+      "幂等和防重是不是一回事？"
+    ],
+    "related_knowledge": [
+      "幂等",
+      "重复请求",
+      "重试边界"
+    ],
+    "original_md_path": "question_bank/php/01_technical/network/PHP-T-060.md",
+    "embedding_text": "为什么高并发接口常常要额外设计幂等和重试边界？\n\n网络不可靠性\n重复请求\n业务一致性\n\n先讲结论：网络调用天然可能超时、重试、重复提交，所以“客户端只会发一次”通常是危险假设。\n\n在工程里，在支付、下单、退款、回调处理这类接口里，幂等设计是业务正确性的基础，而不是性能优化项。常见做法包括幂等号、状态机、去重表或唯一约束。\n\n容易踩坑的是 如果没有先定义“什么叫同一请求”，后面讨论重试和补偿通常都落不了地。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么接口超时并不代表服务端一定没执行成功？\n幂等和防重是不是一回事？"
+  }
+]

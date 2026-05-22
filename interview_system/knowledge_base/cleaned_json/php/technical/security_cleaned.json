@@ -1,0 +1,203 @@
+[
+  {
+    "id": "PHP-T-061",
+    "role": "php",
+    "type": "technical",
+    "topic": "security",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "prepared_statement",
+      "security",
+      "sql_injection",
+      "technical"
+    ],
+    "question": "什么是 SQL 注入？在 PHP 项目里通常怎么防？",
+    "key_points": [
+      "输入拼接风险",
+      "参数化查询",
+      "最小权限"
+    ],
+    "answer": "先讲结论：SQL 注入的根源是把用户输入直接拼进 SQL 语句，导致攻击者能改变原本的查询含义。\n\n在工程里，在 PHP 项目里，首选方案是参数化查询或 ORM 绑定参数，其次再配合输入校验、权限最小化和日志审计。\n\n容易踩坑的是 只靠手工转义字符串并不稳，一旦某处漏掉或使用姿势不一致，就仍然有风险。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "预编译为什么比手工转义更可靠？",
+      "为什么数据库账号也要做最小权限？"
+    ],
+    "related_knowledge": [
+      "SQL 注入",
+      "预编译",
+      "最小权限"
+    ],
+    "original_md_path": "question_bank/php/01_technical/security/PHP-T-061.md",
+    "embedding_text": "什么是 SQL 注入？在 PHP 项目里通常怎么防？\n\n输入拼接风险\n参数化查询\n最小权限\n\n先讲结论：SQL 注入的根源是把用户输入直接拼进 SQL 语句，导致攻击者能改变原本的查询含义。\n\n在工程里，在 PHP 项目里，首选方案是参数化查询或 ORM 绑定参数，其次再配合输入校验、权限最小化和日志审计。\n\n容易踩坑的是 只靠手工转义字符串并不稳，一旦某处漏掉或使用姿势不一致，就仍然有风险。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n预编译为什么比手工转义更可靠？\n为什么数据库账号也要做最小权限？"
+  },
+  {
+    "id": "PHP-T-062",
+    "role": "php",
+    "type": "technical",
+    "topic": "security",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "csrf",
+      "php",
+      "security",
+      "technical",
+      "xss"
+    ],
+    "question": "XSS 和 CSRF 分别是什么？它们的防护重点有什么不同？",
+    "key_points": [
+      "前端脚本注入",
+      "跨站请求伪造",
+      "输出与请求防护"
+    ],
+    "answer": "先讲结论：XSS 的重点是恶意脚本被注入并执行，CSRF 的重点是借用户已登录状态发起伪造请求。\n\n在工程里，所以 XSS 更偏输出编码、内容过滤和 CSP，CSRF 更偏 Token、SameSite Cookie 和关键操作二次校验。\n\n容易踩坑的是 这两类问题经常被混淆，但它们的攻击路径和治理重点并不一样。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么 XSS 会进一步放大 CSRF 风险？",
+      "SameSite 对 CSRF 防护有什么帮助？"
+    ],
+    "related_knowledge": [
+      "XSS",
+      "CSRF",
+      "输出编码",
+      "SameSite"
+    ],
+    "original_md_path": "question_bank/php/01_technical/security/PHP-T-062.md",
+    "embedding_text": "XSS 和 CSRF 分别是什么？它们的防护重点有什么不同？\n\n前端脚本注入\n跨站请求伪造\n输出与请求防护\n\n先讲结论：XSS 的重点是恶意脚本被注入并执行，CSRF 的重点是借用户已登录状态发起伪造请求。\n\n在工程里，所以 XSS 更偏输出编码、内容过滤和 CSP，CSRF 更偏 Token、SameSite Cookie 和关键操作二次校验。\n\n容易踩坑的是 这两类问题经常被混淆，但它们的攻击路径和治理重点并不一样。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么 XSS 会进一步放大 CSRF 风险？\nSameSite 对 CSRF 防护有什么帮助？"
+  },
+  {
+    "id": "PHP-T-063",
+    "role": "php",
+    "type": "technical",
+    "topic": "security",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "hashing",
+      "password",
+      "php",
+      "security",
+      "technical"
+    ],
+    "question": "密码为什么不能直接做 md5 存库？PHP 里更推荐怎么处理？",
+    "key_points": [
+      "密码存储安全",
+      "慢哈希算法",
+      "框架函数"
+    ],
+    "answer": "先讲结论：密码哈希和普通摘要不是一回事。像 md5、sha1 这类通用摘要算法太快，面对撞库和暴力破解时防护能力不足。\n\n在工程里，PHP 里更推荐 `password_hash` 和 `password_verify` 这类接口，它们会结合 bcrypt 或 Argon2 这类更适合密码存储的慢哈希算法。\n\n容易踩坑的是 很多项目不是不知道哈希，而是忽略了盐值、成本参数和升级策略。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么密码哈希算法“慢”反而是优势？",
+      "旧系统从 md5 升级到新算法一般怎么迁移？"
+    ],
+    "related_knowledge": [
+      "password_hash",
+      "bcrypt",
+      "Argon2"
+    ],
+    "original_md_path": "question_bank/php/01_technical/security/PHP-T-063.md",
+    "embedding_text": "密码为什么不能直接做 md5 存库？PHP 里更推荐怎么处理？\n\n密码存储安全\n慢哈希算法\n框架函数\n\n先讲结论：密码哈希和普通摘要不是一回事。像 md5、sha1 这类通用摘要算法太快，面对撞库和暴力破解时防护能力不足。\n\n在工程里，PHP 里更推荐 `password_hash` 和 `password_verify` 这类接口，它们会结合 bcrypt 或 Argon2 这类更适合密码存储的慢哈希算法。\n\n容易踩坑的是 很多项目不是不知道哈希，而是忽略了盐值、成本参数和升级策略。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么密码哈希算法“慢”反而是优势？\n旧系统从 md5 升级到新算法一般怎么迁移？"
+  },
+  {
+    "id": "PHP-T-064",
+    "role": "php",
+    "type": "technical",
+    "topic": "security",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "file_security",
+      "php",
+      "security",
+      "technical",
+      "upload"
+    ],
+    "question": "文件上传接口为什么是高风险点？通常要做哪些防护？",
+    "key_points": [
+      "上传安全",
+      "类型校验",
+      "存储隔离"
+    ],
+    "answer": "先讲结论：文件上传会同时接触用户输入、磁盘存储和后续访问链路，所以风险不只是“能不能传上去”，还包括恶意脚本、超大文件、伪造类型和路径利用。\n\n在工程里，常见防护包括白名单校验、大小限制、重命名、独立存储目录、禁止直接执行以及必要的内容检测。\n\n容易踩坑的是 如果只根据后缀名判断文件类型，或者上传目录可以被脚本执行，风险会非常大。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么 MIME 类型和文件后缀都不能完全相信？",
+      "上传文件为什么常常要放到独立对象存储或静态域名？"
+    ],
+    "related_knowledge": [
+      "文件上传",
+      "MIME 校验",
+      "存储隔离"
+    ],
+    "original_md_path": "question_bank/php/01_technical/security/PHP-T-064.md",
+    "embedding_text": "文件上传接口为什么是高风险点？通常要做哪些防护？\n\n上传安全\n类型校验\n存储隔离\n\n先讲结论：文件上传会同时接触用户输入、磁盘存储和后续访问链路，所以风险不只是“能不能传上去”，还包括恶意脚本、超大文件、伪造类型和路径利用。\n\n在工程里，常见防护包括白名单校验、大小限制、重命名、独立存储目录、禁止直接执行以及必要的内容检测。\n\n容易踩坑的是 如果只根据后缀名判断文件类型，或者上传目录可以被脚本执行，风险会非常大。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么 MIME 类型和文件后缀都不能完全相信？\n上传文件为什么常常要放到独立对象存储或静态域名？"
+  },
+  {
+    "id": "PHP-T-065",
+    "role": "php",
+    "type": "technical",
+    "topic": "security",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "command_exec",
+      "deserialize",
+      "php",
+      "security",
+      "technical"
+    ],
+    "question": "PHP 项目里为什么要警惕反序列化、`eval` 和命令执行类风险？",
+    "key_points": [
+      "代码执行风险",
+      "反序列化攻击面",
+      "危险函数控制"
+    ],
+    "answer": "先讲结论：这类风险的共同点是：一旦把不可信输入带进了解释执行、系统命令或对象恢复过程，攻击者就可能把数据输入变成代码执行。\n\n在工程里，在老项目、插件系统、调试工具和后台运维接口里，这类问题尤其常见，因为开发者容易把“方便”放在“边界”前面。\n\n容易踩坑的是 治理时不仅要限制危险函数，更要从输入边界、权限隔离和组件设计上减少这类攻击面。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么反序列化漏洞经常和魔术方法一起出现？",
+      "命令执行类风险为什么不只是 `system()` 一个函数的问题？"
+    ],
+    "related_knowledge": [
+      "反序列化",
+      "eval",
+      "命令执行",
+      "RCE"
+    ],
+    "original_md_path": "question_bank/php/01_technical/security/PHP-T-065.md",
+    "embedding_text": "PHP 项目里为什么要警惕反序列化、`eval` 和命令执行类风险？\n\n代码执行风险\n反序列化攻击面\n危险函数控制\n\n先讲结论：这类风险的共同点是：一旦把不可信输入带进了解释执行、系统命令或对象恢复过程，攻击者就可能把数据输入变成代码执行。\n\n在工程里，在老项目、插件系统、调试工具和后台运维接口里，这类问题尤其常见，因为开发者容易把“方便”放在“边界”前面。\n\n容易踩坑的是 治理时不仅要限制危险函数，更要从输入边界、权限隔离和组件设计上减少这类攻击面。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么反序列化漏洞经常和魔术方法一起出现？\n命令执行类风险为什么不只是 `system()` 一个函数的问题？"
+  },
+  {
+    "id": "PHP-T-066",
+    "role": "php",
+    "type": "technical",
+    "topic": "security",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cookie_security",
+      "php",
+      "security",
+      "session_fixation",
+      "technical"
+    ],
+    "question": "什么是 Session Fixation？Cookie 安全属性通常应该怎么设置？",
+    "key_points": [
+      "会话固定攻击",
+      "登录态安全",
+      "Cookie 配置"
+    ],
+    "answer": "先讲结论：Session Fixation 指攻击者先让受害者使用一个已知 Session ID，再诱导其登录，从而劫持登录后的会话。\n\n在工程里，治理上通常要在登录成功后重新生成 Session ID，同时给 Cookie 配置 `HttpOnly`、`Secure`、`SameSite` 等安全属性。\n\n容易踩坑的是 如果项目只关注“能登录成功”，却不关注会话切换、注销、跨域和固定攻击，登录链路依然不安全。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么登录成功后要重建 Session ID？",
+      "`HttpOnly` 和 `Secure` 分别在防什么？"
+    ],
+    "related_knowledge": [
+      "Session Fixation",
+      "HttpOnly",
+      "Secure",
+      "SameSite"
+    ],
+    "original_md_path": "question_bank/php/01_technical/security/PHP-T-066.md",
+    "embedding_text": "什么是 Session Fixation？Cookie 安全属性通常应该怎么设置？\n\n会话固定攻击\n登录态安全\nCookie 配置\n\n先讲结论：Session Fixation 指攻击者先让受害者使用一个已知 Session ID，再诱导其登录，从而劫持登录后的会话。\n\n在工程里，治理上通常要在登录成功后重新生成 Session ID，同时给 Cookie 配置 `HttpOnly`、`Secure`、`SameSite` 等安全属性。\n\n容易踩坑的是 如果项目只关注“能登录成功”，却不关注会话切换、注销、跨域和固定攻击，登录链路依然不安全。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么登录成功后要重建 Session ID？\n`HttpOnly` 和 `Secure` 分别在防什么？"
+  }
+]

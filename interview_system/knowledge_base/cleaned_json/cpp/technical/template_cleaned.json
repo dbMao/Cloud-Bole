@@ -1,0 +1,274 @@
+[
+  {
+    "id": "CPP-T-041",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "technical",
+      "template",
+      "函数模板",
+      "泛型编程",
+      "类模板"
+    ],
+    "question": "函数模板和类模板分别解决什么问题？",
+    "key_points": [
+      "函数模板",
+      "类模板",
+      "泛型编程"
+    ],
+    "answer": "先给结论：函数模板更适合抽象一类算法或操作，类模板更适合抽象一类数据结构或对象模型。它们共同的目标都是在保持类型安全的前提下提升代码复用，而不是简单做文本替换。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "模板和宏相比最大的优势是什么？",
+      "什么时候泛型反而会让代码更难读？"
+    ],
+    "related_knowledge": [
+      "泛型编程",
+      "类型安全",
+      "代码复用"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-041.md",
+    "embedding_text": "函数模板和类模板分别解决什么问题？\n\n函数模板\n类模板\n泛型编程\n\n先给结论：函数模板更适合抽象一类算法或操作，类模板更适合抽象一类数据结构或对象模型。它们共同的目标都是在保持类型安全的前提下提升代码复用，而不是简单做文本替换。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n模板和宏相比最大的优势是什么？\n什么时候泛型反而会让代码更难读？"
+  },
+  {
+    "id": "CPP-T-042",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "technical",
+      "template",
+      "偏特化",
+      "匹配规则",
+      "模板特化"
+    ],
+    "question": "模板特化和偏特化有什么区别？",
+    "key_points": [
+      "模板特化",
+      "偏特化",
+      "匹配规则"
+    ],
+    "answer": "先给结论：全特化是为某个完全确定的模板参数组合提供专门实现，偏特化则是为一类更具体但不完全确定的参数模式提供实现。它们的价值在于让泛型代码在特殊场景下做更精准的行为选择。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么函数模板没有偏特化但可以重载？",
+      "偏特化冲突时编译器如何选择？"
+    ],
+    "related_knowledge": [
+      "模板匹配",
+      "重载",
+      "特化规则"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-042.md",
+    "embedding_text": "模板特化和偏特化有什么区别？\n\n模板特化\n偏特化\n匹配规则\n\n先给结论：全特化是为某个完全确定的模板参数组合提供专门实现，偏特化则是为一类更具体但不完全确定的参数模式提供实现。它们的价值在于让泛型代码在特殊场景下做更精准的行为选择。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么函数模板没有偏特化但可以重载？\n偏特化冲突时编译器如何选择？"
+  },
+  {
+    "id": "CPP-T-043",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "class",
+      "cpp",
+      "technical",
+      "template",
+      "typename",
+      "依赖名"
+    ],
+    "question": "typename 和 class 在模板参数里有什么区别？",
+    "key_points": [
+      "typename",
+      "class",
+      "依赖名"
+    ],
+    "answer": "先给结论：在模板参数声明位置上，typename 和 class 基本等价；但在模板内部，typename 还有一个重要职责，就是告诉编译器某个依赖名代表类型。很多模板编译错误都和这里的歧义有关。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么在依赖上下文里必须显式写 typename？",
+      "什么时候 template 关键字也需要一起出现？"
+    ],
+    "related_knowledge": [
+      "依赖名",
+      "两阶段查找",
+      "模板语法"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-043.md",
+    "embedding_text": "typename 和 class 在模板参数里有什么区别？\n\ntypename\nclass\n依赖名\n\n先给结论：在模板参数声明位置上，typename 和 class 基本等价；但在模板内部，typename 还有一个重要职责，就是告诉编译器某个依赖名代表类型。很多模板编译错误都和这里的歧义有关。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么在依赖上下文里必须显式写 typename？\n什么时候 template 关键字也需要一起出现？"
+  },
+  {
+    "id": "CPP-T-044",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "constexpr_if",
+      "cpp",
+      "technical",
+      "template",
+      "模板简化",
+      "编译期分支"
+    ],
+    "question": "constexpr if 解决了什么问题？",
+    "key_points": [
+      "constexpr if",
+      "编译期分支",
+      "模板简化"
+    ],
+    "answer": "先给结论：constexpr if 让模板代码可以在编译期根据条件选择分支，从而避免传统 SFINAE 写法过于绕。它能显著提升可读性，但前提是条件确实能在编译期求值。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "constexpr if 和运行期 if 的本质区别是什么？",
+      "它为什么能减少模板错误信息复杂度？"
+    ],
+    "related_knowledge": [
+      "编译期分支",
+      "SFINAE",
+      "常量表达式"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-044.md",
+    "embedding_text": "constexpr if 解决了什么问题？\n\nconstexpr if\n编译期分支\n模板简化\n\n先给结论：constexpr if 让模板代码可以在编译期根据条件选择分支，从而避免传统 SFINAE 写法过于绕。它能显著提升可读性，但前提是条件确实能在编译期求值。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nconstexpr if 和运行期 if 的本质区别是什么？\n它为什么能减少模板错误信息复杂度？"
+  },
+  {
+    "id": "CPP-T-045",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "technical",
+      "template",
+      "头文件实现",
+      "模板实例化",
+      "链接错误"
+    ],
+    "question": "模板实例化和链接阶段为什么会出现未定义引用问题？",
+    "key_points": [
+      "模板实例化",
+      "链接错误",
+      "头文件实现"
+    ],
+    "answer": "先给结论：模板通常要在使用点看到完整定义，因为实例化发生在编译阶段。如果你把实现放进 cpp 且没有显式实例化，就可能在链接阶段出现找不到符号的问题。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "显式实例化适合解决什么场景？",
+      "为什么很多模板代码习惯写在头文件里？"
+    ],
+    "related_knowledge": [
+      "头文件实现",
+      "显式实例化",
+      "链接阶段"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-045.md",
+    "embedding_text": "模板实例化和链接阶段为什么会出现未定义引用问题？\n\n模板实例化\n链接错误\n头文件实现\n\n先给结论：模板通常要在使用点看到完整定义，因为实例化发生在编译阶段。如果你把实现放进 cpp 且没有显式实例化，就可能在链接阶段出现找不到符号的问题。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n显式实例化适合解决什么场景？\n为什么很多模板代码习惯写在头文件里？"
+  },
+  {
+    "id": "CPP-T-046",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "technical",
+      "template",
+      "参数包",
+      "可变参数模板",
+      "展开"
+    ],
+    "question": "可变参数模板的核心思想是什么？",
+    "key_points": [
+      "可变参数模板",
+      "参数包",
+      "展开"
+    ],
+    "answer": "先给结论：可变参数模板允许模板参数和函数参数形成参数包，再通过递归、折叠表达式等方式展开处理。它的价值不只是‘参数个数不固定’，更在于可以在编译期把一类模式统一表达出来。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "参数包展开有哪些常见写法？",
+      "折叠表达式出现后哪些写法变简单了？"
+    ],
+    "related_knowledge": [
+      "参数包",
+      "折叠表达式",
+      "泛型元编程"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-046.md",
+    "embedding_text": "可变参数模板的核心思想是什么？\n\n可变参数模板\n参数包\n展开\n\n先给结论：可变参数模板允许模板参数和函数参数形成参数包，再通过递归、折叠表达式等方式展开处理。它的价值不只是‘参数个数不固定’，更在于可以在编译期把一类模式统一表达出来。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n参数包展开有哪些常见写法？\n折叠表达式出现后哪些写法变简单了？"
+  },
+  {
+    "id": "CPP-T-047",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "std::forward",
+      "technical",
+      "template",
+      "完美转发",
+      "引用折叠"
+    ],
+    "question": "完美转发和 std::forward 为什么经常让人写错？",
+    "key_points": [
+      "完美转发",
+      "std::forward",
+      "引用折叠"
+    ],
+    "answer": "先给结论：完美转发的目标是把调用方传入实参的值类别原样传给下游，但它依赖转发引用、模板推导和引用折叠共同工作。一旦场景判断错，把所有参数都 std::move 或都当左值转发，就很容易引入隐藏 bug。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么转发引用不等于右值引用？",
+      "什么时候其实不应该追求完美转发？"
+    ],
+    "related_knowledge": [
+      "引用折叠",
+      "值类别",
+      "std::move"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-047.md",
+    "embedding_text": "完美转发和 std::forward 为什么经常让人写错？\n\n完美转发\nstd::forward\n引用折叠\n\n先给结论：完美转发的目标是把调用方传入实参的值类别原样传给下游，但它依赖转发引用、模板推导和引用折叠共同工作。一旦场景判断错，把所有参数都 std::move 或都当左值转发，就很容易引入隐藏 bug。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么转发引用不等于右值引用？\n什么时候其实不应该追求完美转发？"
+  },
+  {
+    "id": "CPP-T-048",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "template",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "concepts",
+      "cpp",
+      "sfinae",
+      "technical",
+      "template",
+      "约束表达"
+    ],
+    "question": "SFINAE 和 concepts 分别解决什么问题？",
+    "key_points": [
+      "SFINAE",
+      "concepts",
+      "约束表达"
+    ],
+    "answer": "先给结论：SFINAE 允许模板在替换失败时静默退出候选集，历史上被大量用来做类型约束；concepts 则把这种约束表达得更直接、更可读，也更利于编译器给出友好错误信息。现代 C++ 更推荐优先使用 concepts。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 concepts 会改善模板错误可读性？",
+      "SFINAE 在旧项目里还会长期存在吗？"
+    ],
+    "related_knowledge": [
+      "约束表达",
+      "requires",
+      "模板可读性"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/template/CPP-T-048.md",
+    "embedding_text": "SFINAE 和 concepts 分别解决什么问题？\n\nSFINAE\nconcepts\n约束表达\n\n先给结论：SFINAE 允许模板在替换失败时静默退出候选集，历史上被大量用来做类型约束；concepts 则把这种约束表达得更直接、更可读，也更利于编译器给出友好错误信息。现代 C++ 更推荐优先使用 concepts。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 concepts 会改善模板错误可读性？\nSFINAE 在旧项目里还会长期存在吗？"
+  }
+]

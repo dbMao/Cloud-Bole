@@ -1,0 +1,192 @@
+[
+  {
+    "id": "PHP-S-021",
+    "role": "php",
+    "type": "scenario",
+    "topic": "session_auth",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "scenario",
+      "session_auth"
+    ],
+    "question": "如果应用做了多机部署，用户经常出现“刚登录又掉线”，你会怎么排查登录态问题？",
+    "key_points": [
+      "分布式会话",
+      "跨节点一致性",
+      "Cookie 配置"
+    ],
+    "answer": "我会先确认登录态到底是存 Session、Token 还是 JWT，然后看多机之间是否共享会话存储，以及负载均衡、域名、Cookie 配置是否一致。\n\n很多“随机掉线”问题其实不是鉴权代码错，而是 Session 没共享、Cookie 域或 SameSite 配置不对、回源节点切换后读不到状态。\n\n排查这类问题要把浏览器、网关和应用端都串起来看，而不是只查后端日志。",
+    "follow_ups": [
+      "为什么多节点下 Session 常常需要共享存储？",
+      "Cookie 域名配置不一致会带来什么表现？"
+    ],
+    "related_knowledge": [
+      "分布式 Session",
+      "Cookie",
+      "负载均衡"
+    ],
+    "original_md_path": "question_bank/php/03_scenario/session_auth/PHP-S-021.md",
+    "handling_framework": [
+      "先确认登录态载体和存储位置。",
+      "检查多节点是否共享会话数据。",
+      "核对 Cookie 域、路径、过期时间和 SameSite。",
+      "结合负载均衡和请求路径复现问题。",
+      "修复后验证不同节点切换下登录态是否稳定。"
+    ],
+    "embedding_text": "如果应用做了多机部署，用户经常出现“刚登录又掉线”，你会怎么排查登录态问题？\n\n分布式会话\n跨节点一致性\nCookie 配置\n\n我会先确认登录态到底是存 Session、Token 还是 JWT，然后看多机之间是否共享会话存储，以及负载均衡、域名、Cookie 配置是否一致。\n\n很多“随机掉线”问题其实不是鉴权代码错，而是 Session 没共享、Cookie 域或 SameSite 配置不对、回源节点切换后读不到状态。\n\n排查这类问题要把浏览器、网关和应用端都串起来看，而不是只查后端日志。\n\n为什么多节点下 Session 常常需要共享存储？\nCookie 域名配置不一致会带来什么表现？"
+  },
+  {
+    "id": "PHP-S-022",
+    "role": "php",
+    "type": "scenario",
+    "topic": "session_auth",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "scenario",
+      "session_auth"
+    ],
+    "question": "如果系统使用 JWT，但产品要求“用户退出登录后令牌立即失效”，你会怎么设计？",
+    "key_points": [
+      "JWT 边界",
+      "退出登录设计",
+      "状态补充"
+    ],
+    "answer": "JWT 的优势是无状态，但“立即失效”本质上又需要状态，所以这题不能只从 JWT 本身找答案。\n\n常见做法是引入黑名单、短期 access token + refresh token、版本号或服务端会话状态，把“撤销能力”补回来。\n\n设计时要明确退出登录、踢人下线、密码修改、权限变更这些动作的失效要求，因为它们对方案选择影响很大。",
+    "follow_ups": [
+      "为什么 JWT 在强制下线场景下不如 Session 直接？",
+      "黑名单方案的成本主要体现在哪？"
+    ],
+    "related_knowledge": [
+      "JWT",
+      "黑名单",
+      "refresh token"
+    ],
+    "original_md_path": "question_bank/php/03_scenario/session_auth/PHP-S-022.md",
+    "handling_framework": [
+      "先明确哪些场景要求令牌立刻失效。",
+      "为 JWT 增加服务端状态，如黑名单或版本号。",
+      "采用短 token 加 refresh token 降低风险窗口。",
+      "对退出、踢下线和权限变更分别设计失效策略。",
+      "补监控和过期清理，控制状态成本。"
+    ],
+    "embedding_text": "如果系统使用 JWT，但产品要求“用户退出登录后令牌立即失效”，你会怎么设计？\n\nJWT 边界\n退出登录设计\n状态补充\n\nJWT 的优势是无状态，但“立即失效”本质上又需要状态，所以这题不能只从 JWT 本身找答案。\n\n常见做法是引入黑名单、短期 access token + refresh token、版本号或服务端会话状态，把“撤销能力”补回来。\n\n设计时要明确退出登录、踢人下线、密码修改、权限变更这些动作的失效要求，因为它们对方案选择影响很大。\n\n为什么 JWT 在强制下线场景下不如 Session 直接？\n黑名单方案的成本主要体现在哪？"
+  },
+  {
+    "id": "PHP-S-023",
+    "role": "php",
+    "type": "scenario",
+    "topic": "session_auth",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "scenario",
+      "session_auth"
+    ],
+    "question": "如果管理员刚调整了用户角色权限，但该用户短时间内仍然能访问旧权限接口，你会怎么处理？",
+    "key_points": [
+      "权限缓存一致性",
+      "鉴权链路",
+      "角色变更生效"
+    ],
+    "answer": "我会先看权限判断是在数据库实时查、Redis 缓存查，还是 JWT 等令牌里带了权限信息。不同载体决定了变更传播方式。\n\n如果权限被缓存，就要设计失效和刷新；如果权限写在 JWT 里，就要考虑版本号、强制刷新或短 token 策略。\n\n这类问题本质上是“权限实时性”和“鉴权性能”的取舍，不是单纯代码漏判断。",
+    "follow_ups": [
+      "为什么把权限直接写进 JWT 会带来更新滞后？",
+      "权限缓存通常如何做失效？"
+    ],
+    "related_knowledge": [
+      "权限缓存",
+      "鉴权版本号",
+      "令牌刷新"
+    ],
+    "original_md_path": "question_bank/php/03_scenario/session_auth/PHP-S-023.md",
+    "handling_framework": [
+      "先确定权限数据来源和缓存层级。",
+      "识别是缓存旧、令牌旧还是网关旧。",
+      "根据方案做缓存删除、版本升级或强制刷新。",
+      "对关键权限变更可加即时失效机制。",
+      "评估实时性要求和鉴权性能成本。"
+    ],
+    "embedding_text": "如果管理员刚调整了用户角色权限，但该用户短时间内仍然能访问旧权限接口，你会怎么处理？\n\n权限缓存一致性\n鉴权链路\n角色变更生效\n\n我会先看权限判断是在数据库实时查、Redis 缓存查，还是 JWT 等令牌里带了权限信息。不同载体决定了变更传播方式。\n\n如果权限被缓存，就要设计失效和刷新；如果权限写在 JWT 里，就要考虑版本号、强制刷新或短 token 策略。\n\n这类问题本质上是“权限实时性”和“鉴权性能”的取舍，不是单纯代码漏判断。\n\n为什么把权限直接写进 JWT 会带来更新滞后？\n权限缓存通常如何做失效？"
+  },
+  {
+    "id": "PHP-S-024",
+    "role": "php",
+    "type": "scenario",
+    "topic": "session_auth",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "scenario",
+      "session_auth"
+    ],
+    "question": "如果你要重构登录流程，既要防 Session Fixation，又要防 CSRF，还要兼顾多端接入，你会怎么设计？",
+    "key_points": [
+      "登录链路安全设计",
+      "多终端兼容",
+      "会话切换"
+    ],
+    "answer": "我会先把 Web 和移动端分开看：Web 端更关注 Cookie、Session、CSRF Token 和 SameSite；移动端更常用 Token 体系，但同样要防重放、失窃和刷新链路问题。\n\n对 Session 登录，要在登录成功后重新生成 Session ID，并对关键表单和状态修改操作加 CSRF 防护；对 Token 登录，则要控制有效期、刷新策略和设备绑定。\n\n这类设计题关键不是堆名词，而是把不同终端的信任边界和攻击面说清楚。",
+    "follow_ups": [
+      "为什么登录成功后必须重建 Session ID？",
+      "移动端为什么通常不讨论传统 CSRF，但仍然有其他风险？"
+    ],
+    "related_knowledge": [
+      "Session Fixation",
+      "CSRF",
+      "多端认证"
+    ],
+    "original_md_path": "question_bank/php/03_scenario/session_auth/PHP-S-024.md",
+    "handling_framework": [
+      "先按 Web 和移动端拆开认证模式。",
+      "为 Web 端设计 Session 轮换和 CSRF 防护。",
+      "为 Token 端设计刷新、撤销和设备绑定。",
+      "统一处理登录、退出和会话过期。",
+      "补审计和风控能力。"
+    ],
+    "embedding_text": "如果你要重构登录流程，既要防 Session Fixation，又要防 CSRF，还要兼顾多端接入，你会怎么设计？\n\n登录链路安全设计\n多终端兼容\n会话切换\n\n我会先把 Web 和移动端分开看：Web 端更关注 Cookie、Session、CSRF Token 和 SameSite；移动端更常用 Token 体系，但同样要防重放、失窃和刷新链路问题。\n\n对 Session 登录，要在登录成功后重新生成 Session ID，并对关键表单和状态修改操作加 CSRF 防护；对 Token 登录，则要控制有效期、刷新策略和设备绑定。\n\n这类设计题关键不是堆名词，而是把不同终端的信任边界和攻击面说清楚。\n\n为什么登录成功后必须重建 Session ID？\n移动端为什么通常不讨论传统 CSRF，但仍然有其他风险？"
+  },
+  {
+    "id": "PHP-S-025",
+    "role": "php",
+    "type": "scenario",
+    "topic": "session_auth",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "scenario",
+      "session_auth"
+    ],
+    "question": "如果产品要求支持单点登录、单设备登录和多端并存三种模式，你会怎么设计账号会话体系？",
+    "key_points": [
+      "会话模型设计",
+      "多端策略",
+      "状态管理"
+    ],
+    "answer": "这题首先不是技术细节，而是策略问题。你要先定义 PC、Web、App 是否视为同一端，登录覆盖规则是什么，踢下线是即时还是延迟。\n\n实现上通常要引入会话记录表或令牌中心，为每次登录记录设备、端类型、签发时间和状态，再由策略决定是否覆盖旧会话。\n\n如果这些规则不先说清楚，后面的 Token 或 Session 设计都会变成临时拼凑。",
+    "follow_ups": [
+      "单设备登录和多端并存冲突时，通常怎么定优先级？",
+      "会话中心为什么比纯无状态 JWT 更适合复杂登录策略？"
+    ],
+    "related_knowledge": [
+      "单点登录",
+      "会话中心",
+      "设备管理"
+    ],
+    "original_md_path": "question_bank/php/03_scenario/session_auth/PHP-S-025.md",
+    "handling_framework": [
+      "先定义端类型、会话覆盖规则和失效时机。",
+      "建立服务端会话记录，支撑查询和撤销。",
+      "对不同模式分别设计登录冲突处理。",
+      "提供踢下线和状态同步机制。",
+      "补审计与风控，跟踪设备和异常登录。"
+    ],
+    "embedding_text": "如果产品要求支持单点登录、单设备登录和多端并存三种模式，你会怎么设计账号会话体系？\n\n会话模型设计\n多端策略\n状态管理\n\n这题首先不是技术细节，而是策略问题。你要先定义 PC、Web、App 是否视为同一端，登录覆盖规则是什么，踢下线是即时还是延迟。\n\n实现上通常要引入会话记录表或令牌中心，为每次登录记录设备、端类型、签发时间和状态，再由策略决定是否覆盖旧会话。\n\n如果这些规则不先说清楚，后面的 Token 或 Session 设计都会变成临时拼凑。\n\n单设备登录和多端并存冲突时，通常怎么定优先级？\n会话中心为什么比纯无状态 JWT 更适合复杂登录策略？"
+  }
+]

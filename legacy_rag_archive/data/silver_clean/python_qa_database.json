@@ -1,0 +1,2557 @@
+[
+  {
+    "question": "为什么学习 Python",
+    "standard_answer": "Python 语言简单易懂，上手门槛低，同时随着人工智能风潮的兴起，Python 变得越来越流行，具备广泛的应用场景和良好的发展前景。",
+    "tags": [
+      "Python",
+      "学习动机",
+      "技术趋势"
+    ]
+  },
+  {
+    "question": "编译型语言和解释型语言有什么区别？Java的运行机制有什么特殊之处？",
+    "standard_answer": "1. 编译型语言：会将完整的源代码一次性编译为对应平台的二进制可执行程序，编译完成后可直接运行，修改源代码后需重新编译才能生效，典型代表包括C、C++。2. 解释型语言：无需提前进行整体编译，在运行时逐行翻译源代码并立即执行，不会生成独立的可执行文件，典型代表包括Python。3. Java的特殊情况：Java属于混合型编程语言，首先会将.java格式的源代码编译为平台无关的字节码文件（.class），而非直接编译为机器码，后续通过Java虚拟机（JVM）对字节码进行解释执行，现代JVM还会结合即时编译技术优化执行效率。",
+    "tags": [
+      "编译型语言",
+      "解释型语言",
+      "Java",
+      "程序运行机制"
+    ]
+  },
+  {
+    "question": "简述下 Python 中的字符串、列表、元组和字典",
+    "standard_answer": "1. 字符串（str）：是由单引号、双引号或三引号包裹的不可变文本序列，是Python中常用的文本数据类型，支持拼接、切片、格式化等操作。\n2. 列表（list）：是可变的有序序列集合，使用方括号`[]`定义，支持新增、删除、修改元素等操作，可存储任意类型的数据。\n3. 元组（tuple）：是不可变的有序序列集合，通常使用圆括号`()`定义，元素无法被修改，常用于存储不可变的数据集合。\n4. 字典（dict）：是无序的键值对（key-value）集合，使用花括号`{}`定义，键（key）必须为不可变类型且唯一，可通过键快速检索对应的值（value）。\n5. 集合（set）：是无序且元素唯一的集合，用于存储不重复的数据，支持交、并、差等集合运算。",
+    "tags": [
+      "Python",
+      "基础数据类型",
+      "字符串",
+      "列表",
+      "元组",
+      "字典",
+      "集合"
+    ]
+  },
+  {
+    "question": "请简述Python中字符串、列表、字典的常用内置方法，并给出示例说明",
+    "standard_answer": "1. 字符串常用方法：\n- 切片：通过`mystr[start:end]`提取子字符串，示例：`'luobodazahui'[1:3]` 结果为 `'uo'`\n- format()：格式化字符串，使用占位符插入变量，示例：`\"welcome to luobodazahui, dear {name}\".format(name=\"baby\")` 输出 `'welcome to luobodazahui, dear baby'`\n- join(iterable)：使用指定分隔符连接可迭代对象中的元素生成新字符串，示例：`'-'.join(['luo', 'bo', 'da', 'za', 'hui'])` 输出 `'luo-bo-da-za-hui'`\n- replace(old, new, count)：将字符串中`old`子串替换为`new`，可指定替换次数`count`，示例：`'luobodazahui-haha'.replace('haha', 'good')` 输出 `'luobodazahui-good'`\n- split(sep=None, maxsplit=-1)：按指定分隔符切割字符串为列表，默认按空白字符切割，示例：`'luobo,dazahui good'.split()` → `['luobo,dazahui', 'good']`，`'luobo,dazahui good'.split('h')` → `['luobo,daza', 'ui good']`，`'luobo,dazahui good'.split(',')` → `['luobo', 'dazahui good']`\n2. 列表常用方法：\n- 切片：同字符串切片规则，示例：`[1,2,3][1:3]` → `[2,3]`\n- append(obj)：向列表末尾添加单个元素，示例：`mylist1 = [1,2]; mylist1.append([3,4])` 结果为 `[1,2,[3,4]]`\n- extend(iterable)：向列表末尾添加可迭代对象的所有元素，示例：`mylist3 = [1,2]; mylist3.extend([3,4])` 结果为 `[1,2,3,4]`\n- del list[index]：根据下标删除列表元素，示例：`mylist4 = ['a','b','c','d']; del mylist4[0]` 结果为 `['b','c','d']`\n- pop(index=-1)：删除并返回指定下标的元素，默认删除最后一个元素，示例：`mylist4.pop()` 后结果为 `['b','c']`\n- remove(value)：删除列表中第一个匹配的指定值元素，示例：`mylist4.remove('c')` 后结果为 `['b']`\n- sort(reverse=False)：对列表进行原地排序，默认升序，`reverse=True` 时为降序，示例：`mylist5 = [1,5,2,3,4]; mylist5.sort()` 结果为 `[1,2,3,4,5]`\n- reverse()：将列表原地逆置，示例：`mylist5.reverse()` 结果为 `[5,4,3,2,1]`\n3. 字典常用方法：\n- clear()：清空字典所有元素，示例：`dict1 = {'key1':1, 'key2':2}; dict1.clear()` 结果为 `{}`\n- pop(key, default=None)：删除并返回指定键对应的值，示例：`dict1 = {'key1':1, 'key2':2}; dict1.pop('key1')` 返回 `1`，字典剩余 `{'key2':2}`\n- 遍历操作：通过`keys()`获取所有键、`values()`获取所有值、`items()`获取所有键值对，示例：`dict2 = {'key1':1, 'key2':2}`，`list(dict2.keys())` → `['key1', 'key2']`，`list(dict2.values())` → `[1,2]`，`list(dict2.items())` → `[('key1',1), ('key2',2)]`\n- fromkeys(iterable, value=None)：创建新字典，以可迭代对象元素作为键，`value` 作为所有键的初始值，示例：`keys = ['zhangfei', 'guanyu', 'liubei', 'zhaoyun']; dict.fromkeys(keys,0)` 结果为 `{'zhangfei':0, 'guanyu':0, 'liubei':0, 'zhaoyun':0}`",
+    "tags": [
+      "Python",
+      "内置方法",
+      "字符串",
+      "列表",
+      "字典",
+      "面试题"
+    ]
+  },
+  {
+    "question": "简述 Python 中的字符串编码",
+    "standard_answer": "1. 字符编码的背景：早期计算机使用8位字节，最大整数值为255。早期的ASCII编码仅覆盖英文字母、数字和有限的符号，无法满足中文等非英语语言的需求。Unicode应运而生，旨在将所有语言统一到单一编码系统中，以消除乱码问题。UTF-8作为Unicode标准下的可变长度编码，常用于存储和传输，以优化存储空间。\n2. Python特定操作：\n - Python 3将Unicode作为其`str`字符串类型的原生编码。\n - 使用`encode()`方法可以将Unicode字符串转换为指定编码的bytes对象，例如`\"中文\".encode('utf-8')`返回`b'\\xe4\\xb8\\xad\\xe6\\x96\\x87'`。\n - 使用`decode()`方法可以通过匹配的编码将bytes对象转换回Unicode字符串，例如`b'\\xe4\\xb8\\xad\\xe6\\x96\\x87'.decode('utf-8')`返回`'中文'`。",
+    "tags": [
+      "Python",
+      "Character Encoding",
+      "Unicode",
+      "UTF-8",
+      "encode()",
+      "decode()"
+    ]
+  },
+  {
+    "question": "如何用一行Python代码实现数值交换？",
+    "standard_answer": "可以通过Python的元组解包语法实现：`a, b = b, a`。以初始值`a=1`、`b=2`为例，执行该语句后，a的值变为2，b的值变为1，打印两个变量将输出`2 1`。",
+    "tags": [
+      "Python",
+      "变量交换",
+      "元组解包"
+    ]
+  },
+  {
+    "question": "Python中的`is`运算符和`==`比较运算符有什么区别？",
+    "standard_answer": "`==` 运算符用于检查两个对象的值（内容）是否匹配。`is` 运算符用于检查两个对象是否引用完全相同的内存位置（即相同的对象标识，可通过内置函数`id()`验证）。例如：当`c = d = [1,2]`且`e = [1,2]`时，`c is d`返回`True`，因为它们共享同一个列表对象，`c is e`返回`False`，因为它们是独立的列表对象，而`c == d`和`c == e`均返回`True`，因为它们的值完全一致。",
+    "tags": [
+      "python",
+      "comparison-operators",
+      "object-identity",
+      "value-comparison"
+    ]
+  },
+  {
+    "question": "Python函数中的主要参数类型有哪些，并分别解释每种类型？",
+    "standard_answer": "Python函数共有四种核心参数类型：1. 位置参数：按照函数定义的参数顺序传入的实参，其绑定关系完全取决于位置，除非显式使用关键字参数，否则不能随意调整顺序。2. 默认参数：在函数定义中声明了预设默认值的参数。如果在函数调用时未为该参数传入实参，则会使用默认值。请注意，默认参数必须放在函数签名中的所有非默认参数之后。3. 可变位置参数（记为`*args`）：以单个星号`*`作为前缀，该语法会将固定参数之外的所有额外位置参数收集到一个元组中，允许函数接收任意数量的位置参数。4. 可变关键字参数（记为`**kwargs`）：以两个星号`**`作为前缀，该语法会将所有额外的关键字参数（以`key=value`形式传入的参数）收集到一个字典中，使函数能够支持任意数量的命名附加参数。",
+    "tags": [
+      "Python",
+      "Function Parameters",
+      "Technical Interview"
+    ]
+  },
+  {
+    "question": "Python函数定义中的`*args`和`**kwargs`有什么用途和工作机制？",
+    "standard_answer": "`*args`和`**kwargs`允许Python函数接收可变数量的参数：1. `*args`会将所有未匹配的位置参数收集到一个元组中，将多个位置输入打包在一起。2. `**kwargs`会将所有未匹配的关键字参数收集到一个字典中，以参数名作为键，传入的值作为字典的值。示例代码及其输出：\n```python\ndef test(*args, **kwargs):\n if args:\n print(\"arg:\", args)\n if kwargs:\n print(\"kwarg:\", kwargs)\ntest('ni', 'hao', key='world')\n```\n输出为：\n```\narg: ('ni', 'hao')\nkwarg: {'key': 'world'}\n```\n这表明`*args`会将位置参数转换为元组，而`**kwargs`会将关键字参数转换为字典。",
+    "tags": [
+      "Python",
+      "Function Arguments",
+      "*args",
+      "**kwargs"
+    ]
+  },
+  {
+    "question": "用一行Python代码实现1到100的求和",
+    "standard_answer": "可以通过Python内置的sum函数结合range序列实现：sum(range(1, 101))",
+    "tags": [
+      "Python",
+      "单行代码",
+      "数列求和"
+    ]
+  },
+  {
+    "question": "如何在Python中同时使用datetime和time标准库模块来获取并打印当前本地日期和时间？",
+    "standard_answer": "在Python中获取格式化的当前时间有两种标准方法：\n1. 使用`datetime`模块：调用`datetime.datetime.now()`获取当前本地时间的datetime对象，打印该对象时会包含微秒。\n2. 使用`time`模块：使用`time.strftime()`并结合格式字符串`'%Y-%m-%d %H:%M:%S'`来生成不含微秒的可读时间字符串。\n\n整合后的修正示例代码：\n```python\nimport time\nimport datetime\nprint(datetime.datetime.now())\nprint(time.strftime('%Y-%m-%d %H:%M:%S'))\n```\n\n预期输出：\n```\n2019-06-07 18:12:11.165330\n2019-06-07 18:12:11\n```",
+    "tags": [
+      "Python",
+      "datetime module",
+      "time module",
+      "date formatting",
+      "current timestamp"
+    ]
+  },
+  {
+    "question": "请列举至少10条核心的PEP 8 Python编码规范",
+    "standard_answer": "1. 避免单独使用小写字母'l'、大写字母'O'和大写字母'I'作为标识符，因为它们容易与其他字符混淆；2. 函数命名使用全小写格式，可使用下划线分隔单词以提升可读性；3. 常量命名使用全大写格式，可使用下划线分隔单词；4. 布尔类型变量命名使用has或is作为前缀，例如`is_connect = True`、`has_member = False`；5. 不要在行尾添加分号，也不要使用分号将两条命令放在同一行；6. 不要使用反斜杠来换行拼接代码；7. 顶级定义（如函数、类）之间空2行，类中的方法定义之间空1行；8. 如果一个类不继承自其他类，显式地从object类继承；9. 内部使用的类、方法或变量前添加单下划线前缀，表明其为非公开API；10. 使用断言实现静态类型检测相关的校验。",
+    "tags": [
+      "PEP8",
+      "Python编码规范",
+      "代码风格标准"
+    ]
+  },
+  {
+    "question": "解释Python的浅拷贝（shallow copy）与深拷贝（deep copy），包括二者的用法、代码示例以及关键行为差异。",
+    "standard_answer": "浅拷贝仅复制顶层容器，同时保留对嵌套对象的引用，可通过Python标准`copy`模块中的`copy.copy()`实现。示例代码：\n```python\nimport copy\nlist1 = [1, 2, 3, [1, 2]]\nlist2 = copy.copy(list1)\nlist2.append('a')\nlist2[3].append('a')\nprint(list1, list2)\n```\n示例输出：`[1, 2, 3, [1, 2, 'a']] [1, 2, 3, [1, 2, 'a'], 'a']`\n行为表现：向拷贝对象的外层列表追加元素不会影响原列表，但修改共享的嵌套列表会同时改变原列表和拷贝列表，因为二者引用的是同一个嵌套结构。\n\n深拷贝会递归地完全复制所有嵌套对象，使原对象与拷贝对象完全独立，需通过`copy`模块中的`copy.deepcopy()`实现。示例代码：\n```python\nimport copy\nlist1 = [1, 2, 3, [1, 2]]\nlist3 = copy.deepcopy(list1)\nlist3.append('a')\nlist3[3].append('a')\nprint(list1, list3)\n```\n示例输出：`[1, 2, 3, [1, 2]] [1, 2, 3, [1, 2, 'a'], 'a']`\n行为表现：对拷贝对象的任何修改——无论是外层容器还是嵌套元素——都不会对原对象产生任何影响。",
+    "tags": [
+      "Python",
+      "shallow copy",
+      "deep copy",
+      "copy module"
+    ]
+  },
+  {
+    "question": "以下Python代码的输出是什么？请解释原因：\n```python\ndef num():\n return [lambda x: i * x for i in range(4)]\nprint([m(1) for m in num()])\n```",
+    "standard_answer": "该代码的输出为`[3, 3, 3, 3]`。这是由于Python的延迟绑定闭包特性：列表推导式中的所有lambda函数都会捕获同一个循环变量`i`，而非在每个lambda定义时捕获`i`当时的快照。当`for i in range(4)`循环执行完毕后，`i`的最终值为3。当每个lambda函数`m`以`x=1`调用时，所有lambda都会计算`3 * 1 = 3`，因此得到上述输出。针对这个常见的Python陷阱，标准修复方案是在lambda定义时绑定`i`的当前值，例如将lambda改写为`lambda x, i=i: i * x`。",
+    "tags": [
+      "python",
+      "lambda closures",
+      "late binding",
+      "coding interview",
+      "python pitfalls"
+    ]
+  },
+  {
+    "question": "Python中的可变（mutable）与不可变（immutable）数据类型分别是什么？请列举常见示例。",
+    "standard_answer": "可变数据类型是指创建后内部状态可以被修改的数据结构。Python中常见的可变数据类型包括list（列表）、dict（字典）和set（集合）。不可变数据类型在创建后无法修改内部状态，常见示例包括int（整数）、float（浮点数）、str（字符串）和tuple（元组）。",
+    "tags": [
+      "python",
+      "mutable-data-types",
+      "immutable-data-types",
+      "basic-python-concepts"
+    ]
+  },
+  {
+    "question": "请使用Python编写打印九九乘法表的代码，并解释代码中print函数end参数的作用",
+    "standard_answer": "可以通过嵌套循环实现九九乘法表，示例代码如下：\n```python\nfor i in range(1, 10):\n for j in range(1, i+1):\n print(\"%s*%s=%s \" %(i, j, i*j), end=\"\")\n print()\n```\nPython的print函数默认会在输出内容末尾添加换行符，通过显式设置`end=\"\"`可以取消本次print调用后的自动换行，让同一行的多个乘法表达式连续打印。每一行的所有表达式输出完成后，调用无参数的`print()`会使用默认的`end='\\n'`完成换行，切换到下一行的输出，最终得到标准的九九乘法表格式。",
+    "tags": [
+      "Python",
+      "九九乘法表",
+      "print函数",
+      "嵌套循环"
+    ]
+  },
+  {
+    "question": "请简述Python中filter、map、reduce三个内置函数的作用，并分别给出代码示例与对应的运行结果",
+    "standard_answer": "1. filter函数：用于过滤序列，接收一个判断函数和一个序列，将判断函数作用于每个序列元素，保留返回值为True的元素，返回可迭代对象。示例代码：\n```python\nmylist = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nlist(filter(lambda x: x%2 == 1, mylist))\n```\n运行结果：`[1, 3, 5, 7, 9]`，即保留原列表中的奇数。\n\n2. map函数：接收一个转换函数和一个序列，将转换函数作用于序列的每个元素，返回可迭代对象。示例代码：\n```python\nmylist = [1, 2, 3, 4, 5, 6, 7, 8, 9]\nlist(map(lambda x: x*2, mylist))\n```\n运行结果：`[2, 4, 6, 8, 10, 12, 14, 16, 18]`，即每个元素乘以2后的新列表。\n\n3. reduce函数：需从functools模块导入，接收一个计算函数和一个序列，递归地将计算函数作用于序列元素，将前一次计算结果与下一个元素继续计算，最终返回累计结果。示例代码：\n```python\nfrom functools import reduce\nreduce(lambda x, y: x+y, range(101))\n```\n运行结果：`5050`，即0到100的整数总和。",
+    "tags": [
+      "Python",
+      "filter",
+      "map",
+      "reduce",
+      "内置函数",
+      "函数式编程"
+    ]
+  },
+  {
+    "question": "Python的re.match()和re.search()函数有什么区别？",
+    "standard_answer": "re.match() 仅检查正则表达式模式是否与目标字符串的最开头匹配，而re.search() 会扫描整个输入字符串，以查找模式在其中任意位置出现的匹配项。",
+    "tags": [
+      "python",
+      "regular expressions",
+      "re module"
+    ]
+  },
+  {
+    "question": "Python面向对象编程中，__new__和__init__方法有什么区别？",
+    "standard_answer": "1. **调用时机与用途**：`__new__` 会在类的实例被创建前被调用，它是一个静态方法，唯一的任务是创建并返回类实例。`__init__` 会在实例创建完成后被调用，它是一个实例方法，用于使用初始值初始化实例的属性。\n2. **参数**：`__new__` 至少需要一个参数 `cls`，该参数指向当前类，会在实例化时由Python解释器自动传入。`__init__` 需要一个参数 `self`，也就是`__new__` 返回的实例对象。\n3. **返回值**：`__new__` 必须返回创建好的类实例（通常通过`super().__new__()` 或`object.__new__()`实现）。`__init__` 不会返回任何值。\n4. **自动调用**：如果`__new__` 返回当前类的实例，Python会自动调用该实例的`__init__` 方法。如果`__new__` 返回其他类的实例，则既不会执行当前类的`__init__`，也不会执行其他类的`__init__`。",
+    "tags": [
+      "Python",
+      "Object-Oriented Programming",
+      "Special Methods",
+      "Technical Interview"
+    ]
+  },
+  {
+    "question": "给定以下Python代码片段：a, b = 1, 2; h = a - b if a > b else a + b，最终的输出结果是什么？请解释此处三元条件运算符的工作原理。",
+    "standard_answer": "Python的三元条件运算符语法为`expression_if_true if condition else expression_if_false`。它会先计算给定的条件：如果条件为真，则返回第一个表达式，否则返回第二个表达式。在这段代码中，a=1、b=2，因此条件a > b为假，所以使用else分支的表达式a + b，计算结果为1 + 2 = 3。最终输出结果为3。",
+    "tags": [
+      "Python",
+      "Ternary Conditional Operator",
+      "Basic Syntax",
+      "Code Execution"
+    ]
+  },
+  {
+    "question": "如何使用Python内置的random模块生成不同类型的随机数？请包含示例代码和典型输出。",
+    "standard_answer": "首先需要导入`random`标准库模块。然后：\n1.  `random.random()`：生成范围在[0.0, 1.0)内的随机浮点数。示例代码：`print(random.random())` → 典型输出如`0.037650199****1564`\n2.  `random.randint(a, b)`：生成满足`a ≤ N ≤ b`的随机整数。示例代码：`print(random.randint(1, 100))` → 典型输出如`18`\n3.  `random.uniform(a, b)`：生成介于指定边界`a`和`b`之间的随机浮点数。示例代码：`print(random.uniform(1,5))` → 典型输出如`1.8458555362279228`",
+    "tags": [
+      "Python",
+      "random module",
+      "random number generation",
+      "standard library"
+    ]
+  },
+  {
+    "question": "解释Python内置zip()函数的用途和用法，包括一个可运行的代码示例及其预期输出。",
+    "standard_answer": "Python内置的zip()函数接受多个可迭代对象作为输入参数。它将每个输入可迭代对象中的对应元素配对成单独的元组，并返回这些元组的迭代器。若要将返回的迭代器转换为列表，可以使用list()构造函数。示例代码：\n```python\nlist1 = ['zhangfei', 'guanyu', 'liubei', 'zhaoyun']\nlist2 = [0, 3, 2, 4]\nprint(list(zip(list1, list2)))\n```\n预期输出：[('zhangfei', 0), ('guanyu', 3), ('liubei', 2), ('zhaoyun', 4)]",
+    "tags": [
+      "python",
+      "built-in functions",
+      "zip",
+      "iterables"
+    ]
+  },
+  {
+    "question": "Python中range和xrange的区别是什么？",
+    "standard_answer": "在Python 2中，range([start,] stop[, step])会根据指定范围和步长生成一个完整的列表，占用与序列长度成正比的内存空间。xrange([start,] stop[, step])返回一个按需生成数值的生成器对象，不会预先计算并存储整个序列，在处理大范围数值时可大幅节省内存。Python 3中已移除xrange，此时的range()行为等价于Python 2中的xrange。",
+    "tags": [
+      "Python",
+      "range函数",
+      "xrange函数",
+      "内存优化",
+      "生成器"
+    ]
+  },
+  {
+    "question": "使用with语句打开文件的作用是什么？",
+    "standard_answer": "在Python中进行文件读写操作时可能会出现异常情况。如果使用常规的f.open()写法，我们需要使用try-except-finally块来处理异常，并在finally子句中手动调用f.close()以确保无论是否发生异常，文件最终都会被关闭。而with语句可以自动实现资源清理逻辑：在with语句块内的代码执行完毕后（无论执行正常还是因异常终止），会自动调用文件对象的__exit__()方法来关闭文件，无需手动调用close()方法。",
+    "tags": [
+      "python",
+      "文件IO",
+      "上下文管理器",
+      "with语句"
+    ]
+  },
+  {
+    "question": "什么是正则的贪婪匹配？",
+    "standard_answer": "正则表达式的贪婪匹配指的是在整体匹配成功的前提下，正则表达式倾向于匹配最长的符合条件的字符串。Python 默认采用贪婪匹配模式。与之相对的非贪婪匹配则是在整体匹配成功的前提下，尽可能少地匹配符合条件的字符串。",
+    "tags": [
+      "正则表达式",
+      "Python编程",
+      "贪婪匹配"
+    ]
+  },
+  {
+    "question": "为什么不建议函数的默认参数传入可变对象？",
+    "standard_answer": "在Python中，函数的默认参数会在函数定义阶段就被计算并初始化，而非每次调用函数时重新创建。当默认参数传入可变对象（如列表、字典）时会出现不符合预期的行为：以`def test(L=[]): L.append('test'); print(L)`为例，函数定义时就创建了一个空列表作为L的默认值；第一次调用`test()`时，会修改这个默认列表，添加`'test'`，此时默认参数本身已经被改变；后续调用`test()`时，将不再使用初始的空列表，而是使用上次调用后修改后的列表，导致输出依次为`['test']`和`['test', 'test']`。通常推荐将默认参数设为`None`，在函数内部再初始化对应的可变对象，避免此类问题。",
+    "tags": [
+      "Python",
+      "函数默认参数",
+      "可变对象",
+      "代码规范"
+    ]
+  },
+  {
+    "question": "在Python中，如何将类似'1,2,3'的逗号分隔字符串转换为由其组成部分构成的列表？",
+    "standard_answer": "使用内置字符串的split()方法，并以','作为分隔符。示例代码：\n```python\nmystr = '1,2,3'\nresult = mysplit(',')\n```\n修正后的可运行代码：\n```python\nmystr = '1,2,3'\nresult = mystr.split(',')\n```\n该代码将生成输出`['1', '2', '3']`",
+    "tags": [
+      "python",
+      "string manipulation",
+      "list conversion"
+    ]
+  },
+  {
+    "question": "执行以下Python代码片段会得到什么结果？\n```python\nmylist = ['1', '2', '3']\nlist(map(lambda x: int(x), mylist))\n```",
+    "standard_answer": "这段代码的最终输出为[1, 2, 3]。以下是详细拆解：\n1. 输入列表`mylist`包含三个表示数字的字符串元素。\n2. `map()`函数会将lambda函数`lambda x: int(x)`应用于`mylist`中的每个元素，将每个字符串转换为对应的整数值，并返回一个整数迭代器。\n3. `list()`构造函数会将该map迭代器转换为标准的Python整数列表。",
+    "tags": [
+      "Python",
+      "map() Function",
+      "Lambda Expression",
+      "String-to-Integer Conversion",
+      "List Processing"
+    ]
+  },
+  {
+    "question": "如何在Python中删除列表中的重复元素？",
+    "standard_answer": "最常用的简单方法是将列表转换为集合（集合不允许存在重复元素，会自动去除重复值），再将集合转换回列表。例如对于列表 `[1, 2, 3, 4, 5, 5]`，运行 `list(set(mylist))` 即可得到去重后的列表，但该方法不会保留元素的原始插入顺序。如果需要保留元素的原始插入顺序，可以使用 `list(dict.fromkeys(mylist))`（Python 3.7及以上版本中字典会保留插入顺序），或者遍历原列表，将未出现过的元素添加到新列表中。",
+    "tags": [
+      "Python",
+      "列表操作",
+      "重复元素去重",
+      "数据清洗"
+    ]
+  },
+  {
+    "question": "给定字符串'sdfsfsfsdfsd,were,hrhrgege.sdfwe!sfsdfs'，编写Python代码，使用collections.Counter类统计每个字符的出现频率，并展示最终的统计结果。",
+    "standard_answer": "```python\nfrom collections import Counter\nmystr = 'sdfsfsfsdfsd,were,hrhrgege.sdfwe!sfsdfs'\nchar_counts = Counter(mystr)\nprint(char_counts)\n```\n示例输出为：\nCounter({'s': 9, 'd': 5, 'f': 7, ',': 2, 'w': 2, 'e': 5, 'r': 3, 'h': 2, 'g': 2, '.': 1, '!': 1})",
+    "tags": [
+      "Python",
+      "collections.Counter",
+      "Character Frequency Counting",
+      "String Processing"
+    ]
+  },
+  {
+    "question": "编写Python列表推导式，提取0到9范围内的所有奇数和偶数，并分别给出对应的代码和输出结果。",
+    "standard_answer": "对于0到9范围内的奇数：列表推导式为`[x for x in range(10) if x % 2 == 1]`，输出为`[1, 3, 5, 7, 9]`。对于同一范围内的偶数：列表推导式为`[x for x in range(10) if x % 2 == 0]`，输出为`[0, 2, 4, 6, 8]`。",
+    "tags": [
+      "Python",
+      "List Comprehension",
+      "Odd Numbers",
+      "Even Numbers",
+      "Range Function"
+    ]
+  },
+  {
+    "question": "编写一行Python代码来展平嵌套列表，例如[[1,2],[3,4],[5,6]]",
+    "standard_answer": "你可以使用嵌套列表推导式：`[j for i in list1 for j in i]`。对于示例输入`list1 = [[1,2],[3,4],[5,6]]`，该代码将输出展平后的列表`[1, 2, 3, 4, 5, 6]`。",
+    "tags": [
+      "Python",
+      "List Flattening",
+      "List Comprehension"
+    ]
+  },
+  {
+    "question": "用Python实现二分查找算法，包括递归和非递归两种版本，并说明使用二分查找的前提条件。",
+    "standard_answer": "二分查找（也称为折半查找）只能在已排序的有序序列上使用，因为它通过将中间元素与目标值比较来反复将搜索区间减半。以下是两种标准实现：\n\n1. 递归式二分查找：\n```python\ndef binary_search_recursive(data, item):\n n = len(data)\n if n > 0:\n mid = n // 2\n if data[mid] == item:\n return True\n elif data[mid] > item:\n return binary_search_recursive(data[:mid], item)\n else:\n return binary_search_recursive(data[mid+1:], item)\n return False\n\n# 示例用法\ntest_list = [1, 4, 5, 66, 78, 99, 100, 101, 233, 250, 444, 890]\nprint(binary_search_recursive(test_list, 999)) # 返回False\n```\n\n2. 非递归（迭代）式二分查找：\n```python\ndef binary_search_non_recursive(data, item):\n first = 0\n last = len(data) - 1\n while first <= last:\n mid = (first + last) // 2\n if data[mid] == item:\n return True\n elif data[mid] > item:\n last = mid - 1\n else:\n first = mid + 1\n return False\n\n# 示例用法\ntest_list = [1, 4, 5, 66, 78, 99, 100, 101, 233, 250, 444, 890]\nprint(binary_search_non_recursive(test_list, 99)) # 返回True\n```",
+    "tags": [
+      "python",
+      "binary-search",
+      "algorithm",
+      "recursion",
+      "iterative-algorithm",
+      "coding-interview"
+    ]
+  },
+  {
+    "question": "使用Python标准库在Python字典和JSON字符串之间进行转换的标准方法是什么？",
+    "standard_answer": "可以使用Python内置的`json`模块完成此类转换：\n1. 将Python字典转换为JSON字符串：使用`json.dumps()`，它会将字典序列化为JSON格式的字符串。\n2. 将JSON字符串转换回Python字典：使用`json.loads()`，它会将JSON字符串反序列化为Python字典。\n\n示例代码：\n```python\nimport json\nsample_dict = {'zhangfei': 1, 'liubei': 2, 'guanyu': 4, 'zhaoyun': 3}\n# 将字典转换为JSON字符串\njson_output = json.dumps(sample_dict)\n# 将JSON字符串转换回字典\nrestored_dict = json.loads(json_output)\n```\n序列化后的JSON字符串将为`{\"zhangfei\": 1, \"liubei\": 2, \"guanyu\": 4, \"zhaoyun\": 3}`，恢复后的字典将与原始输入一致。",
+    "tags": [
+      "python",
+      "json",
+      "data serialization",
+      "dictionary conversion"
+    ]
+  },
+  {
+    "question": "解释Python的列表推导式、字典推导式和生成器表达式，提供对应的代码示例，并说明它们的预期输出和返回类型。",
+    "standard_answer": "### Code Example\n```python\nimport random\n# List comprehension\ntd_list = [i for i in range(10)]\nprint(\"列表推导式\", td_list, type(td_list))\n# Generator expression\nge_list = (i for i in range(10))\nprint(\"生成器\", ge_list)\n# Dictionary comprehension\ndic = {k: random.randint(4, 9) for k in [\"a\", \"b\", \"c\", \"d\"]}\nprint(\"字典推导式\", dic, type(dic))\n```\n\n### Expected Output\n```\n列表推导式 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] <class 'list'>\n生成器 <generator object <genexpr> at 0x0139F070>\n字典推导式 {'a': 6, 'b': 5, 'c': 8, 'd': 9} <class 'dict'>\n```\n\n### Detailed Explanations\n1. **List Comprehension**: Uses the syntax `[expression for item in iterable]` to create a fully materialized Python list. The example iterates over `range(10)` to generate a list of integers 0 through 9.\n2. **Generator Expression**: Uses the syntax `(expression for item in iterable)` to create a lazy iterator. Unlike list comprehensions, it does not precompute all values upfront—values are generated on demand during iteration. The printed output shows the generator object's memory location instead of a pre-built list.\n3. **Dictionary Comprehension**: Uses the syntax `{key_expr: value_expr for item in iterable}` to create a fully materialized Python dictionary. The example maps each key from the input list to a random integer between 4 and 9.",
+    "tags": [
+      "python",
+      "list-comprehension",
+      "dictionary-comprehension",
+      "generator-expression",
+      "python-basics"
+    ]
+  },
+  {
+    "question": "简述read、readline、readlines的区别",
+    "standard_answer": "1. read([size])：读取文件全部内容，若指定size参数则读取最多size个字节的内容，返回字符串类型。2. readline()：读取文件的下一行内容，每次调用仅读取一行，返回包含该行内容的字符串且保留行尾换行符，适合处理大文件以节省内存。3. readlines()：读取文件所有行并以列表形式返回，列表每个元素对应文件的一行内容（保留行尾换行符），会一次性将全部文件内容加载到内存中，不适合处理超大文件。",
+    "tags": [
+      "Python",
+      "文件IO",
+      "文件读取方法"
+    ]
+  },
+  {
+    "question": "在Python中如何使用字符串切片反转字符串？字符串`'luobodazahui'`的反转结果是什么？",
+    "standard_answer": "使用Python字符串切片可以通过语法`string[::-1]`反转字符串，该语法使用步长值-1从最后一个字符向前遍历到第一个字符。对于字符串`'luobodazahui'`，此切片操作会得到反转后的字符串`'iuhazadoboul'`。对应的代码示例为：`str1 = 'luobodazahui'; reversed_str = str1[::-1]`",
+    "tags": [
+      "Python",
+      "String Manipulation",
+      "Slicing"
+    ]
+  },
+  {
+    "question": "请解释Python中单下划线和双下划线的作用及使用场景？",
+    "standard_answer": "Python中单下划线和双下划线主要分为三类使用场景：\n1. `__foo__`（两端双下划线）：这是Python的约定俗成规范，用于Python内置的内部名称与特殊方法，目的是避免与用户自定义的命名产生冲突，常见示例包括`__init__()`、`__del__()`、`__call__()`等特殊方法。\n2. `_foo`（单前置下划线）：这是约定俗成的私有变量/属性标记，无法通过`from module import *`语句导入，但除导入限制外，其他访问方式与公有变量完全一致。\n3. `__foo`（双前置下划线）：具备实际的语言级名称修饰机制，Python解析器会将该名称重写为`_类名__foo`，以避免父类与子类间的命名冲突，无法直接通过公有成员语法访问，但可通过`对象._类名__xxx`的格式进行访问。",
+    "tags": [
+      "Python",
+      "Naming Conventions",
+      "Underscore Syntax"
+    ]
+  },
+  {
+    "question": "解释Python中新式类与经典类的区别，以及它们在不同Python版本中的支持情况和现代使用现状。",
+    "standard_answer": "1. 定义：在Python中，显式或隐式继承自`object`基类的类为新式类，而经典类（旧式类）不继承自`object`。2. Python 3行为：仅支持新式类；即使未声明父类，所有类都会自动继承自`object`。3. Python 2行为：显式继承`object`的类为新式类，未指定父类的类为经典类。4. 现代使用情况：经典类已不再常用，实际上已被现代Python开发逐步淘汰。",
+    "tags": [
+      "Python",
+      "OOP",
+      "New-style Classes",
+      "Classic Classes"
+    ]
+  },
+  {
+    "question": "Python面向对象中的继承有什么特点？",
+    "standard_answer": "1. Python同时支持单继承与多继承：仅存在一个父类时为单继承，存在多个父类时为多继承；2. 子类会继承父类的所有属性和方法，同时可以覆盖父类的同名变量和方法；3. 基类的__init__构造方法不会被自动调用，需要在派生类的构造方法中显式调用；4. 调用基类方法时，需要加上基类的类名前缀，且需带上self参数变量，这与类中调用普通函数无需手动传入self参数有所区别。",
+    "tags": [
+      "Python",
+      "面向对象编程",
+      "继承"
+    ]
+  },
+  {
+    "question": "Python的`super()`函数的作用和用法是什么？",
+    "standard_answer": "`super()`函数是Python内置工具，用于在子类中调用父类（超类）的方法。它避免硬编码父类名称，在继承层级发生变化时提升代码可维护性，并且能正确解析方法解析顺序（MRO，Method Resolution Order），尤其适用于多继承场景。在以下示例中，子类B继承自类A：在B的`funcA_in_B`方法中调用`super(B, self).funcA()`会触发父类A的`funcA`，输出\"this is func A\"，而直接调用B的`funcC`方法会输出\"this is func C\"。",
+    "tags": [
+      "Python",
+      "Object-Oriented Programming",
+      "super() Function",
+      "Class Inheritance"
+    ]
+  },
+  {
+    "question": "Python类中的三种主要方法类型是什么，以及它们的定义和调用规范分别是什么？",
+    "standard_answer": "Python中类的三种主要方法类型是实例方法、类方法和静态方法：\n\n1. 实例方法：\n - 定义：第一个参数必须是类实例对象，通常命名为`self`，可用于访问实例和类的属性/方法。\n - 调用：仅能通过类实例调用。\n\n2. 类方法：\n - 定义：使用`@classmethod`装饰器修饰。第一个参数必须是当前类对象，通常命名为`cls`，只能访问类级别的属性和方法（无法访问实例相关内容）。\n - 调用：可通过类实例和类本身两者调用。\n\n3. 静态方法：\n - 定义：使用`@staticmethod`装饰器修饰。无需强制要求`self`或`cls`参数，且方法体无法访问任何类或实例的属性/方法。\n - 调用：可通过类实例和类本身两者调用。\n - 补充说明：静态方法位于类的命名空间中，承载属于该类但不直接与类的属性或方法产生交互的逻辑。",
+    "tags": [
+      "python",
+      "object-oriented-programming",
+      "instance-methods",
+      "class-methods",
+      "static-methods"
+    ]
+  },
+  {
+    "question": "如何判断是函数还是方法",
+    "standard_answer": "可以通过绑定关系区分Python中的函数与方法：1. 未与类或实例绑定的函数（function）属于普通函数：例如在类外部定义的`def func1(): pass`，打印该函数会输出类似`<function func1 at 0x01379348>`的结果。2. 与类或实例绑定的函数属于方法（method）：- 实例方法：类中无装饰器的函数，通过类实例调用时会成为绑定到该实例的方法，例如`people.func2`会输出`<bound method People.func2 of <__main__.People object at 0x013B8C90>>`；- 静态方法：使用`@staticmethod`装饰的函数，通过类或实例调用时仍为普通函数，例如`People.func3`会输出`<function People.func3 at 0x01379390>`；- 类方法：使用`@classmethod`装饰的函数，通过实例调用时会成为绑定到类本身的方法，例如`people.func4`会输出`<bound method People.func4 of <class '__main__.People'>>`",
+    "tags": [
+      "Python",
+      "面向对象编程",
+      "函数与方法区别"
+    ]
+  },
+  {
+    "question": "Python的`isinstance()`函数的作用是什么，以及`isinstance()`和`type()`之间的主要区别有哪些？",
+    "standard_answer": "Python中的`isinstance()`函数用于检查一个对象是否是指定类或类元组的实例。`isinstance()`和`type()`的核心区别如下：\n1. 继承性考量：`type()`仅匹配对象的精确运行时类型，无法识别子类-父类的关系，而`isinstance()`会考虑继承，如果对象是目标类型的子类的实例，则会返回`True`。\n2. 示例代码及输出：\n```python\nclass A(object):\n pass\nclass B(A):\n pass\na = A()\nb = B()\nprint(isinstance(a, A)) # Output: True\nprint(isinstance(b, A)) # Output: True\nprint(type(a) == A) # Output: True\nprint(type(b) == A) # Output: False\n```",
+    "tags": [
+      "Python",
+      "isinstance",
+      "type",
+      "OOP Inheritance",
+      "Type Checking"
+    ]
+  },
+  {
+    "question": "什么是单例设计模式？",
+    "standard_answer": "单例设计模式是一种创建型设计模式，其核心目的是确保某个类仅有一个唯一的实例，并且通常会提供一个全局访问点来获取该实例。",
+    "tags": [
+      "设计模式",
+      "创建型设计模式",
+      "单例模式"
+    ]
+  },
+  {
+    "question": "什么是工厂设计模式？",
+    "standard_answer": "工厂设计模式是一种创建型设计模式，它包含一个超类，该超类提供一个抽象化的接口来创建特定类型的对象，而不直接决定具体要创建哪些对象。",
+    "tags": [
+      "设计模式",
+      "创建型设计模式",
+      "工厂模式"
+    ]
+  },
+  {
+    "question": "如何使用Python列出指定目录下的所有文件和目录？",
+    "standard_answer": "你可以使用Python内置`os`模块中的`os.listdir()`函数。示例代码`import os\nprint(os.listdir('.'))`会打印当前工作目录下的所有条目（文件和子目录）组成的列表。若仅需列出普通文件（排除子目录），可以结合`os.path.isfile()`过滤结果，并通过`os.path.join()`正确拼接完整路径：\n```python\nimport os\nprint([f for f in os.listdir('.') if os.path.isfile(os.path.join('.', f))])\n```",
+    "tags": [
+      "Python",
+      "File System Operations",
+      "os Module",
+      "Directory Listing"
+    ]
+  },
+  {
+    "question": "计算由1到5组成的互不重复的三位数的总个数，并生成所有符合条件的三位数",
+    "standard_answer": "1. 总个数：该问题属于排列问题，从5个不同数字中选取3个进行排列，总共有 $5 \\times 4 \\times 3 = 60$ 个符合条件的三位数。2. 提供的Python代码正确实现了该需求：通过三层嵌套循环遍历百位、十位、个位的所有可能取值，通过条件判断确保三个数字互不重复，使用变量k统计有效数字的总数，并按照每6个数字以|分隔、第6个数字换行的格式输出，给定的示例输出恰好包含60个有效三位数，与计算结果一致。",
+    "tags": [
+      "Python编程",
+      "排列组合",
+      "数字组合",
+      "嵌套循环",
+      "字符串格式化"
+    ]
+  },
+  {
+    "question": "如何移除Python字符串的首尾空白字符？",
+    "standard_answer": "使用Python字符串的`strip()`方法。例如，给定`str1 = \" hello nihao \"`，调用`str1.strip()`会返回清理后的字符串`'hello nihao'`，会移除所有首尾空白字符同时保留内部的空格。",
+    "tags": [
+      "Python",
+      "String Manipulation",
+      "Whitespace Cleaning"
+    ]
+  },
+  {
+    "question": "如何在Python中移除字符串中的所有空格，例如将“hello you are good”转换为“helloyouaregood”？",
+    "standard_answer": "两种常见实现方式如下：1. 使用`str.replace()`方法：`\"your_string\".replace(\" \", \"\")`，该方法会将所有空格字符替换为空字符串。2. 结合使用`str.join()`与`str.split()`：`\"\"\".join(\"your_string\".split(\" \"))`，该方法会按空格拆分输入字符串，再将拆分后的子字符串拼接为不含空格的单个字符串。两种方法均可实现示例中的预期效果。",
+    "tags": [
+      "Python",
+      "String Manipulation",
+      "Data Cleaning"
+    ]
+  },
+  {
+    "question": "Python中有哪些常见的字符串格式化方法？请附带实际使用示例？",
+    "standard_answer": "Python中有三种主要的字符串格式化方法：1. **旧式%运算符格式化**：使用`%`格式说明符。单个值的示例：`print(\"This is for %s\" % \"Python\")`；多个值的示例：传入一个元组：`print(\"This is for %s, and %s\" % (\"Python\", \"You\"))`。2. **`str.format()`方法**：Python 3中引入，使用花括号`{}`作为占位符，支持位置参数和关键字参数：- 位置占位符示例：`print(\"This is my {}\".format(\"chat\"))`；- 关键字占位符示例：`print(\"This is {name}, hope you can {do}\".format(name=\"zhouluob\", do=\"like\"))`。3. **f字符串（格式化字符串字面值）**：Python 3.6+中引入，在字符串前添加前缀`f`，即可直接在花括号内嵌入变量或表达式：- 简单示例：`name = \"luobodazahui\"; print(f\"hello {name}\")`；- 复杂函数示例：```python\ndef mytest(name, age):\n    return f\"hello {name}, you are {age} years old!\"\npeople = mytest(\"luobo\", 20)\nprint(people)\n```输出结果：`hello luobo, you are 20 years old!`",
+    "tags": [
+      "Python",
+      "string formatting",
+      "basic syntax",
+      "interview QA"
+    ]
+  },
+  {
+    "question": "在Python中不使用内置的`str.title()`方法，将字符串“hello world”转换为标题大小写格式“Hello World”",
+    "standard_answer": "一种可靠的实现方式包含三个核心步骤：1. 使用`str.split()`将输入字符串拆分为单词列表；2. 使用`str.capitalize()`将每个单词的首字母大写，其余字母转为小写；3. 使用`\" \".join()`将处理后的单词用空格拼接为单个字符串。可用示例代码如下：```python\ns1 = \"hello world\"\n# 列表推导式写法\nresult = \" \".join(word.capitalize() for word in s1.split())\n# 替代方案：map + lambda 写法\nresult_alt = \" \".join(map(lambda x: x.capitalize(), s1.split()))\nprint(result) # 输出：Hello World\n```该方法严格避免使用`str.title()`，可为给定输入生成完全符合要求的标题大小写输出。",
+    "tags": [
+      "python",
+      "string manipulation",
+      "title case",
+      "coding interview"
+    ]
+  },
+  {
+    "question": "编写一行Python代码片段，将给定列表中的每个整数转换为对应的字符串形式。例如，将输入列表[1, 2, 3]转换为[\"1\", \"2\", \"3\"]",
+    "standard_answer": "两种常见且正确的实现方式如下：1. 使用`map()`函数结合lambda类型转换，再用`list()`包装结果：`list(map(lambda x: str(x), input_list))`；2. 更符合Python风格的列表推导式写法：`[str(num) for num in input_list]`",
+    "tags": [
+      "Python",
+      "List Manipulation",
+      "Data Type Conversion",
+      "One-Liner Code"
+    ]
+  },
+  {
+    "question": "请编写Python代码将两个元组合并为一个字典，示例输入为元组 (\"zhangfei\", \"guanyu\") 和 (66, 80)，预期输出为 {'zhangfei': 66, 'guanyu': 80}",
+    "standard_answer": "可以通过Python内置的zip()函数将两个元组的对应元素打包成元组对，再使用dict()构造器将这些元组对转换为字典。示例代码如下：\n```python\na = (\"zhangfei\", \"guanyu\")\nb = (66, 80)\nmerged_dict = dict(zip(a, b))\n```\n运行该代码将得到预期的目标字典 {'zhangfei': 66, 'guanyu': 80}",
+    "tags": [
+      "Python",
+      "元组",
+      "字典",
+      "zip()内置函数"
+    ]
+  },
+  {
+    "question": "解释以下两段Python代码片段的行为和输出：\n1. `a = (1,2,3,[4,5,6,7],8); a[3] = 2`\n2. `a = (1,2,3,[4,5,6,7],8); a[3][2] = 2; print(a)`",
+    "standard_answer": "1. 第一段代码会抛出`TypeError: 'tuple' object does not support item assignment`。Python元组是不可变序列——创建后不允许直接重新赋值元组中的任意元素。\n2. 第二段代码的输出为`(1, 2, 3, [4, 5, 2, 7], 8)`。虽然外层元组本身不可变，但元组中包含的可变列表可以被原地修改。该代码通过元组的第3个索引访问内部列表，并更新其第2个元素，这是允许的，因为我们修改的是列表的内容，而非将元组的索引重新赋值给新对象。",
+    "tags": [
+      "python",
+      "tuples",
+      "lists",
+      "data immutability",
+      "programming basics"
+    ]
+  },
+  {
+    "question": "解释Python中的反射（reflection）概念，列出实现反射所用的核心内置函数，提供一个实用的代码示例，并说明通过这些函数所做的修改会如何影响原始源文件？",
+    "standard_answer": "Python中的反射（reflection）是一种运行时机制，允许使用基于字符串的操作来查找、获取、修改或删除对象（模块、类、实例）的成员，而无需提前硬编码名称。核心内置反射函数包括：\n1.  `hasattr(obj, name)`：检查对象是否拥有指定字符串名称的成员，返回布尔值。\n2.  `getattr(obj, name[, default])`：获取指定成员的值；可接受可选的默认值，以避免成员不存在时抛出错误。\n3.  `setattr(obj, name, value)`：为对象设置或创建一个指定值的成员。\n4.  `delattr(obj, name)`：从对象中删除指定成员。\n\n### 实用示例：\n```python\nclass NewClass(object):\n def __init__(self, name, male):\n self.name = name\n self.male = male\n def myname(self):\n print(f'My name is {self.name}')\n def mymale(self):\n print(f'I am a {self.male}')\n\npeople = NewClass('luobo', 'boy')\nprint(hasattr(people, 'name')) # 输出：True\nprint(getattr(people, 'name')) # 输出：luobo\nsetattr(people, 'male', 'girl')\nprint(getattr(people, 'male')) # 输出：girl\n```\n\n通过这些反射函数所做的所有修改仅会在程序的运行时内存中生效，不会修改磁盘上的实际源代码文件。",
+    "tags": [
+      "Python",
+      "Reflection",
+      "Built-in Functions",
+      "Runtime Memory"
+    ]
+  },
+  {
+    "question": "请使用Flask框架实现一个简单的Web API服务器，要求编写一个POST请求根路径的接口，该接口接收JSON格式的请求数据并原样返回该数据。",
+    "standard_answer": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/', methods=['POST'])\ndef simple_api():\n result = request.get_json()\n return result\n\nif __name__ == \"__main__\":\n app.run()",
+    "tags": [
+      "Python",
+      "Flask",
+      "Web API Development",
+      "POST Endpoint",
+      "JSON Handling"
+    ]
+  },
+  {
+    "question": "解释什么是Python元类（metaclasses），它们与普通类和实例有何区别，然后逐步分析提供的代码示例及其最终输出。",
+    "standard_answer": "在Python中，每个类本身也是一个对象，而元类（metaclasses）就是用于创建这些类对象的类；所有标准Python类的默认元类都是`type`类型。普通类/实例与元类的核心区别在于：对于普通类，你需要先定义类，再创建实例；而对于元类，你需要先定义元类，再使用它来创建类。\n\n分解所提供的示例：\n1.  `MyMetaclass`继承自基础元类`type`。我们重写了其`__new__`方法，该方法负责创建新的类对象。该方法接收四个参数：元类本身（`cls`）、新类的名称（`class_name`）、新类的父类元组（`class_parents`）以及新类的属性字典（`class_attr`）。\n2.  在重写的`__new__`方法内部，我们向类的属性字典中添加一个`print`属性，其值为包含新类名称的格式化字符串。\n3.  我们调用`type.__new__`来使用修改后的属性创建实际的类对象，随后返回新创建的类。\n4.  `MyNewclass`类指定了`metaclass=MyMetaclass`，因此Python会使用`MyMetaclass`而非默认的`type`来创建该类，自动将自定义的`print`属性添加到该类中。\n5.  当我们创建`MyNewclass`的实例`myinstance`并访问`myinstance.print`时，输出的格式化字符串为：\"this is my metaclass's subclass MyNewclass\"，这与提供的示例输出一致。",
+    "tags": [
+      "python",
+      "metaclasses",
+      "object-oriented-programming",
+      "type-system",
+      "code-example"
+    ]
+  },
+  {
+    "question": "Python的list.sort()方法与sorted()内置函数有哪些区别？",
+    "standard_answer": "二者存在以下几个关键区别：\n1.  **适用范围**：`list.sort()`是仅针对Python列表对象的方法，而`sorted()`是支持任意可迭代（iterable）类型（列表、元组、字典、集合等）的内置函数。\n2.  **可变性与返回值**：`list.sort()`会原地修改原列表并返回`None`。`sorted()`会创建并返回一个全新的已排序列表，原可迭代对象完全保持不变。\n3.  行为示例：对于源列表`[2, 1, 3]`，调用`list.sort()`会将该列表更新为`[1, 2, 3]`并输出`None`。调用`sorted([2,1,3])`会返回`[1,2,3]`，而原列表保持未修改状态。`sorted()`还可以处理字典这类非列表可迭代对象，此时它会返回字典键的已排序列表。",
+    "tags": [
+      "Python",
+      "Sorting",
+      "Built-in Functions",
+      "List Methods"
+    ]
+  },
+  {
+    "question": "请解释Python中的全局解释器锁（GIL）",
+    "standard_answer": "GIL 是 Python 的全局解释器锁，同一进程中假如有多个线程运行，一个线程在运行 Python 程序的时候会占用 Python 解释器（加了一把锁即 GIL），使该进程内的其他线程无法运行，等该线程运行完后其他线程才能运行。如果线程运行过程中遇到耗时操作，则解释器锁解开，使其他线程运行。所以在多线程中，线程的运行仍是有先后顺序的，并不是同时进行",
+    "tags": [
+      "Python",
+      "GIL",
+      "多线程",
+      "并发编程"
+    ]
+  },
+  {
+    "question": "产生8位随机密码",
+    "standard_answer": "首先需要导入`random`和`string`模块，通过从`string.printable[:-7]`（排除 printable 最后7个控制字符）中随机选取字符，循环8次后拼接得到8位随机密码。修正后的完整合法代码如下：\n```python\nimport random\nimport string\n\ndef generate_8_char_password():\n return ''.join(random.choice(string.printable[:-7]) for _ in range(8))\n```\n该代码的示例输出如题目给出的`'d5^NdNJp'`。",
+    "tags": [
+      "python",
+      "随机密码生成",
+      "字符串操作",
+      "面试编程"
+    ]
+  },
+  {
+    "question": "以下Python代码的输出是什么？\n```python\nprint('hello\\nworld')\nprint(b'hello\\nworld')\nprint(r'hello\\nworld')\n```",
+    "standard_answer": "```\nhello\nworld\nb'hello\\nworld'\nhello\\nworld\n```",
+    "tags": [
+      "python",
+      "string-literals",
+      "escape-sequences",
+      "raw-strings",
+      "byte-strings"
+    ]
+  },
+  {
+    "question": "在Python中如何根据特定字典键的值对字典列表进行排序？",
+    "standard_answer": "你可以使用Python内置的`sorted()`函数，将lambda函数作为`key`参数来指定要排序的字典值。例如，给定列表`list1 = [{'name': 'guanyu', 'age': 29}, {'name': 'zhangfei', 'age': 28}, {'name': 'liubei', 'age': 31}]`，执行`sorted(list1, key=lambda x: x['age'])`将返回按'age'值升序排列的列表：`[{'name': 'zhangfei', 'age': 28}, {'name': 'guanyu', 'age': 29}, {'name': 'liubei', 'age': 31}]",
+    "tags": [
+      "Python",
+      "List Sorting",
+      "Dictionary Manipulation"
+    ]
+  },
+  {
+    "question": "简述 Python 中的 any() 和 all() 方法",
+    "standard_answer": "在Python中：\n1. `all(iterable)`：当可迭代对象的所有元素均为真值（非0、None、False、空值等）时返回True，否则返回False。示例代码及运行结果：\n```python\nprint(all([1, 2, 3, 0])) # 输出 False\nprint(all([1, 2, 3])) # 输出 True\nprint(any([1, 2, 3, 0])) # 输出 True\nprint(any([0, None, False])) # 输出 False\n```\n2. `any(iterable)`：只要可迭代对象中存在至少一个真值元素就返回True，仅当所有元素均为假值时返回False。",
+    "tags": [
+      "Python",
+      "内置函数",
+      "any()",
+      "all()"
+    ]
+  },
+  {
+    "question": "实现一个Python函数来反转整数，要求验证输入为整数、正确处理负整数并返回反转后的整数。使用该函数反转-23837的结果是什么？",
+    "standard_answer": "该解决方案遵循以下步骤：1. 首先验证输入类型：若输入不是整数则返回False。2. 对于一位整数，直接返回原数，因为反转无效果。3. 对于多位整数：将数字转换为字符串，反转数字部分，若存在负号则调整符号，再转换回整数。一个正确的实现如下：\n```python\ndef reverse_int(x):\n if not isinstance(x, int):\n return False\n if -10 < x < 10:\n return x\n str_x = str(x)\n if str_x[0] != '-':\n return int(str_x[::-1])\n else:\n return -int(str_x[1:][::-1])\n```\n将`-23837`作为输入调用该函数会返回`-73832`。",
+    "tags": [
+      "python",
+      "integer reversal",
+      "coding interview",
+      "string manipulation",
+      "algorithm"
+    ]
+  },
+  {
+    "question": "解释函数式编程，包括纯函数、副作用，说明为什么Python不是纯函数式编程语言，并提供一个返回另一个函数的函数示例，如演示所示。",
+    "standard_answer": "函数式编程是一种高阶抽象编程范式，核心是将函数视为一等公民。纯函数对于固定输入始终产生相同输出，且无副作用——它们不会修改外部状态或自身作用域之外的变量。带有副作用的函数依赖或改变外部状态，因此相同的输入可能产生不同的输出。Python允许使用可变变量，因此它并非纯函数式编程语言，但它支持传递函数作为参数、将函数作为返回值等核心函数式编程概念。以下示例定义了一个`sum`函数，它接收可变位置参数，内部定义了`inner_sum`函数来计算捕获的参数总和，并返回内部函数。调用`sum(2, 4, 6)`会返回`inner_sum`函数；其类型为`function`，调用`mysum()`会计算并返回12，如示例输出所示。",
+    "tags": [
+      "functional-programming",
+      "python",
+      "pure-functions",
+      "side-effects",
+      "first-class-functions"
+    ]
+  },
+  {
+    "question": "简述闭包的定义与特点",
+    "standard_answer": "闭包的定义：若一个内部函数引用了外部作用域（非全局作用域）中的变量，则该内部函数即为闭包。闭包的特点包括：1. 必须包含一个内嵌函数；2. 内嵌函数需要引用外部函数中的变量；3. 外部函数的返回值必须为该内嵌函数。",
+    "tags": [
+      "编程基础",
+      "闭包",
+      "Python函数"
+    ]
+  },
+  {
+    "question": "简述Python装饰器",
+    "standard_answer": "Python装饰器是一种基于闭包实现的高阶函数，用于在不修改原函数源代码的前提下，为现有函数添加额外功能（如日志记录、性能统计等）。其核心逻辑是接收目标函数作为参数，定义内部包装函数来包裹原函数的执行流程，在调用原函数前后执行额外逻辑，最终返回包装函数以替换原函数的引用。\n\n示例代码：\n```python\nimport time\ndef log(func):\n def inner_log(*args, **kw):\n print(\"Call: {}\".format(func.__name__))\n return func(*args, **kw)\n return inner_log\n\n@log\ndef timer():\n print(time.time())\n\ntimer()\n# 输出结果：\n# Call: timer\n# 1560171403.5128365\n```\n本质上，装饰器就是一种返回函数的高阶函数。",
+    "tags": [
+      "Python",
+      "装饰器",
+      "高阶函数",
+      "闭包"
+    ]
+  },
+  {
+    "question": "协程的优点有哪些？",
+    "standard_answer": "1. 协程的上下文切换由程序自身控制，而非操作系统层面的线程切换。2. 无需承担线程切换的开销，与多线程方案相比，线程数量越多，协程的性能优势越显著。3. 不需要多线程的锁机制：由于协程运行在单线程环境中，不存在同时写入变量的冲突，因此控制共享资源时无需添加锁。",
+    "tags": [
+      "协程",
+      "并发编程",
+      "软件开发"
+    ]
+  },
+  {
+    "question": "用Python实现斐波那契数列，包含正确的输入验证，并演示至少两种常见的实现方法",
+    "standard_answer": "斐波那契数列的定义为F(1)=1，F(2)=1，当n≥2时F(n)=F(n-1)+F(n-2)，仅接受正整数输入。以下是两种标准实现：\n\n1. 基于生成器的实现（内存高效，适用于大型数列）：\n```python\ndef fib(n):\n if n == 0:\n return False\n if not isinstance(n, int) or n < 1:\n return False\n a, b = 0, 1\n while n:\n a, b = b, a + b\n n -= 1\n yield a\n# fib(10) 的示例输出：[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n```\n\n2. 递归实现（简单但对于大n效率低下，因为会重复计算）：\n```python\ndef fib(n):\n if n == 0:\n return False\n if not isinstance(n, int) or n < 1:\n return False\n if n <= 2:\n return 1\n return fib(n-1) + fib(n-2)\n# [fib(i) for i in range(1,11)] 的示例输出：[1, 1, 2, 3, 5, 8, 13, 21, 34, 55]\n```\n两种实现都包含输入验证，对于非整数或非正整数输入会返回False。",
+    "tags": [
+      "Python",
+      "Fibonacci Sequence",
+      "Algorithm Implementation",
+      "Recursion",
+      "Generator Functions",
+      "Input Validation"
+    ]
+  },
+  {
+    "question": "以下Python正则表达式字符串分割代码的输出是什么？它的工作原理是怎样的？\n```python\nimport re\nstr1 = 'hello world:luobo dazahui'\nresult = re.split(r\":| \", str1)\nprint(result)\n```",
+    "standard_answer": "这段代码使用Python的`re.split()`方法，正则表达式模式为`r\":| \"`，该模式匹配冒号（`:`）或单个空格（` `）作为分割分隔符。输入字符串会在这些分隔符的每个出现位置被分割：`hello`和`world`之间的空格、`world`和`luobo`之间的冒号、`luobo`和`dazahui`之间的空格。最终得到的输出列表为`['hello', 'world', 'luobo', 'dazahui']`，与给定的执行结果一致。",
+    "tags": [
+      "Python",
+      "regular expressions",
+      "string splitting",
+      "re module"
+    ]
+  },
+  {
+    "question": "Python中的`yield`关键字是什么？解释它在生成器函数中的工作原理，并逐步分析给定示例代码的输出。",
+    "standard_answer": "1. **核心用途**：`yield`关键字用于定义Python生成器函数，该函数在被调用时不会立即执行，而是返回一个生成器迭代器。一个生成器函数包含一个或多个`yield`语句。\n2. **执行流程**：当使用`next()`调用生成器迭代器时：\n - 函数会运行直到遇到`yield`语句\n - 它会在yield点暂停执行，保存其内部状态，并将`yield`后指定的值作为`next()`调用的结果返回\n - 后续的`next()`调用会从上次暂停的yield点之后直接恢复执行\n3. **yield表达式赋值**：当使用类似`result = yield value`的语法时，yield表达式会接收通过生成器的`send()`方法传递的值，如果使用`next()`恢复执行则会接收`None`。\n4. **示例逐步分析**：对于给定的代码：\n - `g = foryield()`会创建一个生成器迭代器，此时不会立即执行任何代码\n - 第一次调用`next(g)`：执行print语句，直到遇到`yield 5`，返回5（因此第一条打印输出为`start test yield`，随后是`5`）\n - 在分隔线之后，第二次调用`next(g)`会恢复执行：将`None`赋值给`result`，打印`result: None`，然后循环回到`yield 5`并再次返回5，产生最后一行打印输出`5`。这与给定的示例输出一致。",
+    "tags": [
+      "Python",
+      "Generator Functions",
+      "Yield Keyword",
+      "Iterators"
+    ]
+  },
+  {
+    "question": "实现一个带有可选reverse参数（默认值为False）的Python冒泡排序函数，用于控制排序顺序，随后使用列表[2, 5, 8, 9, 3, 11]并设置reverse=True。正确的排序输出结果以及该函数的完整实现是什么？",
+    "standard_answer": "该冒泡排序函数的正确Python实现为：\n```python\ndef bubble_sort(data, reverse=False):\n if not reverse:\n for i in range(len(data) - 1):\n for j in range(len(data) - 1 - i):\n if data[j] > data[j+1]:\n data[j], data[j+1] = data[j+1], data[j]\n return data\n else:\n for i in range(len(data) - 1):\n for j in range(len(data) - 1 - i):\n if data[j] < data[j+1]:\n data[j], data[j+1] = data[j+1], data[j]\n return data\n\n# Test with the provided input list\ninput_list = [2, 5, 8, 9, 3, 11]\nprint(bubble_sort(input_list, reverse=True))\n```\n运行此代码后会输出`[11, 9, 8, 5, 3, 2]`，即预期的降序排序结果。",
+    "tags": [
+      "Python",
+      "Bubble Sort",
+      "Sorting Algorithms",
+      "Algorithm Implementation"
+    ]
+  },
+  {
+    "question": "解释快速排序算法的核心工作原理，提供一个可用的Python实现，并说明输入数组[8, 5, 1, 3, 2, 10, 11, 4, 12, 20]的排序结果",
+    "standard_answer": "### 快速排序原理\n快速排序是一种分治排序算法。其标准流程为：\n1. 从数组中选择一个基准元素（本实现以最后一个元素作为基准）。\n2. 分区操作：重新排列数组元素，使得所有小于基准的值都放在基准之前，所有大于基准的值都放在基准之后，将基准放置在其最终的排序位置。\n3. 对基准左侧的子数组（小于基准的元素）和右侧的子数组（大于基准的元素）递归执行上述步骤。\n\n### Python实现\n```python\nsample_arr = [8, 5, 1, 3, 2, 10, 11, 4, 12, 20]\ndef partition(arr, low, high):\n i = low - 1 # 目前最小元素的索引\n pivot = arr[high]\n for j in range(low, high):\n if arr[j] <= pivot:\n i += 1\n arr[i], arr[j] = arr[j], arr[i]\n arr[i+1], arr[high] = arr[high], arr[i+1]\n return i + 1\n\ndef quicksort(arr, low, high):\n if low < high:\n pivot_index = partition(arr, low, high)\n quicksort(arr, low, pivot_index - 1)\n quicksort(arr, pivot_index + 1, high)\n\nquicksort(sample_arr, 0, len(sample_arr)-1)\nprint(sample_arr)\n```\n\n### 排序结果\n排序后的输出数组为[1, 2, 3, 4, 5, 8, 10, 11, 12, 20]",
+    "tags": [
+      "sorting algorithms",
+      "quicksort",
+      "python",
+      "divide and conquer"
+    ]
+  },
+  {
+    "question": "Python requests库是什么？它的基础HTTP GET请求使用示例有哪些？",
+    "standard_answer": "Python的`requests`库是一款功能强大、易用的Python HTTP客户端库，相较于内置的`urllib`模块，它能简化HTTP请求的编写。基础的GET请求使用示例包括：1. 导入库并发送基础GET请求：`import requests; url = \"http://www.luobodazahui.top\"; response = requests.get(url)` 2. 将响应编码设置为UTF-8：`response.encoding = \"utf-8\"` 3. 获取解码后的文本内容：`html = response.text` 4. 获取原始二进制响应内容：`binary_content = response.content` 5. 获取流式原始响应：`raw = requests.get(url, stream=True)` 6. 发送带有自定义User-Agent请求头的GET请求：`headers = {'user-agent': 'my-test/0.1.1'}; r = requests.get(url, headers=headers)` 7. 发送带有自定义Cookie的GET请求：`cookies = {\"cookie\": \"your cookie\"}; r = requests.get(url, cookies=cookies)`",
+    "tags": [
+      "python",
+      "requests-library",
+      "http-requests",
+      "web-programming"
+    ]
+  },
+  {
+    "question": "比较两个JSON数据是否相等？请用Python实现。",
+    "standard_answer": "在Python中比较两个JSON数据（对应Python字典类型）是否相等可以通过以下两种方式实现：\n1. 对于简单的扁平字典结构，可以直接使用Python内置的`==`运算符，它会自动验证两个字典是否拥有完全一致的键值对。\n2. 对于包含嵌套结构的JSON数据（如字典中包含其他字典或列表），需要实现递归比较函数。以下是修正后的健壮实现代码：\n```python\ndef compare_json(a, b):\n # 处理字典类型\n if isinstance(a, dict) and isinstance(b, dict):\n # 检查键集合是否完全一致\n if a.keys() != b.keys():\n return False\n # 递归检查每个键对应的值\n for key in a:\n if not compare_json(a[key], b[key]):\n return False\n return True\n # 处理列表类型\n elif isinstance(a, list) and isinstance(b, list):\n if len(a) != len(b):\n return False\n for item_a, item_b in zip(a, b):\n if not compare_json(item_a, item_b):\n return False\n return True\n # 处理其他基础数据类型\n else:\n return a == b\n```\n注意：原文中提供的自定义比较函数存在关键缺陷，仅遍历了第一个输入字典的键，无法检测出第二个字典中存在但第一个字典没有的额外键，会导致部分场景下的比较结果错误。",
+    "tags": [
+      "Python",
+      "JSON比较",
+      "字典比较",
+      "数据校验"
+    ]
+  },
+  {
+    "question": "编写一个Python程序，读取一行键盘输入并将接收到的输入文本打印到控制台",
+    "standard_answer": "可以使用Python内置的`input()`函数来读取键盘输入。完整实现代码如下：\n```python\ndef forinput():\n input_text = input()\n print(\"your input text is: \", input_text)\nforinput()\n```\n运行该程序后，程序会等待用户输入（例如输入“hello”并按下回车），随后输出对应的结果：`your input text is: hello`",
+    "tags": [
+      "Python",
+      "Standard Input",
+      "input() Function",
+      "Console I/O"
+    ]
+  },
+  {
+    "question": "解释Python内置函数enumerate()的功能，包括一个实用的代码示例及其预期输出。",
+    "standard_answer": "Python的enumerate()函数接收一个可迭代对象（如列表、元组或字符串），并返回一个enumerate对象，该对象会为输入可迭代对象中的每个元素生成(index, value)元组。它通常在for循环中使用，以便在一次迭代中同时访问可迭代对象的索引和对应的元素。示例代码：\n```python\ndata1 = ['one', 'two', 'three', 'four']\nfor i, enu in enumerate(data1):\n print(i, enu)\n```\n预期输出：\n```\n0 one\n1 two\n2 three\n3 four\n```",
+    "tags": [
+      "Python",
+      "Built-in Functions",
+      "Enumerate",
+      "Iterables",
+      "For Loops"
+    ]
+  },
+  {
+    "question": "Python的pass语句是什么？它的典型用途有哪些？",
+    "standard_answer": "Python的pass语句是一条空语句，不执行任何操作。它的主要用途是作为占位符，在语法要求存在语句但尚未编写有意义的逻辑时，保持Python程序的结构完整性。它通常用于填充空的条件代码块、函数体或循环，以便在后续计划实现完整逻辑时避免语法错误。例如，在给定的`forpass(n)`函数中，`if n ==1`分支使用了pass语句，以在该条件下无需执行任何操作时避免语法问题。",
+    "tags": [
+      "Python",
+      "Programming Fundamentals",
+      "Python Statements"
+    ]
+  },
+  {
+    "question": "演示如何使用Python的re模块匹配电子邮件地址，使用列表[\"test01@163.com\",\"test02@163.123\", \".test03g@qq.com\", \"test04@gmail.com\"]进行测试，并解释最终输出。",
+    "standard_answer": "1. The provided sample code and its output are as follows:\n```python\nimport re\nemail_list= [\"test01@163.com\",\"test02@163.123\", \".test03g@qq.com\", \"test04@gmail.com\" ]\nfor email in email_list:\n ret = re.match(r\"[\\w]{4,20}@(.*)\\.com$\",email)\n if ret:\n print(\"%s 是符合规定的邮件地址，匹配后结果是:%s\" % (email,ret.group()))\n else:\n print(\"%s 不符合要求\" % email)\n```\n2. Corresponding output explanation:\n - `test01@163.com`: Matches successfully, its local part has 8 word characters (within the 4-20 limit) and the domain ends with `.com`.\n - `test02@163.123`: Fails validation, the domain does not end with `.com` as required by the regex.\n - `.test03g@qq.com`: Fails validation, the local part starts with `.` which is not included in `\\w` (word characters only cover letters, digits, and underscores).\n - `test04@gmail.com`: Matches successfully, meeting all the regex's requirements.\n3. Limitations of this regex: It does not support special characters like `.`, `+`, `-` in the local part, only enforces the domain to end with `.com`, and does not comply with full international email standards.",
+    "tags": [
+      "Python",
+      "Regular Expressions",
+      "Email Validation",
+      "Code Testing"
+    ]
+  },
+  {
+    "question": "统计给定字符串中的大写字母数量。示例输入字符串为'werrQWSDdiWuW'，预期输出为6。",
+    "standard_answer": "标准的Python实现方式为：初始化一个计数器变量为0，遍历输入字符串中的每个字符，使用str.isupper()方法检查字符是否为大写，每找到一个大写字母就将计数器加1，最后打印或返回该计数器的值。该方法的示例代码如下：\n```python\nstr2 = 'werrQWSDdiWuW'\ncounter = 0\nfor i in str2:\n if i.isupper():\n counter += 1\nprint(counter)\n```\n对于该示例字符串，代码的输出为6。更简洁的Pythonic写法为单行代码：`sum(1 for char in input_str if char.isupper())`。",
+    "tags": [
+      "Python",
+      "String Manipulation",
+      "Character Counting"
+    ]
+  },
+  {
+    "question": "在Python中执行JSON序列化时如何保留中文字符？",
+    "standard_answer": "使用Python的`json.dumps()`函数时，若要保留中文字符，需向该方法传入`ensure_ascii=False`参数。这会禁用默认的仅ASCII编码行为，因此中文等非ASCII字符将直接输出，而不会被转换为Unicode转义序列。",
+    "tags": [
+      "Python",
+      "JSON Serialization",
+      "Data Formatting"
+    ]
+  },
+  {
+    "question": "简述Python中的类继承及其常见类型",
+    "standard_answer": "在Python面向对象编程中，类继承指子类（派生类/孩子类）继承父类（基类/超类）的所有类成员（属性和方法）。继承可以复用代码，更方便地创建和维护代码。Python支持的继承类型包括：1. 单继承：子类仅继承单个基类；2. 多重继承：子类继承自多个基类；3. 多级继承：子类继承自一个基类，而该基类又继承自另一个基类；4. 分层继承：多个子类继承自同一个基类；5. 混合继承：两种或两种以上继承类型的组合。",
+    "tags": [
+      "Python",
+      "面向对象编程",
+      "类继承"
+    ]
+  },
+  {
+    "question": "什么是猴子补丁？",
+    "standard_answer": "猴子补丁是指在运行时动态修改类和模块的技术。其主要应用场景包括：1. 在运行时替换方法、属性等；2. 在不修改第三方代码的情况下增加原本不支持的功能；3. 在运行时为内存中的对象添加补丁，而非直接修改磁盘上的源代码文件。",
+    "tags": [
+      "Python",
+      "猴子补丁",
+      "动态编程",
+      "运行时修改"
+    ]
+  },
+  {
+    "question": "Python的help()函数有什么作用？请给出一个使用示例。",
+    "standard_answer": "Python的help()函数用于获取指定对象的详细帮助文档，包括参数解释和使用示例。例如，执行`help(dict)`将显示内置`dict`类的官方文档，涵盖其各种构造形式和实际使用场景。",
+    "tags": [
+      "python",
+      "help() function",
+      "documentation"
+    ]
+  },
+  {
+    "question": "Python的dir()函数有什么作用？请给出一个使用示例。",
+    "standard_answer": "Python的dir()函数用于执行对象自省，返回指定对象所属的所有成员（包括属性、方法和特殊的双下划线成员）的排序列表。例如，运行`dir(dict)`将返回内置`dict`类可用的所有属性和方法的列表。",
+    "tags": [
+      "python",
+      "dir() function",
+      "introspection"
+    ]
+  },
+  {
+    "question": "解释 Python 中的//，%和**运算符",
+    "standard_answer": "在Python中：\n1. `//` 为地板除法运算符，会对除法结果向下取整，返回商的整数部分。例如 `5//3` 的计算结果为1。\n2. `%` 为取模运算符，返回两个数做除法后的余数。例如 `5%3` 的计算结果为2。\n3. `**` 为幂运算运算符，`a**b` 表示计算a的b次幂。例如 `5**3` 的计算结果为125。\n\n以下是对应的示例代码及运行输出：\n```python\nprint(5//3) # 输出：1\nprint(5/3) # 输出：1.6666666666666667\nprint(5%3) # 输出：2\nprint(5**3) # 输出：125\n```",
+    "tags": [
+      "Python",
+      "算术运算符",
+      "编程基础"
+    ]
+  },
+  {
+    "question": "结合提供的Python代码和错误回溯信息，解释`raise`关键字的作用，以及调用`test_raise(8.9)`时会发生什么。",
+    "standard_answer": "1. Python的`raise`关键字用于主动抛出异常，以显式表示存在无效操作或错误情况。在给定的`test_raise(n)`函数中：它通过`isinstance(n, int)`检查输入`n`是否为整数，若不是，则抛出一条消息为`'not a int type'`的通用`Exception`异常。2. 当运行`test_raise(8.9)`时，8.9是浮点数（而非整数），因此会触发该异常。完整的回溯信息显示异常起源于`test_raise`函数的第3行，最终输出为`Exception: not a int type`，并附带完整的调用栈。",
+    "tags": [
+      "python",
+      "exception-handling",
+      "raise-keyword",
+      "error-traceback"
+    ]
+  },
+  {
+    "question": "解释如何在Python元组和列表之间进行转换，并描述以下代码片段的输出：\n```python\ntuple1 = (1, 2, 3, 4)\nlist1 = list(tuple1)\nprint(list1)\ntuple2 = tuple(list1)\nprint(tuple2)\n```",
+    "standard_answer": "要在Python元组和列表之间进行转换，请使用内置的类型转换函数：\n1. 使用 `list(iterable)` 将元组转换为列表：这会创建一个与输入元组具有相同元素的新列表。\n2. 使用 `tuple(iterable)` 将列表转换为元组：这会创建一个与输入列表具有相同元素的新元组。\n\n对于提供的代码：\n- `list1 = list(tuple1)` 会将 `tuple1`（值为 `(1, 2, 3, 4)`）转换为列表，因此 `print(list1)` 的输出为 `[1, 2, 3, 4]`\n- `tuple2 = tuple(list1)` 会将得到的列表转换回元组，因此 `print(tuple2)` 的输出为 `(1, 2, 3, 4)`\n完整的打印输出为 `[1, 2, 3, 4](1, 2, 3, 4)`。",
+    "tags": [
+      "Python",
+      "type conversion",
+      "tuple",
+      "list"
+    ]
+  },
+  {
+    "question": "简述Python中的断言",
+    "standard_answer": "Python断言是一种调试辅助机制，用于校验指定条件：当条件结果为真时，程序正常继续运行，无额外操作；当条件结果为假时，会抛出带有可选自定义错误信息的AssertionError。示例代码如下：\n```python\ndef testassert(n):\n assert n == 2, \"n is not 2\"\n print('n is 2')\ntestassert(1)\n```\n执行该代码会触发AssertionError: n is not 2。注意：Python可通过`-O`优化参数全局禁用断言。",
+    "tags": [
+      "Python",
+      "断言",
+      "程序调试",
+      "AssertionError"
+    ]
+  },
+  {
+    "question": "什么是异步非阻塞？",
+    "standard_answer": "异步与非阻塞属于两个不同的技术维度：1. 同步/异步描述调用者与被调用者的交互逻辑：同步调用会阻塞等待直至获取返回结果后才完成调用；异步调用发出后会立即返回，无需等待结果，被调用方会通过状态、通知或回调机制告知调用者任务完成情况。2. 阻塞/非阻塞描述线程/进程在调用过程中的执行状态：阻塞调用在结果返回前会挂起当前线程，直到获取结果后才恢复线程运行；非阻塞调用在无法立即获取结果时也会直接返回，不会阻塞当前线程。异步非阻塞结合两者特性，调用发出后立即返回且不阻塞当前线程，后续通过回调等方式获取执行结果。",
+    "tags": [
+      "并发编程",
+      "异步编程",
+      "操作系统基础"
+    ]
+  },
+  {
+    "question": "什么是负索引？",
+    "standard_answer": "在Python中，序列支持正负两种索引方式：正索引以0作为第一个元素的索引，1代表第二个元素，依此类推；负索引从-1开始，-1对应序列的最后一个元素，-2对应倒数第二个元素，以此类推。",
+    "tags": [
+      "Python",
+      "序列索引",
+      "负索引"
+    ]
+  },
+  {
+    "question": "退出 Python 后，内存是否全部释放",
+    "standard_answer": "不是的，那些具有对象循环引用或者全局命名空间引用的变量，在 Python 退出时往往不会被释放。另外不会释放 C 库保留的部分内容",
+    "tags": [
+      "Python",
+      "内存管理",
+      "程序退出"
+    ]
+  },
+  {
+    "question": "Flask和Django有哪些异同点？",
+    "standard_answer": "相同点：二者都是流行的基于Python的Web框架，用于开发Web应用程序。\n不同点：1. Flask是轻量级“微框架”：它仅提供基本路由、模板渲染等核心Web开发功能，需要集成外部库来添加ORM、身份验证等高级功能。它具有很高的灵活性，经过适当定制后可用于小型和大型项目。2. Django是全栈“一站式”框架：它附带完整的预构建项目结构和内置工具，包括ORM、管理面板、身份验证系统、URL路由和模板引擎。它支持数据库、URL结构、模板样式等方面的可配置选项，并遵循行业最佳实践，为大型应用的快速开发进行了优化。",
+    "tags": [
+      "Python",
+      "Flask",
+      "Django",
+      "Web Framework",
+      "Technical Comparison"
+    ]
+  },
+  {
+    "question": "如何使用Python在本地操作系统上创建和删除文件？",
+    "standard_answer": "使用Python内置的 `os` 模块，可以按以下方式实现文件的创建和删除：\n1. 创建 `test.txt` 文件：使用 `open('test.txt', 'w')` 以写入模式打开文件，然后关闭文件句柄以完成文件创建。\n2. 通过 `os.listdir()` 列出当前工作目录来验证文件是否存在。\n3. 使用 `os.remove('test.txt')` 删除创建的文件。\n\n注意：使用上下文管理器（`with open('test.txt', 'w') as f: ...`）进行文件处理是更稳健的方法，可以确保正确的资源清理并避免文件句柄泄漏。",
+    "tags": [
+      "python",
+      "file-system",
+      "os-module",
+      "file-creation",
+      "file-deletion"
+    ]
+  },
+  {
+    "question": "请简述Python的logging模块",
+    "standard_answer": "logging是Python内置的标准模块，主要用于输出运行日志，支持设置日志等级、日志保存路径、日志文件回滚等功能。相比print，它具备两大核心优势：1. 可通过配置不同日志等级，在发布版本中仅输出重要信息，过滤大量调试内容；2. 支持自定义日志输出的目标和格式，不会像print全部输出到标准输出，避免干扰开发者查看其他数据。默认情况下，logging仅显示WARNING及以上级别的日志，可通过logging.basicConfig()函数调整日志级别、输出格式等参数。基础使用示例：\n```python\nimport logging\nlogging.debug(\"debug log\")\nlogging.info(\"info log\")\nlogging.warning(\"warning log\")\nlogging.error(\"error log\")\nlogging.critical(\"critical log\")\n```\n默认输出仅包含WARNING及以上级别的日志，示例输出为：\n```\nWARNING:root:warning log\nERROR:root:error log\nCRITICAL:root:critical log\n```",
+    "tags": [
+      "python",
+      "logging模块",
+      "标准库"
+    ]
+  },
+  {
+    "question": "如何使用Python统计字符串中每个字符的出现次数？",
+    "standard_answer": "可以使用Python标准库中的`collections.Counter`类快速完成统计。示例代码：\n```python\nfrom collections import Counter\ntarget_str = \"nihsasehndciswemeotpxc\"\nprint(Counter(target_str))\n```\n执行结果为：`Counter({'s': 3, 'e': 3, 'n': 2, 'i': 2, 'h': 2, 'c': 2, 'a': 1, 'd': 1, 'w': 1, 'm': 1, 'o': 1, 't': 1, 'p': 1, 'x': 1})`",
+    "tags": [
+      "Python",
+      "字符串处理",
+      "字符频率统计",
+      "collections.Counter"
+    ]
+  },
+  {
+    "question": "Python正则表达式中re.compile()的作用是什么？",
+    "standard_answer": "在Python的re模块中，re.compile()函数会将正则表达式模式编译为可复用的正则表达式对象。当同一正则表达式需要多次使用时，该函数可以避免重复编译模式，从而提升执行性能。此外，编译后的正则表达式对象还支持直接调用自身的match()、search()、findall()等方法来执行匹配操作，实现多次复用。",
+    "tags": [
+      "Python",
+      "正则表达式",
+      "re模块",
+      "re.compile"
+    ]
+  },
+  {
+    "question": "解释Python异常处理中 `try`、`except`、`else` 和 `finally` 块的用途和用法",
+    "standard_answer": "1. `try` 块用于封装可能触发异常的代码。2. `except` 块用于捕获并处理 `try` 块内引发的异常。3. `else` 块仅在 `try` 块内未引发异常，且 `try` 或 `except` 块内未触发 `return` 或 `break` 等提前终止语句时执行。4. `finally` 块会在所有其他异常处理块执行完毕后无条件运行，无论是否捕获到异常，通常用于资源清理任务。",
+    "tags": [
+      "python",
+      "exception-handling",
+      "try-except-else-finally"
+    ]
+  },
+  {
+    "question": "反转Python列表的常用方法、它们的主要区别以及相对性能如何？",
+    "standard_answer": "反转Python列表有两种常用方法：\n1. 使用`mylist[::-1]`进行切片：这种方式会创建并返回一个新的反转列表，不会修改原列表。一项基准测试显示，在包含200个元素的列表上进行100万次迭代时，每次循环耗时约15.6微秒。\n2. `list.reverse()`：这是一种原地反转方法，会直接修改原列表并返回`None`。它比切片方法更快，上述基准测试记录其每次循环耗时约10.7微秒。\n主要区别：切片操作会保留原列表，但会生成一个新的副本；而`reverse()`会修改原始输入列表，且性能更优。",
+    "tags": [
+      "python",
+      "list-reversal",
+      "performance-optimization",
+      "coding-interview"
+    ]
+  },
+  {
+    "question": "如何使用Python的re正则表达式模块替换字符串中的所有连续数字序列？",
+    "standard_answer": "可以使用Python内置`re`模块的`re.sub()`函数完成该操作。正则表达式模式`r\"\\d+\"`可以匹配一个或多个连续的ASCII数字字符。示例代码如下：\n```python\nimport re\nstr1 = '我是周萝卜，今年18岁'\nresult = re.sub(r\"\\d+\", \"20\", str1)\nprint(result)\n```\n程序执行后将输出：`我是周萝卜，今年20岁`",
+    "tags": [
+      "Python",
+      "正则表达式",
+      "字符串处理",
+      "re模块",
+      "re.sub"
+    ]
+  },
+  {
+    "question": "简述 OSI 七层协议",
+    "standard_answer": "OSI七层协议即开放式系统互联通信参考模型，是国际标准化组织制定的网络通信分层参考标准，将网络通信的全流程划分为7个功能层级，从底层到上层依次为：1. 物理层：负责比特流的物理传输，对应网线、电缆等物理传输介质；2. 数据链路层：将比特流封装为数据帧，实现MAC地址寻址、差错检测等功能；3. 网络层：负责路由选择与IP地址寻址，核心协议为IP协议；4. 传输层：提供端到端的可靠或不可靠数据传输服务，典型协议为TCP、UDP；5. 会话层：负责建立、管理和终止不同主机间的会话连接；6. 表示层：负责数据格式转换、加密解密、压缩解压等数据语义处理；7. 应用层：为终端用户提供各类网络应用服务，如FTP、Email、WWW等。此外常见的五层TCP/IP模型是OSI七层模型的简化版本，将会话层、表示层合并至应用层。",
+    "tags": [
+      "计算机网络",
+      "OSI七层模型",
+      "网络协议"
+    ]
+  },
+  {
+    "question": "请简述TCP三次握手和四次挥手的流程，并说明它们所在的协议层。",
+    "standard_answer": "TCP是传输层的可靠面向连接的协议，其连接建立与断开流程均运行在传输层。\n### 三次握手流程：\n1. 第一次握手：客户端（主机A）发送SYN标志位为1的数据包，携带随机初始序列号seq=X，进入SYN_SEND状态，等待服务器响应。\n2. 第二次握手：服务器（主机B）收到SYN包后，回复SYN=1、ACK=1的数据包，确认号为X+1，同时携带自身随机序列号seq=Y，进入SYN_RECV状态。\n3. 第三次握手：客户端检查确认号是否为X+1且ACK标志位为1，若合法则发送ACK=1的数据包，确认号为Y+1。此时双方均进入ESTABLISHED状态，TCP连接建立完成，可开始传输数据。\n### 四次挥手流程：\n由于TCP连接是全双工的，每个通信方向都需要单独关闭：\n1. 第一次挥手：主动关闭方（如主机A）发送FIN标志位为1的数据包，终止自身的数据发送方向，进入FIN_WAIT_1状态。\n2. 第二次挥手：被动接收方（主机B）收到FIN包后，回复ACK包，确认号为收到的序列号+1，进入CLOSE_WAIT状态。此时A到B的单向连接已关闭，但主机A仍可接收主机B发送的数据。\n3. 第三次挥手：主机B完成剩余数据发送后，发送FIN包终止自身的数据发送方向，进入LAST_ACK状态。\n4. 第四次挥手：主机A回复ACK包，确认号为主机B的序列号+1，进入TIME_WAIT状态（等待2MSL即最长报文寿命，确保ACK被主机B接收）。主机B收到ACK后立即关闭连接，等待2MSL超时后主机A也关闭连接，整个断开流程完成。",
+    "tags": [
+      "计算机网络",
+      "TCP",
+      "传输层",
+      "面试题"
+    ]
+  },
+  {
+    "question": "Python中的浅拷贝和深拷贝有什么区别？",
+    "standard_answer": "浅拷贝会创建一个新的容器对象，但仅复制原始对象中嵌套对象的引用，修改嵌套对象会同时影响原始对象和浅拷贝对象。深拷贝会递归复制所有嵌套对象，创建完全独立的副本，修改深拷贝对象不会影响原始对象。Python中可使用`copy.copy()`实现浅拷贝，`copy.deepcopy()`实现深拷贝。",
+    "tags": [
+      "python",
+      "内存管理"
+    ]
+  },
+  {
+    "question": "Django的请求生命周期是怎样的？",
+    "standard_answer": "1. 请求到达WSGI服务器；2. 中间件执行请求阶段处理；3. URL解析器将请求匹配到对应的视图函数；4. 视图函数处理请求，可调用模型、模板等资源；5. 中间件执行响应阶段处理；6. 将响应返回给客户端。整体流程还包括应用初始化、配置加载等步骤。",
+    "tags": [
+      "django",
+      "web开发"
+    ]
+  },
+  {
+    "question": "进程和线程有哪些区别？",
+    "standard_answer": "进程是独立的执行单元，拥有独立的内存空间、文件句柄和系统资源，进程间通信复杂度较高；线程是进程内的轻量级执行单元，共享进程的内存空间和资源，创建和切换开销更低。线程需要关注共享资源的线程安全问题。",
+    "tags": [
+      "操作系统",
+      "并发编程"
+    ]
+  },
+  {
+    "question": "你了解哪些设计模式？",
+    "standard_answer": "常见设计模式分为三类：创建型模式（单例、工厂、抽象工厂、建造者、原型）、结构型模式（适配器、装饰器、代理、组合、外观）、行为型模式（观察者、策略、命令、迭代器、状态）。",
+    "tags": [
+      "设计模式",
+      "软件工程"
+    ]
+  },
+  {
+    "question": "分布式系统中的单例任务如何实现？",
+    "standard_answer": "分布式单例任务通常通过分布式锁实现：使用Redis红锁、ZooKeeper临时节点等工具确保仅有一个节点获取到锁并执行任务；也可通过中心化调度器将任务分配给单个节点执行。",
+    "tags": [
+      "分布式系统",
+      "并发编程",
+      "任务调度"
+    ]
+  },
+  {
+    "question": "如何保证分布式锁的唯一性，不使用存储中间件的情况下如何实现？",
+    "standard_answer": "不使用专用存储中间件时，可通过共享文件系统的原子文件创建（如POSIX的`O_EXCL`标志）实现，仅有一个进程能成功创建锁文件；也可通过网络广播选举协调者实现，但可靠性低于专用中间件方案。",
+    "tags": [
+      "分布式系统",
+      "并发编程",
+      "分布式锁"
+    ]
+  },
+  {
+    "question": "PostgreSQL与MySQL有哪些区别？",
+    "standard_answer": "1. PostgreSQL是对象关系型数据库，支持JSONB、自定义数据类型、窗口函数等高级特性，事务隔离级别更严格；2. MySQL更轻量，针对读密集型工作负载优化，拥有更广泛的Web托管生态，默认使用InnoDB事务存储引擎；3. PostgreSQL更适合复杂查询场景，MySQL在简单读写场景下性能更优。",
+    "tags": [
+      "数据库",
+      "postgresql",
+      "mysql"
+    ]
+  },
+  {
+    "question": "如何优化SQL慢查询？",
+    "standard_answer": "1. 使用`EXPLAIN`分析查询执行计划，定位瓶颈；2. 为过滤、连接、排序的字段添加合适的索引；3. 避免使用`SELECT *`，仅返回需要的字段；4. 优化JOIN操作，减少嵌套子查询，合理使用CTE；5. 调整数据库配置参数（如缓冲池大小、连接数限制）；6. 对大表进行分区；7. 合理使用查询缓存。",
+    "tags": [
+      "sql",
+      "数据库优化"
+    ]
+  },
+  {
+    "question": "快速排序的时间复杂度是多少？",
+    "standard_answer": "平均时间复杂度为O(n log n)，最坏情况时间复杂度为O(n²)（当基准值始终选择最小或最大元素时，如已排序数组使用固定基准）。可通过随机选择基准或三数取中法优化最坏情况性能。",
+    "tags": [
+      "算法",
+      "排序",
+      "复杂度分析"
+    ]
+  },
+  {
+    "question": "Python列表和字典的底层实现原理是什么？",
+    "standard_answer": "Python列表：基于动态数组实现，使用连续内存块存储元素指针，容量不足时自动扩容。支持O(1)时间复杂度的索引访问，末尾追加/弹出元素为O(1)，任意位置插入/删除为O(n)。Python字典：基于哈希表实现，通过哈希函数将键映射到桶索引，使用开放寻址或链地址法解决哈希冲突。平均情况下get/set/删除操作的时间复杂度为O(1)，最坏情况为O(n)（所有键哈希到同一个桶）。",
+    "tags": [
+      "python",
+      "数据结构",
+      "内存管理"
+    ]
+  },
+  {
+    "question": "给定一个Python字典，如何实现键和值的互换？",
+    "standard_answer": "两种常见方案：1. 字典推导式：`{v: k for k, v in original_dict.items()}`，适用于值唯一且可哈希的场景；2. 若存在重复值，使用`collections.defaultdict`收集多个键：`from collections import defaultdict; swapped = defaultdict(list); for k, v in original_dict.items(): swapped[v].append(k)`。",
+    "tags": [
+      "python",
+      "数据结构",
+      "字典"
+    ]
+  },
+  {
+    "question": "用Python实现一个单例模式的类。",
+    "standard_answer": "常见实现方式：1. 重写`__new__`方法：检查类是否已存在实例，存在则直接返回，否则创建新实例；2. 使用装饰器封装类，后续调用直接返回已创建的实例；3. 使用元类控制实例创建；4. 利用Python模块天然单例特性，将类定义在模块中直接导入使用。示例（重写`__new__`）：\n```python\nclass Singleton:\n _instance = None\n def __new__(cls, *args, **kwargs):\n if not cls._instance:\n cls._instance = super().__new__(cls, *args, **kwargs)\n return cls._instance\n```",
+    "tags": [
+      "python",
+      "设计模式",
+      "单例"
+    ]
+  },
+  {
+    "question": "给定长度为m的列表，返回前n小的元素，要求比较次数尽可能少。",
+    "standard_answer": "最优方案为使用大小为n的大顶堆：1. 遍历前n个元素，构建大顶堆；2. 遍历剩余元素，若当前元素小于堆顶元素，则替换堆顶并执行堆化下沉操作；3. 遍历完成后，堆中存储的即为前n小的元素。时间复杂度为O(m log n)，远优于全排序的O(m log m)（当n远小于m时）。也可使用快速选择算法实现平均O(m)的时间复杂度。",
+    "tags": [
+      "python",
+      "算法",
+      "堆",
+      "排序"
+    ]
+  },
+  {
+    "question": "聊到Kafka数据接收项目时，如何回答数据处理量、并发写入场景及处理方案？",
+    "standard_answer": "Kafka数据处理量根据业务场景不同，范围从KB/秒到GB/秒不等。处理并发写入场景的方案：1. 使用消费者组并行分配分区，实现多实例并行处理；2. 保证消费者幂等性，避免重复处理数据；3. 使用批量处理提升吞吐量；4. 针对背压问题，使用流量控制或缓冲队列避免处理节点过载。",
+    "tags": [
+      "kafka",
+      "分布式系统",
+      "数据处理"
+    ]
+  },
+  {
+    "question": "编写SQL语句实现重复数据更新、不重复数据写入（分别编写单次和批量操作）。",
+    "standard_answer": "单次操作：MySQL使用`INSERT INTO table(col1, col2) VALUES(val1, val2) ON DUPLICATE KEY UPDATE col1=val1, col2=val2`；PostgreSQL使用`INSERT INTO table(col1, col2) VALUES(val1, val2) ON CONFLICT(unique_key) DO UPDATE SET col1=excluded.col1, col2=excluded.col2`。批量操作：MySQL使用多VALUES子句的INSERT语句搭配ON DUPLICATE KEY UPDATE；PostgreSQL可使用带元组列表的INSERT ... ON CONFLICT，或使用COPY命令实现大批量数据导入更新。",
+    "tags": [
+      "sql",
+      "数据库",
+      "upsert"
+    ]
+  },
+  {
+    "question": "PostgreSQL的事务隔离级别有哪些？",
+    "standard_answer": "从低到高依次为：1. 读未提交：允许脏读，实际极少使用；2. 读已提交：PostgreSQL默认级别，阻止脏读，允许不可重复读；3. 可重复读：阻止脏读和不可重复读，允许幻读；4. 可串行化：最高级别，阻止所有三类问题，通过严格的事务调度实现。",
+    "tags": [
+      "postgresql",
+      "数据库",
+      "事务"
+    ]
+  },
+  {
+    "question": "进程上下文切换时会发生什么？线程上下文切换呢？",
+    "standard_answer": "进程上下文切换：保存当前进程的完整状态（程序计数器、CPU寄存器、内存管理信息如页表、文件描述符、信号处理器等），然后加载下一个进程的状态，需要切换内存地址空间，开销较大。线程上下文切换：仅保存和加载线程专属的状态（寄存器、程序计数器），由于线程共享进程的内存空间和资源，无需切换内存映射，开销远小于进程上下文切换。",
+    "tags": [
+      "操作系统",
+      "并发编程",
+      "上下文切换"
+    ]
+  },
+  {
+    "question": "进程和线程的区别是什么，为什么线程的开销比进程小？",
+    "standard_answer": "进程是独立的执行单元，拥有独立的内存和系统资源；线程是进程内的轻量级执行单元，共享进程资源。线程开销更小是因为创建和切换线程无需复制完整的进程地址空间，无需切换内存映射，因此CPU和内存消耗更低。",
+    "tags": [
+      "操作系统",
+      "并发编程"
+    ]
+  },
+  {
+    "question": "Python多进程之间如何通信？",
+    "standard_answer": "常见的Python多进程通信方式：1. `multiprocessing.Queue`：线程/进程安全的队列，基于管道或套接字实现；2. `multiprocessing.Pipe`：双向通信管道；3. 共享内存：`multiprocessing.SharedMemory`或`mmap`用于大数据传输；4. Manager对象：提供跨进程的共享状态代理；5. 文件IO或网络套接字实现跨机器通信。",
+    "tags": [
+      "python",
+      "并发编程",
+      "进程间通信"
+    ]
+  },
+  {
+    "question": "Java JVM编译后的文件是什么类型？",
+    "standard_answer": "Java源代码（`.java`）经`javac`编译为Java字节码文件（`.class`），JVM加载并执行这些字节码文件，也可将多个`.class`文件打包为`.jar`、`.war`或`.ear`归档文件。",
+    "tags": [
+      "java",
+      "jvm",
+      "编译"
+    ]
+  },
+  {
+    "question": "为什么Java通常比Python运行更快？",
+    "standard_answer": "1. Java是静态类型语言，可提前编译（AOT）或通过JVM的JIT编译器实时编译为本地机器码，运行时进行代码优化；Python（CPython）为解释型语言，通过虚拟机执行字节码，仅PyPy等实现支持JIT编译。2. Java使用静态分发和早期绑定，Python使用动态分发和晚期绑定，运行时开销更高。3. Python的GIL限制了CPU密集型任务的多线程性能。",
+    "tags": [
+      "java",
+      "python",
+      "性能优化"
+    ]
+  },
+  {
+    "question": "Python为什么要设置GIL，而不允许开发者自行设置线程锁？",
+    "standard_answer": "Python的全局解释器锁（GIL）是CPython中的互斥锁，确保同一时间仅有一个线程执行Python字节码。其设计初衷是简化CPython内部数据结构的内存管理（如对象引用计数的垃圾回收），并保证C扩展的线程安全性。若移除GIL，需要更复杂的内存安全机制，会增加开发者的使用难度，同时破坏现有依赖GIL的C扩展兼容性。",
+    "tags": [
+      "python",
+      "gil",
+      "并发编程"
+    ]
+  },
+  {
+    "question": "Python解释器的工作原理是什么？",
+    "standard_answer": "1. 解析Python源代码（`.py`）为抽象语法树（AST）；2. 将AST编译为字节码，缓存为`.pyc`文件以便后续快速加载；3. CPython虚拟机逐行执行字节码，通过GIL管理线程安全；4. 对于C扩展，可释放GIL以允许本地代码并行执行。",
+    "tags": [
+      "python",
+      "解释器",
+      "编译"
+    ]
+  },
+  {
+    "question": "程序遇到问题时如何进行调试？",
+    "standard_answer": "1. 使用打印语句或日志追踪执行流程和变量值；2. 使用调试器（如Python内置的`pdb`或IDE调试工具）设置断点、单步执行、检查变量；3. 分析错误日志和堆栈跟踪，定位异常类型和发生位置；4. 使用单元测试隔离问题代码路径；5. 对于性能问题，使用性能分析工具定位瓶颈。",
+    "tags": [
+      "调试",
+      "软件工程"
+    ]
+  },
+  {
+    "question": "你使用过哪些Linux命令？",
+    "standard_answer": "常用Linux命令包括：文件管理类（`ls`、`cd`、`cp`、`mv`、`rm`、`mkdir`）；文本处理类（`cat`、`grep`、`sed`、`awk`、`vim`/`nano`）；进程管理类（`ps`、`top`/`htop`、`kill`、`pkill`）；网络类（`ping`、`curl`、`wget`、`ss`/`netstat`、`tcpdump`）；权限管理类（`chmod`、`chown`）；系统信息类（`df`、`du`、`uname`、`free`）；版本控制类（`git`）。",
+    "tags": [
+      "linux",
+      "命令行"
+    ]
+  },
+  {
+    "question": "Linux进程崩溃且无日志文件时，如何排查问题？",
+    "standard_answer": "1. 查看系统日志：`/var/log/syslog`、`/var/log/messages`或`dmesg`获取内核级错误或OOM杀死进程的信息；2. 启用核心转储：通过`ulimit -c unlimited`开启核心转储，崩溃进程会生成核心文件，可使用`gdb`分析；3. 查看进程退出状态：执行进程后通过`echo $?`获取退出码；4. 使用`strace`追踪进程崩溃前的系统调用和信号；5. 通过`top`/`ps`查看资源使用情况，判断是否因内存不足或CPU过载导致崩溃。",
+    "tags": [
+      "linux",
+      "调试",
+      "故障排查"
+    ]
+  },
+  {
+    "question": "实现快速排序算法，先使用分离列表的方式，再优化为原地修改原列表的版本。",
+    "standard_answer": "分离列表版本：\n```python\ndef quicksort(arr):\n if len(arr) <= 1:\n return arr\n pivot = arr[len(arr) // 2]\n left = [x for x in arr if x < pivot]\n middle = [x for x in arr if x == pivot]\n right = [x for x in arr if x > pivot]\n return quicksort(left) + middle + quicksort(right)\n```\n原地优化版本：\n```python\ndef quicksort_inplace(arr, low=0, high=None):\n if high is None:\n high = len(arr) - 1\n if low < high:\n pi = partition(arr, low, high)\n quicksort_inplace(arr, low, pi - 1)\n quicksort_inplace(arr, pi + 1, high)\n\ndef partition(arr, low, high):\n pivot = arr[high]\n i = low - 1\n for j in range(low, high):\n if arr[j] <= pivot:\n i += 1\n arr[i], arr[j] = arr[j], arr[i]\n arr[i + 1], arr[high] = arr[high], arr[i + 1]\n return i + 1\n```",
+    "tags": [
+      "python",
+      "算法",
+      "排序",
+      "代码实现"
+    ]
+  },
+  {
+    "question": "你认为好的python代码要具有什么特质？",
+    "standard_answer": "优秀的Python代码应具备以下特质：1. 符合PEP8编码规范，可读性强；2. 模块化、低耦合，便于维护和扩展；3. 完善的异常处理机制，鲁棒性高；4. 必要的注释与文档说明；5. 高效的资源利用与算法实现；6. 可测试性强，便于编写单元测试；7. 安全可靠，规避常见安全漏洞；8. 适配业务场景的性能表现。",
+    "tags": [
+      "Python",
+      "Code Quality",
+      "PEP8"
+    ]
+  },
+  {
+    "question": "python元组和列表的区别？",
+    "standard_answer": "Python元组与列表主要区别如下：1. 可变性：列表是可变对象，支持增删改操作；元组是不可变对象，创建后无法修改元素。2. 语法：列表使用方括号`[]`定义，元组使用圆括号`()`或仅逗号分隔元素。3. 性能：元组的创建和访问速度略快于列表。4. 哈希性：元组可哈希，可作为字典键或集合元素；列表不可哈希。5. 使用场景：元组用于存储固定不变的数据，列表用于存储动态变化的数据。",
+    "tags": [
+      "Python",
+      "Data Structures",
+      "Tuple",
+      "List"
+    ]
+  },
+  {
+    "question": "如何实现列表去重？",
+    "standard_answer": "常见的列表去重实现方式包括：1. 最简方案：利用`set()`函数将列表转为集合自动去重，再转回列表（Python3.7+可保留插入顺序）；2. 保留顺序的去重：使用`dict.fromkeys(original_list)`或遍历列表结合集合记录已存在元素；3. 兼容低版本Python的手动遍历法。其中`set()`方法代码最简洁，但Python3.6及更早版本会打乱原列表顺序。",
+    "tags": [
+      "Python",
+      "List",
+      "Data Processing"
+    ]
+  },
+  {
+    "question": "python垃圾回收机制",
+    "standard_answer": "Python垃圾回收以**引用计数**为核心，辅以**分代回收**处理循环引用：1. 引用计数：每个对象维护计数器，引用时+1、解除引用时-1，计数器为0时立即释放内存；2. 分代回收：将对象按存活时间分为3个代，定期扫描检测并释放循环引用的不可达对象，通过阈值控制扫描频率；3. 可通过`gc`模块手动触发回收、调整阈值。",
+    "tags": [
+      "Python",
+      "Garbage Collection",
+      "Memory Management"
+    ]
+  },
+  {
+    "question": "python反射概念",
+    "standard_answer": "Python反射指程序在运行时可动态获取、修改自身结构与行为的能力。常见应用包括：1. 动态操作对象属性：使用`getattr()`、`setattr()`、`delattr()`；2. 检查对象属性存在性：`hasattr()`；3. 动态导入模块：`__import__()`或`importlib`；4. introspect元信息：使用`inspect`模块。反射常用于解耦代码、实现插件化架构。",
+    "tags": [
+      "Python",
+      "Reflection",
+      "Introspection"
+    ]
+  },
+  {
+    "question": "python设计模式及其应用场景",
+    "standard_answer": "Python常用设计模式及场景：1. 单例模式：确保类仅一个实例，适用于数据库连接池、日志管理器；2. 工厂模式：解耦对象创建与使用，适用于多类型产品统一创建；3. 装饰器模式：动态添加功能，常用于日志、权限校验；4. 观察者模式：实现事件订阅通知，适用于消息推送；5. 策略模式：封装可互换算法，适用于多排序/路由策略。",
+    "tags": [
+      "Python",
+      "Design Patterns",
+      "Software Architecture"
+    ]
+  },
+  {
+    "question": "python消息队列",
+    "standard_answer": "Python消息队列是异步通信中间件，用于解耦系统组件。常见方案：1. 轻量级：用Redis作为代理；2. 企业级：结合RabbitMQ与`pika`库；3. 任务队列：Celery基于Redis/RabbitMQ实现异步/定时任务。常用于削峰填谷、异步处理、服务解耦。",
+    "tags": [
+      "Python",
+      "Message Queue",
+      "Async Processing"
+    ]
+  },
+  {
+    "question": "消息队列异步处理提高性能的原理",
+    "standard_answer": "消息队列通过异步处理提升性能的核心原理：1. 解耦生产者与消费者：生产者无需等待消费者完成即可继续执行，避免同步阻塞；2. 削峰填谷：缓冲突发流量，平滑系统负载；3. 并行处理：多消费者并发消费，提升吞吐量；4. 容错性：消费者故障时可重投递消息，避免任务丢失。",
+    "tags": [
+      "Message Queue",
+      "Performance Optimization",
+      "Async Processing"
+    ]
+  },
+  {
+    "question": "字符串转IP地址",
+    "standard_answer": "Python中实现字符串转IP地址的常用方案：1. 标准库推荐：使用`ipaddress.ip_address(ip_str)`，自动验证格式，返回IPv4/IPv6地址对象；2. 底层方案：`socket.inet_pton()`转换为二进制网络字节序；3. 手动解析：拆分字符串校验数值，仅适用于IPv4且缺乏完善校验，不推荐生产使用。",
+    "tags": [
+      "Python",
+      "Networking",
+      "String Processing"
+    ]
+  },
+  {
+    "question": "mysql索引以及怎么创建索引",
+    "standard_answer": "MySQL索引是加速查询的辅助数据结构，会增加写开销与存储成本。1. 常见类型：B-tree（InnoDB默认，适用于全值/范围查询）、哈希、全文、空间索引；2. 创建方式：建表时`CREATE TABLE t(..., INDEX idx_col(col));`，已有表用`CREATE INDEX idx_col ON t(col);`或`ALTER TABLE t ADD INDEX idx_col(col);`；3. 最佳实践：为高频查询字段建索引，避免过度索引，使用复合索引覆盖多条件查询。",
+    "tags": [
+      "MySQL",
+      "Database Index",
+      "SQL"
+    ]
+  },
+  {
+    "question": "请介绍你参与过的项目及遇到的技术难题与解决方法？",
+    "standard_answer": "可按以下框架回答：首先说明项目背景、个人职责与核心技术栈；其次举例具体技术难题，包括问题现象、排查思路、解决方案与最终效果。例如：在异步任务调度项目中，遇到Celery任务堆积导致消费延迟，排查后发现Redis连接数不足，通过调整连接池配置、优化任务分片策略解决了问题。",
+    "tags": [
+      "Python Project",
+      "Troubleshooting",
+      "System Design"
+    ]
+  },
+  {
+    "question": "Python中如何进行变量拷贝？浅拷贝和深拷贝的区别是什么？你用过哪些相关的Python库？",
+    "standard_answer": "Python变量存储的是对象的引用而非对象本身。浅拷贝会创建一个新的顶层容器，但会插入对原容器中嵌套对象的引用，因此修改嵌套对象会同时影响原容器和拷贝后的容器。深拷贝会递归复制所有嵌套对象，创建完全独立的副本。常用的标准库是`copy`模块：`copy.copy()`用于浅拷贝，`copy.deepcopy()`用于深拷贝。Pandas等库在部分操作中也会使用浅拷贝以提升效率。",
+    "tags": [
+      "Python",
+      "变量拷贝",
+      "浅拷贝",
+      "深拷贝"
+    ]
+  },
+  {
+    "question": "请解释Python的垃圾回收机制，以及浅拷贝发生时会产生什么变化？",
+    "standard_answer": "Python的垃圾回收主要基于引用计数，当对象的引用计数降至0时会释放其内存。此外还配备了分代回收器以处理引用计数无法解决的循环引用问题。当创建浅拷贝时：顶层容器对象的引用计数会增加1，但所有嵌套对象的引用计数保持不变。如果删除原容器，浅拷贝的嵌套对象仍会引用原嵌套对象，因此这些嵌套对象的引用计数不会减少，除非它们在其他地方也被删除。",
+    "tags": [
+      "Python",
+      "垃圾回收",
+      "浅拷贝"
+    ]
+  },
+  {
+    "question": "你的工作经历中是否用到过Web或数据库中间件开发？",
+    "standard_answer": "是的，在过往的工作中，我使用FastAPI、Django等Python框架开发Web应用，通过SQLAlchemy、psycopg2等库对接PostgreSQL等关系型数据库，还开发过用于数据转换和跨服务路由的轻量级中间件服务。",
+    "tags": [
+      "Web开发",
+      "数据库中间件",
+      "工作经验"
+    ]
+  },
+  {
+    "question": "ARP协议的完整工作过程是怎样的？",
+    "standard_answer": "ARP（地址解析协议）用于在局域网中将已知的IPv4地址映射到物理MAC地址。完整流程如下：1. 主机想要向目标IPv4地址发送流量时，首先会检查本地ARP缓存是否有匹配的MAC地址条目。2. 如果没有找到对应条目，主机会广播一个ARP请求包，包含自身的IP、MAC地址和目标IPv4地址，发送至整个局域网。3. 网络内所有设备都会接收该请求，并将目标IPv4地址与自身的IP地址对比。4. 匹配目标IPv4地址的设备会发送单播ARP应答包，包含自身的MAC地址。5. 请求主机会更新本地ARP缓存，使用获取到的MAC地址封装以太网层流量。",
+    "tags": [
+      "计算机网络",
+      "ARP协议"
+    ]
+  },
+  {
+    "question": "冒泡排序的时间复杂度和空间复杂度分别是多少？",
+    "standard_answer": "冒泡排序的最坏情况和平均时间复杂度均为O(n²)，因为它会反复交换相邻的逆序元素。如果通过添加交换标记优化，当某一轮遍历中没有发生任何交换时即可提前终止，此时最佳时间复杂度为O(n)。其空间复杂度为O(1)，因为它是原地排序算法，仅需要常量级的额外临时变量空间。",
+    "tags": [
+      "排序算法",
+      "冒泡排序",
+      "时间复杂度",
+      "空间复杂度"
+    ]
+  },
+  {
+    "question": "你在工作中用到过哪些Python库？",
+    "standard_answer": "我在工作中常用的Python库包括：数据处理与分析类：pandas、NumPy、SciPy；Web开发类：FastAPI、Django、Flask；数据序列化与校验类：pydantic、json；HTTP请求类：requests；数据库对接类：SQLAlchemy、psycopg2-binary；测试类：pytest、unittest；工具类：os、sys、shutil；以及用于对象拷贝的copy标准库。",
+    "tags": [
+      "Python库",
+      "软件开发"
+    ]
+  },
+  {
+    "question": "Pandas和NumPy的主要区别是什么？",
+    "standard_answer": "Pandas与NumPy的核心区别如下：1. 核心定位：NumPy专为数值计算设计，支持同质的多维数组；Pandas则用于表格/关系型数据分析，提供Series（一维）和DataFrame（二维）结构，支持混合数据类型。2. 索引方式：Pandas使用标签索引行和列，而NumPy仅支持位置索引。3. 内置功能：Pandas内置了数据清洗、分组、合并、过滤和缺失值处理等工具；NumPy则专注于向量化数学运算和数组操作。4. 数据类型灵活性：NumPy数组要求所有元素数据类型一致，而Pandas的列可以容纳混合数据类型。",
+    "tags": [
+      "Pandas",
+      "NumPy",
+      "数据科学"
+    ]
+  },
+  {
+    "question": "Python有哪些内置数据结构？元组和列表的区别是什么？",
+    "standard_answer": "Python的内置数据结构包括列表、元组、字典、集合、字符串、范围对象、字节数组等。元组与列表的主要区别：1. 可变性：列表是可变的，可以在创建后修改、扩展或缩短；元组是不可变的，定义后无法更改。2. 语法：列表使用方括号`[]`定义，元组使用圆括号`()`（部分场景可省略括号）。3. 性能：由于不可变性，元组的访问和迭代速度略快于列表。4. 使用场景：列表用于动态、可变更的数据集合，元组用于固定、不可变更的数据，比如坐标对或函数返回值。",
+    "tags": [
+      "Python数据结构",
+      "列表",
+      "元组"
+    ]
+  },
+  {
+    "question": "Python的函数参数是值传递还是引用传递？请解释原因。",
+    "standard_answer": "Python的参数传递机制通常被称为按对象引用传递（或按赋值传递），与纯值传递和纯引用传递都不同。当向函数传递变量时，实际传递的是底层对象的引用。如果对象是可变的（比如列表或字典），在函数内部对该对象的修改会影响函数外部的原始对象。如果对象是不可变的（比如整数、字符串或元组），在函数内部重新赋值参数变量只会改变本地引用，不会更改传递给函数的原始变量。",
+    "tags": [
+      "Python",
+      "函数参数",
+      "引用传递"
+    ]
+  },
+  {
+    "question": "常见的排序算法有哪些？快速排序和归并排序的区别是什么？",
+    "standard_answer": "常见的排序算法包括冒泡排序、插入排序、选择排序、快速排序、归并排序、堆排序、基数排序、计数排序等。快速排序与归并排序的核心区别：1. 实现思路：二者均属于分治算法，但快速排序通过选择基准元素将数组划分为小于基准和大于基准的两部分，再递归排序子数组；归并排序则将数组分为两半，递归排序每一半后再合并有序子数组。2. 原地排序：快速排序可以实现为原地排序算法，仅需要O(log n)的递归栈辅助空间；标准归并排序则需要O(n)的辅助空间用于合并操作。3. 稳定性：归并排序是稳定排序算法，会保留相等元素的相对顺序；快速排序默认是不稳定的，需要额外修改才能实现稳定排序。4. 时间复杂度：快速排序的平均时间复杂度为O(n log n)，但在基准选择不当的情况下最坏复杂度为O(n²)；归并排序的所有场景下时间复杂度均为O(n log n)。5. 实际性能：快速排序在大多数真实数据集上表现更优，因为其缓存局部性更好；归并排序则更适合链表和外部排序（数据无法完全装入内存的场景）。",
+    "tags": [
+      "排序算法",
+      "快速排序",
+      "归并排序"
+    ]
+  },
+  {
+    "question": "HTTP请求方法GET和POST有哪些区别？",
+    "standard_answer": "1. 语义用途：GET旨在从服务器获取数据，而POST用于提交需服务器处理的数据。2. 参数处理：GET会将查询参数附加到URL中，因此这些参数会在浏览器历史记录、服务器日志和书签中可见，且有长度限制。POST将参数发送在请求体中，不会在URL中显示，本身没有严格的长度限制。3. 幂等性：多个相同的GET请求会产生相同的效果（幂等），而POST请求不保证幂等。4. 缓存：GET响应可以被浏览器和代理缓存，而POST响应通常无法被缓存，除非进行显式配置。5. 数据类型支持：GET的参数仅支持ASCII字符集，而POST支持更广泛的数据类型，包括二进制数据。",
+    "tags": [
+      "http",
+      "web-development",
+      "networking"
+    ]
+  },
+  {
+    "question": "编写Python脚本涉及哪些核心知识点？",
+    "standard_answer": "编写Python脚本的关键知识包括：命令行参数解析（使用`argparse`或`getopt`等模块）、文件I/O操作、异常处理、模块与包导入、脚本生命周期管理（设置、执行、清理）、用于依赖隔离的虚拟环境使用、使用日志记录替代基础的`print`语句、用于与外部系统命令交互的子进程管理、跨平台兼容性考量，以及遵循PEP8编码风格指南。",
+    "tags": [
+      "python",
+      "scripting",
+      "software-development"
+    ]
+  },
+  {
+    "question": "请解释什么是协程，尤其是在Python编程语境下。",
+    "standard_answer": "协程是轻量级的用户空间执行单元，用于实现协作式多任务。与操作系统管理的线程不同，协程由应用程序显式调度，避免了内核带来的上下文切换开销。在Python中，协程主要通过Python 3.5引入的async/await语法，或是旧式的yield from语法实现。它们支持非阻塞并发I/O操作，允许程序在await点暂停执行并将控制权交还给事件循环，因此非常适合I/O密集型工作负载。Python的asyncio框架为协程管理提供了内置支持。",
+    "tags": [
+      "python",
+      "concurrency",
+      "asyncio",
+      "coroutines"
+    ]
+  },
+  {
+    "question": "与Python相比，Go语言的优缺点分别是什么？",
+    "standard_answer": "### Go 语言优势：1. 编译为静态链接二进制文件，可轻松部署且无依赖问题。2. 相较于解释型Python，原生执行速度更快。3. 通过goroutine和channel内置并发模型，简化高吞吐量并发服务的开发。4. 标准库丰富，外部依赖需求极低。5. 语法简洁易懂，内置格式化、测试和依赖管理工具。### Go 语言劣势：1. 静态类型导致部分场景下的代码比Python的动态类型更冗长。2. 生态系统较小，尤其是在数据科学、机器学习等小众领域。3. 掌握高级并发模式的学习曲线更陡。### Python 优势：1. 动态类型支持快速原型开发与灵活开发。2. 生态系统极其庞大，对数据科学、Web开发、自动化等领域提供了完善支持。3. 易学易写，拥有庞大的全球社区。4. 几乎所有开发任务都有丰富的库支持。### Python 劣势：1. 解释型执行导致CPU密集型工作负载的性能较慢。2. 全局解释器锁（GIL）限制了CPU密集型任务的真正多线程能力。3. 生产环境中的依赖管理需要额外工具（如虚拟环境）。",
+    "tags": [
+      "go",
+      "python",
+      "programming-languages",
+      "comparison"
+    ]
+  },
+  {
+    "question": "每位开发者都应该掌握的常用Git命令有哪些？",
+    "standard_answer": "常用的核心Git命令包括：1. 基础工作流：`git init`（初始化代码仓库），`git clone`（克隆现有代码仓库），`git add`（暂存变更），`git commit`（提交暂存的变更），`git push`（推送至远程仓库），`git pull`（拉取并合并远程变更）。2. 分支管理：`git branch`（列出/创建分支），`git checkout`/`git switch`（切换分支），`git merge`（合并分支），`git rebase`（将提交变基至其他分支）。3. 历史与状态查看：`git status`（查看当前代码仓库状态），`git log`（查看提交历史），`git diff`（查看提交间或暂存文件的变更）。4. 协作与清理：`git fetch`（下载远程变更但不合并），`git remote`（管理远程代码仓库），`git stash`（临时保存未提交的变更），`git reset`（撤销变更），`git tag`（创建版本标签）。",
+    "tags": [
+      "git",
+      "version-control",
+      "developer-tools"
+    ]
+  },
+  {
+    "question": "请解释Python中`with`关键字的用途与用法。",
+    "standard_answer": "Python中的`with`关键字用于实现上下文管理，可简化文件句柄、网络连接或数据库锁等系统资源的安全处理。它通过调用上下文管理器对象的`__enter__()`和`__exit__()`方法，自动执行初始化和清理逻辑。一个常见的用例是文件处理：`with open('example.txt', 'r') as f: content = f.read()` — 该代码会在代码块执行完毕后自动关闭文件，即使代码块内部发生错误，无需再手动编写`try...finally`清理代码。",
+    "tags": [
+      "python",
+      "context-manager",
+      "syntax"
+    ]
+  },
+  {
+    "question": "Python中的迭代器和生成器有什么区别？",
+    "standard_answer": "1. 定义：迭代器是实现了Python迭代器协议的对象，需要同时实现`__iter__()`和`__next__()`方法。生成器是迭代器的一个特殊子集。2. 创建方式：迭代器可以通过`iter()`函数从任意可迭代对象（如列表、元组）创建，或者通过定义包含所需方法的自定义类来创建。生成器可以通过生成器函数（使用`yield`关键字）或生成器表达式创建。3. 内存使用：从完整集合创建的迭代器（如`iter([1,2,3])`）会一次性将所有数据加载到内存中。生成器采用惰性求值，按需生成值且仅存储当前执行状态，对于大型或无限数据集而言内存效率高得多。4. 遍历方式：标准迭代器除非重新初始化，否则只能遍历一次。生成器除非重新创建，否则也只能遍历一次，但每个`yield`语句都会暂停生成器的执行，使其可以在下次调用`next()`时恢复运行。",
+    "tags": [
+      "python",
+      "iterators",
+      "generators",
+      "memory-management"
+    ]
+  },
+  {
+    "question": "有哪些常见的数据包捕获工具，它们的典型使用场景是什么？",
+    "standard_answer": "常见的数据包捕获工具包括：1. Wireshark：一款基于图形用户界面（GUI）的全功能协议分析器，支持数百种网络协议，支持详细的流量过滤，并可将捕获内容保存到文件中以供后续分析。2. tcpdump：一款适用于Linux/macOS的轻量级命令行工具，用于基础的数据包捕获与分析，语法示例为`tcpdump -i eth0 host 192.168.1.1 and port 80`。3. Charles Proxy：一款跨平台GUI的Web调试代理工具，可以拦截和修改HTTP/HTTPS流量，常用于测试API和调试Web应用程序。4. Fiddler：一款基于Windows的Web调试代理工具，与Charles类似，具备强大的HTTPS解密能力。典型使用场景：调试网络连接问题、分析API流量、优化Web应用性能以及检测恶意网络活动。",
+    "tags": [
+      "networking",
+      "debugging",
+      "packet-capture",
+      "developer-tools"
+    ]
+  },
+  {
+    "question": "使用不同编程语言构建的前端、后端和客户端应用程序之间可以通过哪些方法进行协作？",
+    "standard_answer": "常见的跨语言协作方法包括：1. RESTful API：使用HTTP/HTTPS配合JSON或XML数据格式，是跨服务通信中应用最广泛的标准。2. GraphQL：一种REST的替代方案，允许客户端精准请求所需的数据，减少不必要的数据传输。3. 消息队列：如RabbitMQ或Kafka这类工具，可实现服务之间的异步、松耦合通信。4. gRPC：一款高性能的远程过程调用（RPC）框架，使用HTTP/2和Protocol Buffers，非常适合内部服务间的通信。5. WebSockets：支持客户端与服务器之间的实时双向通信。6. 共享数据模式：使用OpenAPI（适用于REST）或Protobuf（适用于gRPC）这类标准定义，确保不同语言实现之间的数据交换保持一致。",
+    "tags": [
+      "distributed-systems",
+      "api",
+      "cross-language",
+      "software-architecture"
+    ]
+  },
+  {
+    "question": "Python中的迭代器和生成器有什么区别？什么是装饰器及其常见应用场景？",
+    "standard_answer": "1. 迭代器与生成器：迭代器是实现了`__iter__()`和`__next__()`协议以遍历集合的对象，支持惰性求值。生成器是一种特殊类型的迭代器，通过`yield`语句或生成器表达式创建，语法更简洁且会自动实现迭代器协议。2. 装饰器：一种高阶函数，可在不修改其他函数或方法源代码的前提下修改其行为，通常通过`@`语法使用。常见应用场景包括日志记录、性能计时、用户认证、结果缓存以及速率限制。",
+    "tags": [
+      "Python",
+      "Iterators",
+      "Generators",
+      "Decorators"
+    ]
+  },
+  {
+    "question": "描述在网页浏览器中输入URL到最终页面显示的完整流程。",
+    "standard_answer": "1. DNS解析：通过本地DNS缓存或DNS服务器将域名转换为IP地址。 2. TCP握手：通过三次握手与目标服务器建立可靠的TCP连接。如果是HTTPS协议，还需额外进行TLS/SSL握手以加密通信。 3. 发送请求：向服务器发送HTTP/HTTPS请求，包含请求头、请求方法和请求路径。 4. 服务器处理：服务器解析请求，执行业务逻辑，并返回包含状态码、响应头和响应体的响应结果。 5. 浏览器渲染：解析HTML响应，构建DOM树，加载关联资源（CSS、JS、图片），执行JavaScript代码，并将最终页面渲染给用户。",
+    "tags": [
+      "Web Development",
+      "Network Protocols",
+      "Browser Rendering"
+    ]
+  },
+  {
+    "question": "Session和Cookie的核心区别是什么？",
+    "standard_answer": "1. 存储位置：Cookie将数据存储在客户端（浏览器），而Session将数据存储在服务器端。 2. 安全性：Session更安全，因为敏感数据不会暴露给客户端；Cookie容易受到跨站脚本（XSS）攻击。 3. 存储容量：Cookie有严格的大小限制（通常每个Cookie最多4KB），而Session可以存储更大容量的数据。 4. 身份标识：Session使用唯一的会话ID（通常存储在Cookie中）将客户端请求与服务器端的会话数据进行匹配。",
+    "tags": [
+      "Web Development",
+      "Session",
+      "Cookie"
+    ]
+  },
+  {
+    "question": "Redis支持哪些常见的数据结构？",
+    "standard_answer": "Redis常见的数据结构包括：1. 字符串（String）：用于缓存、计数器和会话令牌的基础键值存储。 2. 哈希（Hash）：用于存储嵌套键值对，例如用户个人资料或商品详情。 3. 列表（List）：支持push/pop操作的有序集合，可用于实现队列或消息队列。 4. 集合（Set）：存储唯一元素的无序集合，可用于标签、好友列表和唯一性校验。 5. 有序集合（Sorted Set，简称ZSet）：带有分值的有序集合，可用于实现排行榜或时间序列数据。高级数据结构包括Streams、Geospatial indexes、HyperLogLog和Bitmaps。",
+    "tags": [
+      "Redis",
+      "Data Structures",
+      "Caching"
+    ]
+  },
+  {
+    "question": "SQL查询的完整执行流程是什么？",
+    "standard_answer": "1. 客户端请求：将SQL查询发送到数据库服务器。 2. 解析与校验：解析器检查查询语法并生成解析树。 3. 查询优化：优化器根据表统计信息和索引选择最高效的执行计划。 4. 执行：执行器运行优化后的执行计划，与存储引擎交互以从磁盘读写数据。 5. 返回结果：将最终的查询结果返回给客户端。注意：MySQL 8.0中已弃用查询缓存功能。",
+    "tags": [
+      "SQL",
+      "Database",
+      "Query Execution"
+    ]
+  },
+  {
+    "question": "InnoDB和MyISAM这两种MySQL存储引擎的核心区别是什么？",
+    "standard_answer": "1. 事务：InnoDB支持符合ACID标准的事务，而MyISAM不支持。 2. 锁：InnoDB使用行级锁以获得更好的并发性能；MyISAM使用表级锁。 3. 索引：InnoDB使用聚集索引，将主键作为数据的一部分存储；MyISAM使用非聚集索引，数据与索引分开存储。 4. 特性：InnoDB支持外键和崩溃恢复；MyISAM支持全文搜索。 5. 使用场景：InnoDB非常适合事务型系统；MyISAM更适合读密集型的静态数据场景。",
+    "tags": [
+      "MySQL",
+      "Database Storage Engines",
+      "InnoDB",
+      "MyISAM"
+    ]
+  },
+  {
+    "question": "后端开发最常用的Linux命令有哪些？",
+    "standard_answer": "常用的Linux开发命令包括：文件管理：ls、cd、pwd、mkdir、rm、cp、mv、cat、tail。系统监控：top、htop、ps、netstat/ss、df。网络工具：ssh、scp、curl、wget。文本处理：grep、awk、sed、vim。包管理：apt、yum、pip。DevOps工具：git、tar、sudo、chmod、chown。",
+    "tags": [
+      "Linux",
+      "System Commands",
+      "Backend Development"
+    ]
+  },
+  {
+    "question": "Python后端服务器开发工程师的主要职责是什么？",
+    "standard_answer": "1. 使用Python设计并开发可扩展、可靠的后端服务。 2. 构建并维护用于前端或第三方集成的RESTful/gRPC API。 3. 实现数据库交互（SQL/NoSQL）并优化查询性能。 4. 处理用户认证、授权与会话管理。 5. 部署并监控服务，排查生产环境问题。 6. 与前端、DevOps及产品团队协作交付功能需求。 7. 优化服务性能、处理并发问题并确保系统安全。",
+    "tags": [
+      "Python",
+      "Backend Development",
+      "Server Engineering"
+    ]
+  },
+  {
+    "question": "如何提升Python编程技能？",
+    "standard_answer": "1. 坚持练习：在LeetCode、HackerRank等平台解决编程题。 2. 构建实际项目：开发Web应用、CLI工具或自动化脚本。 3. 学习Python最佳实践：遵循PEP 8规范，使用类型提示，理解内存管理机制。 4. 阅读开源代码：分析热门Python库或框架，学习专业的编码模式。 5. 深入学习核心概念：掌握数据结构、算法、并发（线程、进程、asyncio）以及设计模式。 6. 寻求反馈：与同行进行代码评审，参与开发者社区交流。",
+    "tags": [
+      "Python",
+      "Skill Development",
+      "Programming"
+    ]
+  },
+  {
+    "question": "Python Web开发中的常见挑战或问题有哪些？",
+    "standard_answer": "1. 性能：处理高并发场景，尤其是同步代码；优化Python的GIL（全局解释器锁）的局限性。2. 依赖管理：避免pip依赖包的版本冲突。3. 安全：防范常见的Web漏洞，如SQL注入、XSS（跨站脚本攻击）、CSRF（跨站请求伪造）以及不安全的直接对象引用。4. 可扩展性：设计无状态服务，实现合理的缓存策略，处理分布式系统。5. 调试：排查异步代码、内存泄漏和性能瓶颈问题。6. 框架选择：根据项目使用场景选择合适的框架（Django、Flask、FastAPI）。",
+    "tags": [
+      "Python",
+      "Web Development",
+      "Backend Challenges"
+    ]
+  },
+  {
+    "question": "什么是Python装饰器？",
+    "standard_answer": "Python装饰器是一种可调用对象，能够在不修改原函数、方法或类源代码的前提下，修改其行为。通常会包装目标对象，在被包装对象执行前后添加自定义逻辑，常用于实现日志记录、性能统计、权限验证等横切关注点功能。",
+    "tags": [
+      "Python",
+      "装饰器"
+    ]
+  },
+  {
+    "question": "怎样编写一个Python装饰器？",
+    "standard_answer": "常见两种实现方式：1. 嵌套函数式：定义外层函数接收目标函数作为参数，内部定义包装函数添加额外逻辑，最后返回内部包装函数；2. 类装饰器：实现__call__方法定义包装逻辑，通过__init__方法接收目标函数。带参数的装饰器需要额外增加一层嵌套来先接收装饰器参数。",
+    "tags": [
+      "Python",
+      "装饰器"
+    ]
+  },
+  {
+    "question": "带变量和不带变量的Python装饰器有什么区别？",
+    "standard_answer": "不带变量的装饰器仅接收目标函数作为唯一参数，遵循基础的嵌套函数/类结构。带变量的装饰器需要额外一层嵌套，先接收装饰器自身的参数，再返回实际的装饰器函数来包装目标函数，实现更灵活的自定义配置。",
+    "tags": [
+      "Python",
+      "装饰器"
+    ]
+  },
+  {
+    "question": "Python可变对象和不可变对象有什么区别？",
+    "standard_answer": "可变对象在创建后可以修改内部状态或值，例如列表、字典、集合；不可变对象创建后无法修改，任何看似修改的操作都会生成新对象，例如整数、字符串、元组、冻结集合。",
+    "tags": [
+      "Python",
+      "数据类型"
+    ]
+  },
+  {
+    "question": "请解释单例模式和工厂模式这两种设计模式",
+    "standard_answer": "1. 单例模式：创建型设计模式，确保一个类仅有一个实例，并提供全局访问该实例的入口，常用于日志系统、数据库连接池、配置管理器等场景。2. 工厂模式：创建型设计模式，通过工厂方法封装对象实例化逻辑，客户端无需关注具体创建过程，仅通过统一接口获取对象，适用于需要灵活扩展对象类型的场景。",
+    "tags": [
+      "设计模式",
+      "单例模式",
+      "工厂模式"
+    ]
+  },
+  {
+    "question": "MySQL索引相关知识",
+    "standard_answer": "MySQL索引是用于加速数据库表数据查询的数据结构，会增加写入操作的开销和存储空间占用。常见类型包括B-tree索引、哈希索引、全文索引等，其原理类似书籍目录，可避免全表扫描，快速定位目标数据行。",
+    "tags": [
+      "MySQL",
+      "数据库索引"
+    ]
+  },
+  {
+    "question": "哈希表和B+树有什么区别？",
+    "standard_answer": "1. 适用场景：哈希表擅长精确匹配查询（平均O(1)时间复杂度），但不支持范围查询、排序遍历；B+树专为范围查询优化，是关系型数据库主流索引结构。2. 存储结构：哈希表将数据存储在无序的桶中，B+树是平衡树结构，所有叶子节点按顺序链接。3. 性能稳定性：哈希表可能因哈希碰撞导致性能下降，B+树通过维持树平衡保证读写性能稳定。",
+    "tags": [
+      "数据结构",
+      "哈希表",
+      "B+树"
+    ]
+  },
+  {
+    "question": "Cookie和Session有什么区别？",
+    "standard_answer": "1. 存储位置：Cookie存储在客户端浏览器，Session存储在服务器端。2. 安全性：Cookie易受XSS攻击，Session通过仅传输会话ID到客户端更安全。3. 存储限制：Cookie单条数据大小约4KB，Session无严格大小限制（依赖服务器存储）。4. 生命周期：Cookie可设置持久化过期时间，Session默认随浏览器关闭失效。",
+    "tags": [
+      "Web开发",
+      "Cookie",
+      "Session"
+    ]
+  },
+  {
+    "question": "Cookie的生存周期是永久的吗？",
+    "standard_answer": "并非永久。Cookie分为会话Cookie（未设置过期时间，浏览器关闭即失效）和持久Cookie（设置了Expires或Max-Age属性，跨浏览器会话保留），即使持久Cookie也有明确的过期时间，不存在真正永久有效的Cookie。",
+    "tags": [
+      "Web开发",
+      "Cookie"
+    ]
+  },
+  {
+    "question": "Session的生存周期在一次会话关闭后结束，刷新浏览器会有什么结果？",
+    "standard_answer": "默认情况下Session通过会话Cookie存储，浏览器关闭后会话Cookie被删除，此时刷新浏览器（重新打开浏览器后刷新）会丢失原会话ID，服务器将为用户创建新的空会话。若在同一浏览器会话内刷新，则会话ID保留，Session状态保持有效。",
+    "tags": [
+      "Web开发",
+      "Session"
+    ]
+  },
+  {
+    "question": "面向对象的三大特性中，继承和多态在Python中如何体现？",
+    "standard_answer": "1. 继承：Python支持子类继承父类的属性和方法，子类可重写父类方法或新增自定义方法，语法为`class SubClass(SuperClass): ...`。2. 多态：Python通过鸭子类型实现多态，不同类的对象可通过统一接口调用，无需关心具体类型，例如接收一个「形状」父类参数的函数，可兼容实现了draw()方法的圆形、方形子类对象。",
+    "tags": [
+      "Python",
+      "面向对象编程",
+      "继承",
+      "多态"
+    ]
+  },
+  {
+    "question": "Python类的继承是深度优先还是广度优先？",
+    "standard_answer": "Python 2的经典类（未继承object）采用深度优先左到右的方法解析顺序；Python 3默认的新式类（继承自object）采用C3线性化算法（即MRO），可解决菱形继承问题，生成一致的祖先类线性顺序。",
+    "tags": [
+      "Python",
+      "面向对象编程",
+      "继承"
+    ]
+  },
+  {
+    "question": "Cookie、Session、Token的区别及应用场景",
+    "standard_answer": "区别：1. 存储位置：Cookie（客户端）、Session（服务器端）、Token（客户端，通常存在本地存储/会话存储或Cookie）。2. 状态性：Token是无状态的，服务器不存储用户数据；Session是有状态的，服务器存储会话数据。3. 安全性：Token（如JWT）更适合防CSRF攻击，Session依赖会话IDCookie易受XSS。应用场景：Cookie用于存储少量非敏感客户端数据；Session用于传统Web应用的用户认证；Token用于RESTful API、无状态认证、跨服务认证（如OAuth2）。",
+    "tags": [
+      "Web开发",
+      "Cookie",
+      "Session",
+      "Token"
+    ]
+  },
+  {
+    "question": "MongoDB和PostgreSQL相关对比",
+    "standard_answer": "1. MongoDB：文档型NoSQL数据库，以BSON格式存储灵活的半结构化数据，适合快速开发、水平扩展、非结构化数据场景，例如内容管理、实时分析。2. PostgreSQL：开源关系型SQL数据库，支持复杂查询、事务、ACID合规性，适合结构化数据、严格schema、复杂关系模型场景，例如电商、金融系统。",
+    "tags": [
+      "数据库",
+      "MongoDB",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "question": "Python中的*args和**kwargs是什么意思？",
+    "standard_answer": "*args是可变位置参数，用于收集函数接收的额外位置参数并封装为元组。**kwargs是可变关键字参数，用于收集额外的关键字参数并封装为字典。",
+    "tags": [
+      "Python",
+      "*args",
+      "**kwargs"
+    ]
+  },
+  {
+    "question": "谈一谈Python中的装饰器",
+    "standard_answer": "Python装饰器是一种可调用对象，可在不修改原函数源代码的前提下扩展原函数功能。它通常利用闭包原理，接收一个函数作为输入并返回该函数的包装版本。常见应用场景包括日志记录、权限控制、性能统计和缓存等。",
+    "tags": [
+      "Python",
+      "装饰器",
+      "闭包"
+    ]
+  },
+  {
+    "question": "Python的垃圾回收机制以及内存管理",
+    "standard_answer": "### 垃圾回收机制\nPython以引用计数为核心机制，辅以标记清除和分代回收：\n1. 引用计数：每个对象维护引用计数，引用新增时计数加1，引用销毁或作用域失效时计数减1，计数为0的对象会被回收。但无法解决循环引用问题，标记清除机制通过检测并回收不可达的循环引用对象来修复此问题。\n2. 分代回收：将对象按存活时间分为三代，存活越久的对象回收频率越低，以优化回收性能。\n\n### 内存管理\nPython通过内存池机制管理小对象（小于256KB），避免频繁调用操作系统内存接口产生的开销。大对象直接通过C语言的malloc/free分配内存。小对象被销毁后，内存不会立即归还操作系统，而是放回内存池供重复使用。",
+    "tags": [
+      "Python",
+      "垃圾回收",
+      "内存管理",
+      "引用计数"
+    ]
+  },
+  {
+    "question": "Python多线程",
+    "standard_answer": "Python多线程受限于全局解释器锁（GIL），任意时刻仅允许一个线程执行Python字节码。因此计算密集型多线程程序性能往往不如单线程，而IO密集型程序可通过IO等待时释放GIL来发挥多线程优势。GIL源于CPython的历史设计约束，简化了解释器内部状态的线程安全管理。",
+    "tags": [
+      "Python",
+      "多线程",
+      "GIL"
+    ]
+  },
+  {
+    "question": "说明os、sys模块不同，并列举常用的模块方法",
+    "standard_answer": "### 差异\n1. os模块：提供操作系统交互的高层封装，用于文件系统操作、路径管理、操作系统级进程交互等。\n2. sys模块：提供与Python解释器交互的变量和函数，用于控制Python运行时环境。\n\n### 常用方法\nos模块：os.getcwd()、os.remove()、os.walk()、os.makedirs()、os.mkdir()、os.rmdir()、os.removedirs()、os.listdir()、os.path.join()、os.path.getsize()、os.path.exists()、os.path.isabs()\nsys模块：sys.argv、sys.exit()、sys.maxunicode、sys.modules、sys.path、sys.stdout、sys.stdin、sys.stderr",
+    "tags": [
+      "Python",
+      "os模块",
+      "sys模块"
+    ]
+  },
+  {
+    "question": "什么是lambda表达式？它有什么好处？",
+    "standard_answer": "lambda表达式是匿名函数，用于定义简单的一次性函数，无需使用def声明正式函数。其优势包括避免为简单功能编写冗余的命名函数、减少代码冗余、简化内联逻辑，不过lambda表达式仅支持单个表达式。",
+    "tags": [
+      "Python",
+      "lambda表达式",
+      "匿名函数"
+    ]
+  },
+  {
+    "question": "Python里面如何拷贝一个对象？",
+    "standard_answer": "Python支持浅拷贝和深拷贝两种方式：\n1. 浅拷贝：仅拷贝父对象，不会递归拷贝内部的子对象，可通过copy模块的copy()方法实现。\n2. 深拷贝：递归拷贝父对象及其所有嵌套子对象，创建完全独立的副本，可通过copy模块的deepcopy()方法实现。",
+    "tags": [
+      "Python",
+      "对象拷贝",
+      "浅拷贝",
+      "深拷贝"
+    ]
+  },
+  {
+    "question": "__new__和__init__的区别",
+    "standard_answer": "1. 执行时机：__new__是类的静态方法，是类实例化时第一个被调用的方法，负责创建并返回类的实例；__init__是实例初始化方法，在__new__返回有效实例后被调用，用于设置实例属性。\n2. 功能差异：__new__控制实例的创建过程，甚至可以返回其他类的实例；__init__仅修改接收的实例，不负责创建实例本身。\n3. 参数差异：__new__的第一个参数是类cls，__init__的第一个参数是实例self。",
+    "tags": [
+      "Python",
+      "__new__",
+      "__init__",
+      "类实例化"
+    ]
+  },
+  {
+    "question": "Python中__new__和__init__的区别是什么？",
+    "standard_answer": "__new__负责构建并返回类对象，__init__负责初始化实例变量且无返回值。实例化类时，__new__会先执行，随后才执行__init__。",
+    "tags": [
+      "python",
+      "面向对象",
+      "特殊方法"
+    ]
+  },
+  {
+    "question": "Python中的协程是什么？",
+    "standard_answer": "Python中的协程最初通过yield实现，执行到yield语句时会交出控制权以执行其他函数。Python3之前可通过原生yield、greenlet及Gevent第三方库实现协程；Python3引入了yield from用于重构生成器；Python3.5及以后版本使用async和await作为yield from、yield的替代语法来实现协程。",
+    "tags": [
+      "python",
+      "协程",
+      "异步编程"
+    ]
+  },
+  {
+    "question": "Python的异常机制是什么？",
+    "standard_answer": "Python中异常是对象，所有异常的基类是Exception。使用try...except...语法捕获异常：若try块中的代码出现被捕获的异常，程序会跳转至except块执行。可使用raise手动触发错误，也可使用assert触发异常，assert仅在__debug__为True时执行，常用于测试场景。",
+    "tags": [
+      "python",
+      "异常处理"
+    ]
+  },
+  {
+    "question": "Python旧式类（经典类）和新式类的区别是什么？",
+    "standard_answer": "二者核心区别在于多继承的方法解析顺序（MRO）：1. 经典类采用深度优先搜索，按从左至右顺序遍历每个父类的完整继承链；2. 新式类采用C3线性化算法，先按从左至右收集所有父类，再计算一致的线性化顺序以避免歧义查找。Python3中默认使用新式类。",
+    "tags": [
+      "python",
+      "面向对象",
+      "类",
+      "MRO"
+    ]
+  },
+  {
+    "question": "Python中的classmethod、staticmethod和property分别是什么？有什么作用？",
+    "standard_answer": "三者均为作用于类方法的装饰器：1. @classmethod：装饰类方法，第一个参数为cls（类本身），可直接通过类调用无需实例化；2. @staticmethod：装饰静态方法，无隐式第一个参数（既非self也非cls），与类命名空间中的普通函数无异；3. @property：将类方法转换为属性使用，可通过实例属性的方式调用方法，还可搭配@<属性名>.setter和@<属性名>.deleter实现可写、可删除属性。",
+    "tags": [
+      "python",
+      "面向对象",
+      "装饰器"
+    ]
+  },
+  {
+    "question": "Python中的绑定方法和未绑定方法是什么？",
+    "standard_answer": "1. 绑定方法：已绑定至类实例的方法，调用时自动将实例作为第一个参数（self）传入；2. 未绑定方法：未绑定至任何类实例的方法，例如直接通过类访问的类方法、静态方法，或未绑定实例的实例方法。",
+    "tags": [
+      "python",
+      "面向对象",
+      "方法"
+    ]
+  },
+  {
+    "question": "Python中的上下文管理器是什么？",
+    "standard_answer": "上下文管理器是配合with语句使用的工具，主要用于文件操作、数据库连接、网络操作等场景，可自动完成资源清理。进入上下文时会调用对象的__enter__方法，其返回值将在with块中使用；若执行中出现异常，会调用__exit__方法，该方法接收异常类型、异常信息、回溯对象三个参数，可处理异常或完成资源释放。",
+    "tags": [
+      "python",
+      "上下文管理器",
+      "with语句"
+    ]
+  },
+  {
+    "question": "functools的wraps有什么作用？",
+    "standard_answer": "functools.wraps是一个装饰器，用于保留被装饰函数的元数据（如__name__、__doc__等）。当使用装饰器包装函数时，原函数会被替换为包装函数，丢失原有元数据，wraps可抵消这一副作用，避免影响调试、自省等依赖函数元数据的操作。",
+    "tags": [
+      "python",
+      "functools",
+      "装饰器"
+    ]
+  },
+  {
+    "question": "ORM的实现原理是什么？",
+    "standard_answer": "ORM（对象关系映射）通常利用Python的描述符协议（__get__、__set__、__delete__）实现Python类与数据库表的映射。类属性对应数据库字段，当属性被赋值、访问或删除时，会触发描述符的对应方法，将这些操作转换为SQL语句与数据库交互，帮助开发者通过Python对象而非原生SQL操作数据库。",
+    "tags": [
+      "python",
+      "ORM",
+      "数据库",
+      "描述符"
+    ]
+  },
+  {
+    "question": "Python中迭代器和生成器的区别是什么？",
+    "standard_answer": "生成器是特殊的迭代器：1. 生成器自动实现迭代器协议，无需手动定义__iter__和__next__方法，可通过yield语句或生成器表达式创建；2. 标准迭代器需显式实现迭代器协议：__iter__返回自身，__next__返回下一个元素或抛出StopIteration异常；3. 生成器会在yield点暂停执行并可恢复，迭代器则遵循预定义的迭代逻辑。生成器还可更灵活地修改当前迭代值。",
+    "tags": [
+      "python",
+      "迭代器",
+      "生成器"
+    ]
+  },
+  {
+    "question": "type()函数的作用是什么？",
+    "standard_answer": "type()函数有两种主要用途：1. 传入单个参数时，返回该参数的类型对象，等价于对象的__class__属性；2. 传入三个参数（类名、父类元组、属性字典）时，动态创建并返回一个新的类对象。此外，Python中所有类都是type元类的实例。",
+    "tags": [
+      "python",
+      "内置函数",
+      "元类"
+    ]
+  },
+  {
+    "question": "Python中列表与元组的异同是什么？",
+    "standard_answer": "相同点：1. 均为可容纳任意对象的有序容器；2. 均为可迭代对象，支持索引、切片、成员测试操作。不同点：1. 列表是可变类型，可修改元素、长度或顺序，使用方括号[]定义；2. 元组是不可变类型，创建后无法修改其元素或结构，使用圆括号()定义（也可仅用逗号创建），且元组比列表更节省内存、访问速度更快。",
+    "tags": [
+      "python",
+      "数据结构",
+      "列表",
+      "元组"
+    ]
+  },
+  {
+    "question": "Python中的列表是如何实现的？",
+    "standard_answer": "Python列表采用分离式动态顺序表实现：内部使用连续的指针数组存储指向Python对象的引用，并预先分配额外的缓冲区以支持高效的尾部追加和插入操作。当缓冲区耗尽时，Python会分配更大的连续内存块并复制现有元素，从而保证尾部追加操作的均摊时间复杂度为O(1)。",
+    "tags": [
+      "python",
+      "数据结构",
+      "列表",
+      "实现原理"
+    ]
+  },
+  {
+    "question": "Python列表的索引查询的时间复杂度是多少？",
+    "standard_answer": "O(1)（常数时间）。由于列表采用连续数组实现，通过索引访问元素时可直接计算目标元素的内存地址，无需遍历列表。",
+    "tags": [
+      "python",
+      "列表",
+      "时间复杂度"
+    ]
+  },
+  {
+    "question": "Python字典的实现原理是什么？",
+    "standard_answer": "Python字典采用哈希表（散列表）实现，核心要点如下：1. 哈希函数：使用内置hash()函数计算键的哈希值，以此确定键值对存储的桶索引；2. 冲突处理：通过开放寻址法（线性探测）解决哈希冲突（旧版CPython曾使用分离链接法）；3. 扩容机制：当负载因子（键值对数量/桶数量）超过阈值时，会扩容哈希表以减少冲突、提升性能；4. 键的要求：键必须是可哈希的（需正确实现__hash__和__eq__方法），可变对象如列表无法作为键；5. Python3.7及以后版本的字典会保留键的插入顺序，此前版本不保证。",
+    "tags": [
+      "python",
+      "数据结构",
+      "字典",
+      "哈希表"
+    ]
+  },
+  {
+    "question": "什么是pickling和unpickling？",
+    "standard_answer": "使用Python的Pickle模块将任意Python对象转换为字符串，并通过dump函数将其转储到文件中的过程称为pickling；反之，从存储的字符串文件中提取原始Python对象的过程称为unpickling。",
+    "tags": [
+      "Python",
+      "Pickle",
+      "序列化",
+      "反序列化"
+    ]
+  },
+  {
+    "question": "有哪些工具可以帮助debug或做静态分析？",
+    "standard_answer": "常见的工具包括：1. PyChecker，一款静态分析工具，可报告源代码中的错误及其类型和复杂度；2. Pylint，用于检查代码是否符合编码标准的工具；3. dis，用于查看Python对象的字节码。",
+    "tags": [
+      "Python",
+      "调试",
+      "静态分析",
+      "开发工具"
+    ]
+  },
+  {
+    "question": "Python中的作用域是什么？",
+    "standard_answer": "在Python中，对象的作用域由代码赋值的位置决定。查找变量时，Python会按照本地作用域→当前作用域嵌入的嵌套本地作用域→全局/模块作用域→内置作用域的顺序进行搜索。",
+    "tags": [
+      "Python",
+      "变量作用域",
+      "名称解析"
+    ]
+  },
+  {
+    "question": "Python的参数传递是值传递还是引用传递？",
+    "standard_answer": "Python的参数传递通常被称为按对象引用传递：可变对象在函数内修改会影响原始对象，不可变对象的行为类似按值传递，因为其状态无法被修改。",
+    "tags": [
+      "Python",
+      "函数参数",
+      "传值",
+      "传引用"
+    ]
+  },
+  {
+    "question": "写一个函数，输入一个字符串，返回倒序排列的结果",
+    "standard_answer": "可以使用Python的切片语法实现：\n```python\ndef reverse(text):\n return text[::-1]\n```\n该方法通过[::-1]对字符串进行逆序切片，返回倒序后的字符串。",
+    "tags": [
+      "Python",
+      "字符串操作",
+      "函数",
+      "切片"
+    ]
+  },
+  {
+    "question": "python中is和==的区别是什么？",
+    "standard_answer": "`is`运算符比较的是两个对象在内存中的身份（内存地址），而`==`运算符比较的是两个对象的值是否相等。",
+    "tags": [
+      "Python",
+      "运算符",
+      "身份比较",
+      "值比较"
+    ]
+  },
+  {
+    "question": "什么是Python的闭包？",
+    "standard_answer": "闭包指内层函数引用了外部作用域的变量，并由外层函数返回该内层函数的情况。创建闭包需要满足以下条件：1. 存在嵌套的内层函数；2. 内层函数引用了外层函数的变量（这些变量称为环境变量）；3. 外层函数返回内层函数；4. 环境变量与内层非全局函数共同构成闭包。",
+    "tags": [
+      "Python",
+      "闭包",
+      "嵌套函数"
+    ]
+  },
+  {
+    "question": "什么是Python的自省？",
+    "standard_answer": "Python自省是指在程序运行时检查对象的类型、属性等信息的能力。常用的自省工具包括type()、dir()、getattr()、hasattr()、isinstance()。",
+    "tags": [
+      "Python",
+      "自省",
+      "运行时检查"
+    ]
+  },
+  {
+    "question": "Python并发的解决方案有哪些？",
+    "standard_answer": "常见的Python并发解决方案包括：1. Twisted：事件驱动型网络引擎，无需过多关注线程锁问题，适合高并发场景；2. Tornado：兼具Web服务器和Web框架的高性能网络库，可用于处理高并发，甚至作为游戏服务器；3. Gevent：基于协程的网络库，基于libev和greenlet，API与Python标准库一致；4. Sanic：基于uvloop和httptools实现的高并发异步Web框架。",
+    "tags": [
+      "Python",
+      "并发",
+      "异步编程",
+      "Web框架"
+    ]
+  },
+  {
+    "question": "进程有哪几种状态以及导致转换的事件是什么？",
+    "standard_answer": "进程主要包含5种核心状态：1. 新建态：进程刚被创建，操作系统尚未将其加入可执行进程组，通常已创建进程控制块但未加载到内存；2. 就绪态：进程已完成准备，等待CPU调度执行；3. 运行态：进程正在CPU上实际执行；4. 阻塞态（等待态）：进程因等待某一事件（如I/O操作、资源获取）暂时无法继续执行；5. 退出态：进程终止运行，操作系统将其从可执行进程组中移除。\n\n常见状态转换事件：\n1. 新建→就绪：操作系统准备接纳新进程时完成转换；\n2. 就绪→运行：CPU调度器选择就绪态进程分配CPU资源；\n3. 运行→就绪：进程时间片耗尽，或被更高优先级的就绪进程抢占CPU；\n4. 运行→阻塞：进程请求无法立即获取的资源（如I/O），主动进入等待状态；\n5. 阻塞→就绪：等待的事件完成（如I/O操作结束），进程恢复就绪状态；\n6. 运行→退出：进程正常完成执行、超时、内存不足、非法内存访问、算术错误、父进程终止或主动请求终止；\n7. 就绪→退出：父进程主动终止指定子进程；\n8. 阻塞→退出：父进程终止或进程自身发生异常导致终止。",
+    "tags": [
+      "operating system",
+      "process management",
+      "process states"
+    ]
+  },
+  {
+    "question": "进程与线程的区别是什么？",
+    "standard_answer": "1. 核心定位：进程是操作系统资源分配的最小单位，线程是CPU调度执行的最小单位；\n2. 地址空间：进程拥有独立的私有地址空间，同一进程内的所有线程共享该进程的全部地址空间与系统资源；\n3. 通信方式：进程间通信需要专用的跨进程通信机制（如管道、消息队列），而同进程内的线程可直接通过共享全局变量、静态变量等数据实现高效通信；\n4. 稳定性：多进程程序具备更高的健壮性，单个进程崩溃不会影响其他进程；多线程程序中任意线程出现未捕获的异常都会导致整个进程终止；\n5. 资源开销：进程的创建、销毁与上下文切换的开销远大于线程，因为进程需要维护独立的地址空间和资源集合。",
+    "tags": [
+      "operating system",
+      "process management",
+      "thread management"
+    ]
+  },
+  {
+    "question": "进程通信的几种方式有哪些？请说明无名管道的特点并给出Python实现示例。",
+    "standard_answer": "常见的进程通信方式包括：无名管道、命名管道、消息队列、信号量、共享内存、套接字（Socket）等。\n\n无名管道的特点：\n1. 半双工通信：数据只能在单一方向流动，分别对应读端和写端；\n2. 亲缘限制：仅能用于具有亲缘关系的进程（如父子进程、兄弟进程）之间通信；\n3. 内存特性：本质是内存中的特殊文件，使用常规文件读写API进行操作，仅存在于系统内存中，不会持久化到磁盘。\n\nPython实现示例：通过os模块创建管道，使用fork创建子进程，子进程通过写端发送消息，父进程通过读端接收消息：\n```python\nimport os\nfrom time import sleep\n\ndef child(wpipe):\n while True:\n msg = \"hello world!\".encode()\n os.write(wpipe, msg)\n sleep(2)\n\ndef parent():\n rpipe, wpipe = os.pipe()\n pid = os.fork()\n if pid == 0:\n os.close(rpipe) # 子进程关闭无用的读端\n child(wpipe)\n else:\n os.close(wpipe) # 父进程关闭无用的写端\n with os.fdopen(rpipe, 'r') as f:\n while True:\n recv_data = os.read(rpipe, 1024)\n if not recv_data:\n break\n print(recv_data.decode())\n\nif __name__ == \"__main__\":\n parent()\n```",
+    "tags": [
+      "operating system",
+      "inter-process communication",
+      "python programming"
+    ]
+  },
+  {
+    "question": "消息队列的特点有哪些？",
+    "standard_answer": "消息队列存放在内核中，通过唯一标识符标识。其特点包括：1. 面向记录，消息具有特定格式和优先级；2. 独立于发送方和接收方，进程终止后消息仍保留，可用于无关进程间通信；3. 支持随机读取消息，无需按顺序读取。",
+    "tags": [
+      "操作系统",
+      "进程间通信",
+      "消息队列"
+    ]
+  },
+  {
+    "question": "运行以下Python信号处理程序，在另一个终端执行kill命令发送信号到该进程，程序会有什么输出？",
+    "standard_answer": "程序会打印类似「收到信号 15 <frame object at 0x7ff6ea259630>」的内容，其中15为SIGTERM信号的编号。",
+    "tags": [
+      "Python",
+      "信号处理",
+      "操作系统"
+    ]
+  },
+  {
+    "question": "共享内存的特点是什么？Python中如何实现共享内存？",
+    "standard_answer": "共享内存是最简单的进程间通信方式，允许任意进程访问同一片内存区域，一个进程修改的数据其他进程可立即看到。其特点：1. 多进程共享同一块内存；2. 访问速度与私有内存相当；3. 无需系统调用和内核入口；4. 无额外内存复制开销。Python中可通过multiprocessing模块的Value、Array、Manager等类实现共享内存。",
+    "tags": [
+      "操作系统",
+      "进程间通信",
+      "共享内存",
+      "Python"
+    ]
+  },
+  {
+    "question": "线程同步的常见方式有哪些？Python中如何实现每种方式？",
+    "standard_answer": "线程同步常见四种方式：临界区、事件、互斥量、信号量。1. 临界区：仅拥有临界区的线程可访问受保护的资源或代码段，其他线程将被挂起直至释放临界区，Python中使用threading.Lock()实现。2. 互斥量：为资源引入锁定/非锁定状态，线程修改共享数据前先锁定资源，其他线程无法操作直至释放，Python中同样使用threading.Lock()实现。3. 事件：可自定义事件，线程会阻塞直至事件触发，Python中使用threading.Event()实现。4. 信号量：控制对资源的并发访问数量，Python中使用threading.Semaphore()实现。",
+    "tags": [
+      "Python",
+      "线程同步",
+      "并发编程",
+      "操作系统"
+    ]
+  },
+  {
+    "question": "用户线程与内核线程的区别是什么？",
+    "standard_answer": "主要区别如下：1. 内核可见性：内核线程对操作系统可见，用户线程不可见。2. 管理方式：用户线程的创建、撤销等操作无需内核支持，由用户空间程序管理；内核线程需内核完成创建、撤销等操作。3. 阻塞影响：用户线程执行系统调用时会阻塞所属进程的所有线程；内核线程执行系统调用仅阻塞自身，不影响其他线程。4. 调度单元：用户线程的CPU调度以进程为单位，线程调度由用户程序完成；内核线程以线程为调度单元，由系统线程调度器负责。5. 运行模式：用户线程仅运行在用户态；内核线程可运行在任意特权模式。另外两者优缺点不同：用户线程切换无需内核态特权，可定制调度算法且跨平台，但无法利用多核CPU；内核线程可利用多核，但调度由系统完成且跨平台性差。",
+    "tags": [
+      "操作系统",
+      "线程",
+      "并发编程"
+    ]
+  },
+  {
+    "question": "进程池和线程池的原理是什么？",
+    "standard_answer": "两者原理类似：预先创建固定数量的工作进程/线程，使其处于空闲状态；当有任务需要执行时，唤醒一个空闲的工作进程/线程来执行任务，任务完成后重新回到空闲状态。该模式避免了频繁创建和销毁线程/进程的高开销。",
+    "tags": [
+      "操作系统",
+      "并发编程",
+      "线程池",
+      "进程池"
+    ]
+  },
+  {
+    "question": "进程产生死锁的原因是什么？死锁产生的四个必要条件有哪些？",
+    "standard_answer": "死锁产生的原因包括：1. 系统资源不足；2. 进程运行推进顺序不合适；3. 资源分配不当。四个必要条件：1. 互斥条件：一个资源每次只能被一个进程访问，其他进程无法访问已分配的资源；2. 请求与保持条件：进程持有已分配资源的同时，等待其他进程的资源；3. 不剥夺条件：进程已获得的资源无法被强行抢占，只能由进程自身释放；4. 循环等待条件：存在一个封闭的进程链，每个进程都持有下一个进程所需的资源。",
+    "tags": [
+      "操作系统",
+      "死锁",
+      "并发编程"
+    ]
+  },
+  {
+    "question": "操作系统的四个核心特性是什么？",
+    "standard_answer": "操作系统的四个核心特性：1. 并行性：两个及以上事件在同一物理时刻同时发生。2. 共享性：系统资源可供内存中多个进程共同使用，不同资源有不同的共享方式。3. 虚拟性：通过分时或分空间技术，将物理硬件资源转换为多个逻辑对应物。4. 异步性：在多道程序环境下，多个进程可并发执行，且执行顺序和时机不确定。",
+    "tags": [
+      "操作系统",
+      "操作系统基础"
+    ]
+  },
+  {
+    "question": "什么是缓冲区溢出？其危害和原因分别是什么？",
+    "standard_answer": "缓冲区溢出是指向缓冲区填充数据时，数据量超过缓冲区最大容量，溢出的数据覆盖了合法数据。危害包括：程序崩溃导致拒绝服务，以及被攻击者利用执行恶意代码。主要原因是未对用户输入进行有效检查。",
+    "tags": [
+      "操作系统",
+      "软件安全",
+      "缓冲区溢出"
+    ]
+  },
+  {
+    "question": "操作系统中常见的进程调度策略有哪些？",
+    "standard_answer": "常见的进程调度策略包括：1. 优先级调度：根据进程优先级分配CPU时间；2. 时间片轮转调度：按循环顺序为每个进程分配固定时间片；3. 多级反馈队列调度：使用多个优先级队列，每个队列配有不同时间片，进程可在队列间移动以适配调度需求。",
+    "tags": [
+      "操作系统",
+      "进程调度"
+    ]
+  },
+  {
+    "question": "TCP为什么需要三次握手？",
+    "standard_answer": "三次握手的核心目的是防止已失效的连接请求报文段误传到服务端引发错误连接，同时同步通信双方的初始序列号，确保双方都能确认彼此的收发能力正常，建立可靠的双向连接。",
+    "tags": [
+      "TCP",
+      "计算机网络",
+      "三次握手"
+    ]
+  },
+  {
+    "question": "TCP和UDP有什么区别？",
+    "standard_answer": "TCP是面向连接的传输控制协议，提供可靠的字节流服务，需通过三次握手建立连接，支持超时重传、流量控制、数据校验等机制；UDP是无连接的用户数据报协议，提供不可靠的快速数据传输服务，无需建立连接即可发送数据，开销更小。",
+    "tags": [
+      "TCP",
+      "UDP",
+      "计算机网络",
+      "传输协议"
+    ]
+  },
+  {
+    "question": "TCP/IP的流量控制是如何实现的？",
+    "standard_answer": "TCP流量控制主要通过滑动窗口机制实现，通过动态调整窗口大小控制发送方的发送速率，避免接收方来不及处理数据导致丢包。",
+    "tags": [
+      "TCP",
+      "流量控制",
+      "计算机网络"
+    ]
+  },
+  {
+    "question": "HTTP的长连接和短连接有什么区别？",
+    "standard_answer": "短连接指客户端与服务端每完成一次HTTP请求就断开TCP连接，每次请求都需重新建立连接；长连接指首次HTTP请求建立的TCP连接会保持开启状态，后续请求可复用该连接，减少连接建立和断开的开销。",
+    "tags": [
+      "HTTP",
+      "长连接",
+      "短连接",
+      "计算机网络"
+    ]
+  },
+  {
+    "question": "同步与异步、阻塞与非阻塞的区别是什么？",
+    "standard_answer": "同步和异步关注消息通信机制：同步调用会在获取结果前阻塞当前调用，直到返回结果；异步调用发出后立即返回，结果通过回调等方式后续获取。阻塞与非阻塞关注程序等待调用结果的状态：阻塞调用在结果返回前挂起当前线程；非阻塞调用不会挂起线程，会立即返回，需通过轮询或事件通知获取结果。",
+    "tags": [
+      "同步异步",
+      "阻塞非阻塞",
+      "IO模型",
+      "计算机编程"
+    ]
+  },
+  {
+    "question": "Cookies和Session有什么区别？",
+    "standard_answer": "Cookie是存储在客户端的小型文本数据，用于持久化保存用户会话相关信息，可由服务端设置并随请求发送；Session是存储在服务端的会话数据，通过客户端Cookie中的Session ID关联对应会话，相比Cookie更安全，适合存储敏感信息。",
+    "tags": [
+      "Cookie",
+      "Session",
+      "Web开发",
+      "会话管理"
+    ]
+  },
+  {
+    "question": "什么是TCP粘包？发生TCP粘包后如何处理？",
+    "standard_answer": "TCP粘包是指发送方发送的多个独立数据包在接收方的缓存中被合并为一个数据包，导致无法正确区分数据边界。处理方式包括：1. 关闭TCP默认的Nagle算法减少数据合并；2. 应用层格式化数据，添加固定的起始/结束标记，或在数据头部携带数据长度字段，用于准确拆分数据包。UDP不会出现粘包问题，因其基于数据报传输，保留每个数据包的边界。",
+    "tags": [
+      "TCP粘包",
+      "TCP",
+      "计算机网络",
+      "应用层优化"
+    ]
+  },
+  {
+    "question": "TCP中的TIME_WAIT状态是什么情况？出现过多CLOSE_WAIT可能是什么原因？",
+    "standard_answer": "TIME_WAIT是主动断开TCP连接的一方进入的状态：当主动方发送FIN包并收到对方的ACK+FIN包后，会进入TIME_WAIT状态，持续2倍的最长报文段寿命（2MSL）后进入CLOSED状态，用于确保最后一个ACK包能到达对方，避免残留连接影响后续通信。过多CLOSE_WAIT通常是因为被动关闭方未正确调用socket关闭接口，导致连接一直处于待关闭状态。",
+    "tags": [
+      "TCP状态",
+      "TIME_WAIT",
+      "CLOSE_WAIT",
+      "计算机网络"
+    ]
+  },
+  {
+    "question": "epoll和select有什么区别？边缘触发和水平触发的区别是什么？",
+    "standard_answer": "epoll与select的核心区别：1. 事件管理方式：epoll通过红黑树管理监听事件，仅返回已就绪的事件，无需每次遍历所有监听项；select使用位图管理事件，每次调用需遍历所有监听事件，并发支持上限较低。2. 触发模式：epoll支持水平触发和边缘触发两种模式，select仅支持水平触发。边缘触发与水平触发的区别：水平触发下，只要事件未处理完成，每次监听都会返回该就绪事件；边缘触发下，仅当事件状态发生变化时才会返回一次就绪通知，需一次性处理完所有关联数据。",
+    "tags": [
+      "epoll",
+      "select",
+      "IO多路复用",
+      "边缘触发",
+      "水平触发"
+    ]
+  },
+  {
+    "question": "请描述TCP的三次握手和四次挥手过程。",
+    "standard_answer": "三次握手：1. 客户端发送SYN=1、seq=x的报文，进入SYN_SENT状态，发起连接请求；2. 服务端收到后回复ACK=1、ack=x+1，同时发送SYN=1、seq=y的报文，进入SYN_RCVD状态；3. 客户端收到后回复ACK=1、ack=y+1，进入ESTABLISHED状态，服务端收到后也进入ESTABLISHED状态，连接建立完成。\n四次挥手：1. 主动关闭方发送FIN=1、seq=u的报文，进入FIN_WAIT_1状态，请求关闭连接；2. 被动关闭方收到后回复ACK=1、ack=u+1，进入CLOSE_WAIT状态，主动方进入FIN_WAIT_2状态；3. 被动关闭方完成剩余数据发送后，发送FIN=1、seq=v的报文，进入LAST_ACK状态；4. 主动方收到后回复ACK=1、ack=v+1，进入TIME_WAIT状态，等待2MSL后进入CLOSED状态，被动方收到ACK后立即进入CLOSED状态。",
+    "tags": [
+      "TCP",
+      "三次握手",
+      "四次挥手",
+      "计算机网络"
+    ]
+  },
+  {
+    "question": "数据库事务的四个特性及含义",
+    "standard_answer": "数据库事务具有ACID四大特性：1. 原子性：事务内所有操作要么全部完成，要么全部失败回滚，如同事务从未执行；2. 一致性：事务执行前后，数据库的完整性约束始终保持完好；3. 隔离性：并发事务之间相互隔离，同一时间通常仅一个事务可操作同一数据；4. 持久性：事务提交后，操作结果将永久持久化到数据库，不会被回滚。",
+    "tags": [
+      "数据库",
+      "事务",
+      "ACID"
+    ]
+  },
+  {
+    "question": "数据库索引使用了什么数据结构？",
+    "standard_answer": "数据库索引通常使用B+树作为核心数据结构，其中主键索引使用B+树存储完整行数据，非主键索引的B+树叶子节点存储主键值，部分场景也会使用B树实现索引。",
+    "tags": [
+      "数据库索引",
+      "数据结构",
+      "B树",
+      "B+树"
+    ]
+  },
+  {
+    "question": "数据库优化的思路",
+    "standard_answer": "数据库优化可从SQL语句、索引、表结构和配置等维度展开：1. SQL语句优化：避免在WHERE子句中使用!=、<>操作符及NULL判断，否则引擎会放弃索引转而全表扫描；使用EXISTS替代IN以提升查询效率；仅查询需要的字段，避免使用SELECT *；使用JOIN代替子查询减少嵌套开销；合理设置字段属性，例如将字段设为NOT NULL以避免引擎额外的NULL值对比。",
+    "tags": [
+      "数据库优化",
+      "SQL优化",
+      "索引优化"
+    ]
+  },
+  {
+    "question": "MySQL中myisam与innodb的区别",
+    "standard_answer": "MySQL的MyISAM和InnoDB存储引擎主要区别如下：1. 事务支持：InnoDB支持ACID事务，MyISAM不支持；2. 锁粒度：InnoDB支持行级锁，MyISAM仅支持表级锁；3. MVCC支持：InnoDB支持多版本并发控制，MyISAM不支持；4. 外键支持：InnoDB支持外键约束，MyISAM不支持；5. 全文索引：InnoDB在较新版本前不支持全文索引，MyISAM原生支持全文索引；6. 数据存储：InnoDB使用聚簇索引存储完整行数据，MyISAM将索引和数据分离存储。",
+    "tags": [
+      "MySQL",
+      "存储引擎",
+      "MyISAM",
+      "InnoDB"
+    ]
+  },
+  {
+    "question": "Redis支持的数据类型",
+    "standard_answer": "Redis支持多种数据类型，常用的包括字符串（String）、哈希（Hash）、列表（List）、集合（Set）、有序集合（Sorted Set/ZSet），此外还支持位图、HyperLogLog、Geospatial索引、Stream等扩展类型。",
+    "tags": [
+      "Redis",
+      "数据类型"
+    ]
+  },
+  {
+    "question": "redis持久化的几种方式",
+    "standard_answer": "Redis提供两种主流持久化方式：1. RDB快照持久化：默认开启，将某一时刻的内存数据完整写入二进制快照文件，恢复速度快但可能丢失最后一次快照后的部分数据；2. AOF日志持久化：将每条执行的写命令追加到日志文件，重启时通过重放AOF日志恢复数据，可配置同步策略平衡性能和数据安全性。此外Redis还支持RDB+AOF混合持久化。",
+    "tags": [
+      "Redis",
+      "持久化",
+      "RDB",
+      "AOF"
+    ]
+  },
+  {
+    "question": "redis如何实现热数据缓存？",
+    "standard_answer": "Redis通过内存淘汰策略实现热数据缓存，当内存使用达到配置上限时，会根据指定策略自动淘汰数据。Redis提供6种淘汰策略：volatile-LRU（从设置过期时间的键中淘汰最近最少使用的数据）、volatile-TTL（从设置过期时间的键中淘汰即将过期的数据）、volatile-RANDOM（随机淘汰设置了过期时间的键）、allkeys-LRU（从所有键中淘汰最近最少使用的数据）、allkeys-random（随机淘汰所有键中的数据）、no-enviction（禁止淘汰数据）。",
+    "tags": [
+      "Redis",
+      "缓存淘汰",
+      "热数据缓存"
+    ]
+  },
+  {
+    "question": "Redis 常见的性能问题都有哪些？",
+    "standard_answer": "Redis常见性能问题包括：1. RDB快照阻塞：Master节点执行RDB快照时，会fork子进程写入快照，主线程会短暂阻塞，影响服务响应；2. AOF持久化开销：AOF日志追加和重放会带来额外IO开销，同步频率过高会严重影响性能；3. 主从复制瓶颈：跨机房主从复制会增加延迟，大量从库同步会加重Master节点负载；4. 单线程模型限制：Redis核心命令处理为单线程，慢命令会阻塞整个服务。",
+    "tags": [
+      "Redis",
+      "性能优化",
+      "主从复制",
+      "持久化"
+    ]
+  },
+  {
+    "question": "mysql字符集和排序规则？",
+    "standard_answer": "MySQL中一个字符集对应至少一种排序规则，例如utf8字符集有utf8_general_ci、utf8_general_cs等。排序规则命名格式为：字符集名_语言_后缀。其中后缀含义：_ci表示不区分大小写的排序方式，_cs表示区分大小写的排序方式，_bin表示基于字符编码的二进制排序，不涉及人类语言规则。常用字符集包括utf8和utf8mb4（支持emoji等4字节字符）。",
+    "tags": [
+      "MySQL",
+      "字符集",
+      "排序规则"
+    ]
+  },
+  {
+    "question": "varchar与char的区别是什么？大小限制？utf8字符集下varchar最多能存多少个字符？",
+    "standard_answer": "核心区别：char是固定长度字符串类型，varchar是可变长度字符串类型，varchar存储实际字符串内容的同时会额外记录字符串长度的字节数。两者的M参数均代表可存储的最大字符数：varchar的总最大字节数为65535，不同编码下可存储的字符数不同；char最多可存储255个字符，实际占用字节数随编码变化。在UTF8编码（每个字符占3字节）下，varchar最多可存储约21845个字符（需扣除额外的长度记录字节和行开销）。",
+    "tags": [
+      "MySQL",
+      "数据类型",
+      "char",
+      "varchar"
+    ]
+  },
+  {
+    "question": "primary key和unique的区别？",
+    "standard_answer": "主键（PRIMARY KEY）和唯一键（UNIQUE KEY）的主要区别如下：1. 数量限制：一个表只能有一个主键，但可以包含多个唯一键；2. 空值限制：主键不允许为空值，唯一键约束的列允许为空（MySQL中允许存在多个NULL值）；3. 业务定位：主键是表的唯一标识符，用于唯一标识每一行数据；唯一键用于保证指定列的唯一性，但并非表的唯一标识。",
+    "tags": [
+      "MySQL",
+      "主键",
+      "唯一键",
+      "数据约束"
+    ]
+  },
+  {
+    "question": "外键有什么用，是否该用外键？外键一定需要索引吗？",
+    "standard_answer": "外键的作用是减少数据冗余，保证跨表数据的一致性和完整性。是否使用外键需根据业务场景判断：若业务逻辑复杂、对数据一致性要求较高，建议使用外键；若业务简单或追求极致性能，可通过应用层逻辑保证数据一致性，无需使用外键。外键通常需要创建索引：因为外键在查询、更新、删除关联数据时需要快速查找匹配的行，若没有索引会导致全表扫描，降低性能。",
+    "tags": [
+      "MySQL",
+      "外键",
+      "数据完整性",
+      "索引"
+    ]
+  },
+  {
+    "question": "索引有什么用？",
+    "standard_answer": "数据库索引的核心作用包括：1. 大幅提升查询效率，减少全表扫描的开销；2. 加速排序和分组操作；3. 唯一索引可以保证列数据的唯一性；4. 加速表与表之间的JOIN操作。",
+    "tags": [
+      "数据库索引",
+      "查询优化",
+      "数据约束"
+    ]
+  },
+  {
+    "question": "谈谈redis的事务？用事务模拟原子+1操作？原子操作还有其它解决方案吗？",
+    "standard_answer": "Redis事务通过MULTI命令开启事务队列，将多个命令加入队列后，通过EXEC命令按顺序原子执行所有队列中的命令，执行过程不会被其他命令打断，也可通过DISCARD取消事务。模拟原子+1操作的代码示例：\nMULTI\nINCR key\nEXEC\n其他原子操作解决方案：直接使用Redis原生原子命令如INCR、INCRBY，或编写Lua脚本（Redis会将Lua脚本作为单个原子命令执行）。",
+    "tags": [
+      "Redis",
+      "事务",
+      "原子操作"
+    ]
+  },
+  {
+    "question": "Redis集群是什么？",
+    "standard_answer": "Redis集群通常指Redis Cluster，是Redis官方推出的分布式集群方案，用于实现数据分片和高可用。核心特性包括：1. 数据分片：将所有数据划分为16384个槽位，每个集群节点负责一部分槽位；2. 高可用：每个主节点可配置多个从节点，主节点故障时自动将从节点提升为主节点；3. 无中心架构：客户端可连接任意集群节点，自动重定向到存储目标数据的节点。部署建议至少包含6个节点（3主3从）以保证高可用。",
+    "tags": [
+      "Redis",
+      "集群",
+      "Redis Cluster"
+    ]
+  },
+  {
+    "question": "SQL注入是怎么产生的，如何防止？",
+    "standard_answer": "SQL注入产生的根本原因是程序未对用户输入进行严格的合法性检查与关键字过滤，导致攻击者可以构造恶意SQL语句并提交到服务器执行，从而越权访问或篡改数据库数据。防范措施主要有：1. 对用户输入的数据进行严格的校验、过滤和转义；2. 避免直接拼接SQL语句，优先使用参数化查询或ORM框架来封装数据库操作，从根源上避免恶意语句被插入；3. 限制数据库用户的权限，降低注入攻击后的影响范围。",
+    "tags": [
+      "SQL注入",
+      "Web安全",
+      "数据库安全",
+      "后端开发"
+    ]
+  },
+  {
+    "question": "XSS如何预防？",
+    "standard_answer": "XSS即跨站脚本攻击，预防的核心是对用户输入和输出进行严格的安全处理，主要措施包括：1. 在服务端对用户提交的动态内容进行转义处理，如将特殊字符（<、>、\"、'、&等）转换为HTML实体；2. 对用户输入进行合法性校验，过滤或拒绝包含恶意脚本的内容；3. 配置Content Security Policy (CSP) 响应头，限制可执行脚本的来源；4. 避免将用户输入直接插入到DOM、JavaScript代码、CSS等可执行上下文环境中。",
+    "tags": [
+      "XSS",
+      "Web安全",
+      "前端安全",
+      "后端安全"
+    ]
+  },
+  {
+    "question": "CSRF是什么？如何防范？",
+    "standard_answer": "CSRF即跨站请求伪造，是指攻击者利用用户已在目标网站完成登录的身份认证状态，诱导用户在不知情的情况下发起恶意请求，从而执行非用户主动意愿的操作（如修改密码、转账等）。防范措施主要有：1. 验证请求的Referer头，确认请求来源为信任的合法域名；2. 在关键请求中添加随机生成的CSRF Token，将Token嵌入表单、请求头或URL参数中，服务端对Token进行有效性校验；3. 设置SameSite Cookie属性，限制Cookie在跨站请求中的发送；4. 对于敏感操作，增加二次验证环节（如短信验证码、图形验证码）。",
+    "tags": [
+      "CSRF",
+      "Web安全",
+      "会话安全",
+      "后端开发"
+    ]
+  },
+  {
+    "question": "Python中Django、Flask、Tornado三大框架各自的应用场景是什么？",
+    "standard_answer": "1. Django：最初专为快速开发以降低开发成本而设计，内置丰富组件，但常规并发能力约为1万。若要应对高并发场景，需要进行二次开发，例如用C/C++实现的自定义套接字替换底层HTTP通信以提升性能，同时移除ORM（对象关系映射）框架以直接封装数据库交互——因为ORM效率较低，尤其是在使用外键进行表连接查询时。2. Flask：轻量级、高灵活性的框架，仅提供核心功能集，使用Werkzeug实现WSGI（Web服务器网关接口）路由，以Jinja2作为模板引擎，其余多数功能依赖第三方扩展（例如用于邮件功能的Flask-Mail、用于用户认证的Flask-Login、ORM集成等）。它默认不自带数据库，支持MySQL等SQL数据库以及NoSQL数据库，主要用于构建API以实现前后端分离，提升开发效率。3. Tornado：非阻塞式Web服务器框架，利用epoll机制，具备高性能，每秒可处理数千个并发连接，是实时Web服务场景的理想选择。",
+    "tags": [
+      "Python",
+      "Web框架",
+      "Django",
+      "Flask",
+      "Tornado",
+      "应用场景"
+    ]
+  },
+  {
+    "question": "Django 如何提升性能？",
+    "standard_answer": "可以从多维度优化Django项目性能：1. 前端性能优化：减少HTTP请求与数据库访问量（如使用CSS雪碧图）；通过配置Cache-Control、Expires等HTTP头实现浏览器静态资源缓存；压缩HTML、CSS、JS文件降低网络传输开销。2. 后端专项优化：对高频动态数据设置带过期时间的缓存以减轻数据库压力；使用Celery消息队列将耗时异步任务（如发送邮件、短信）移交后台Worker异步处理；进行代码层面性能优化；合理配置Nginx部署参数以提升并发能力与运行效率。3. 基础设施与运维优化：使用SSD替代HDD提升磁盘读写性能；搭建服务器集群分散并发访问请求；应用专业运维调优技术。",
+    "tags": [
+      "Django",
+      "性能优化",
+      "后端开发",
+      "Celery",
+      "Nginx",
+      "缓存",
+      "异步任务"
+    ]
+  },
+  {
+    "question": "什么是 restful api，谈谈你的理解?",
+    "standard_answer": "REST是Representational State Transfer的缩写，译为“表现层状态转换”。它并非严格标准，而是一种客户端与服务器的交互设计风格，核心聚焦于REST风格网络接口的设计。\n\nREST的核心特点：\n1. 具象资源：表现层对应的核心是资源，即客户端访问服务器时获取的数据，如文字、图片、音视频等。\n2. 资源表现形式：资源可以有多种表现格式，例如txt、HTML、JSON、JPG等。客户端通过URL定位资源位置，同时通过HTTP请求头的Accept和Content-Type字段指定资源的表现形式。\n3. 状态转换：客户端与服务器的交互过程中会发生数据与状态的转换，通过HTTP动词实现对应操作：GET用于获取资源，POST用于新建资源，PUT用于更新资源，DELETE用于删除资源。\n\nRESTful架构的核心原则：\n1. 每个URL对应唯一一种资源\n2. 客户端与服务器之间传递该资源的特定表现形式\n3. 客户端通过四类HTTP动词对服务器资源进行操作，实现表现层状态转换。",
+    "tags": [
+      "RESTful API",
+      "API设计",
+      "HTTP协议",
+      "后端开发"
+    ]
+  },
+  {
+    "question": "启动 Django 服务的方法？",
+    "standard_answer": "启动 Django 服务主要分为开发和生产两种场景：1. 开发调试场景：使用 Django 自带的 WSGI 服务器，通过命令 `python manage.py runserver` 启动，该方式为单进程运行，仅适用于本地测试与开发环境。2. 生产部署场景：需使用专业生产级 WSGI 服务器（如 Gunicorn、uWSGI），通常还会搭配 Nginx 作为反向代理以提升性能、稳定性与安全性，具体流程包括安装 WSGI 服务器、配置其指向 Django 的 WSGI 应用入口、设置 Nginx 转发请求到 WSGI 服务等步骤。",
+    "tags": [
+      "Django",
+      "Python后端开发",
+      "服务启动",
+      "开发调试",
+      "生产部署"
+    ]
+  },
+  {
+    "question": "怎样测试 Django 框架中的代码？",
+    "standard_answer": "1. 编写测试用例通常基于 Django 提供的 `django.test.TestCase` 类，该类继承自 Python 内置的 `unittest.TestCase`。\n2. 测试代码一般应放在每个应用的 `tests.py` 文件中，Django 新建应用时会自动生成该文件并包含测试用例示例，不建议直接将测试代码写在 `models.py` 内。\n3. 运行测试的常用命令：\n - 执行项目所有测试用例：`python manage.py test`\n - 执行指定应用的所有测试用例：`python manage.py test app_name`\n - 执行指定的单个测试用例：`python manage.py test app_name.case_name`\n4. 常用的测试工具包括 Python 内置的 `unittest` 以及第三方工具 `pytest`.",
+    "tags": [
+      "Django",
+      "单元测试",
+      "Python测试",
+      "后端开发"
+    ]
+  },
+  {
+    "question": "有过部署经验吗？使用了什么技术？可以满足多少压力？",
+    "standard_answer": "我有过部署经验，曾在阿里云服务器上进行部署，采用Nginx + uWSGI的方式部署Django项目。关于可承载的压力没有固定标准答案，常规压力测试下可支持约一两千的并发量。",
+    "tags": [
+      "服务器部署",
+      "阿里云",
+      "Nginx",
+      "uWSGI",
+      "Django",
+      "压力测试"
+    ]
+  },
+  {
+    "question": "Django 中哪里用到了线程、协程和进程？",
+    "standard_answer": "1. 对于发送邮件这类耗时任务，通常会使用单独的线程或进程来执行，一般借助Celery分布式任务队列实现；2. 在部署Django项目时，会在项目的部署配置文件中设置与进程和协程相关的配置参数。",
+    "tags": [
+      "Django",
+      "线程",
+      "协程",
+      "进程",
+      "Celery",
+      "项目部署"
+    ]
+  },
+  {
+    "question": "django 关闭浏览器，怎样清除 cookies 和 session？",
+    "standard_answer": "### Cookies相关：\n1. 默认情况下，通过`response.set_cookie()`设置且未指定`expires`或`max_age`参数的Cookie属于会话Cookie，会在用户关闭浏览器时自动被浏览器清除。\n2. 若需手动提前删除Cookie，可使用`response.delete_cookie('目标Cookie名')`，但浏览器关闭自动清除无需额外操作。\n\n### Session相关：\nDjango的Session依赖客户端的Session Cookie，可通过以下方式实现浏览器关闭时完成清理：\n1. **全局配置**：在Django项目的`settings.py`中设置`SESSION_EXPIRE_AT_BROWSER_CLOSE = True`，该配置默认值为`False`（默认Session Cookie会保留2周），开启后所有Session Cookie会在浏览器关闭时过期。\n2. **单视图临时配置**：在指定视图中使用`request.session.set_expiry(0)`，可让当前用户的Session Cookie在浏览器关闭时过期，不受全局配置影响。\n3. 若需彻底清除当前会话的服务端数据和客户端Cookie，可使用`request.session.flush()`；`request.session.clear()`仅清除服务端存储的Session数据，不会删除客户端Cookie；`del request.session['键名']`仅删除指定键的Session数据。",
+    "tags": [
+      "django",
+      "cookies",
+      "session",
+      "Python Web开发"
+    ]
+  },
+  {
+    "question": "代码优化从哪些方面考虑？有什么想法？",
+    "standard_answer": "Python代码优化可从以下多个维度展开：1. 算法与时间复杂度优化：优先选择合适的数据结构降低操作的时间复杂度（如用set替代list，元素查找复杂度从O(n)降至O(1)），可应用分治、分支界限、贪心、动态规划等算法思想优化整体逻辑。2. 循环优化：减少循环内部的执行开销，比如提前绑定循环内调用的方法到本地变量避免重复查找，使用列表推导式提升循环执行效率；Python3中直接使用range（Python2中推荐xrange以节省内存，因range会直接生成完整列表而xrange按需生成元素）。3. 高效操作与工具选择：优先使用内置集合类型的高效操作，比如set的交集、并集、差集运算远快于list的迭代实现；根据任务类型选择并行方案：CPU密集型任务使用multiprocessing模块的多进程，IO密集型任务可使用multiprocessing.dummy封装的多线程，还可通过Managers类实现跨进程数据共享以开发分布式程序。4. 性能分析与定向优化：使用cProfile、timeit等性能分析工具定位程序瓶颈，再针对性进行优化。5. 解释器优化：使用PyPy替代默认CPython，PyPy通过JIT编译可实现6倍以上性能提升，优先使用纯Python或cffi扩展以避免影响JIT优化效果。",
+    "tags": [
+      "Python",
+      "代码优化",
+      "性能调优",
+      "算法复杂度",
+      "多进程多线程",
+      "PyPy",
+      "性能分析工具"
+    ]
+  },
+  {
+    "question": "Django 中间件是如何使用的？",
+    "standard_answer": "### 使用说明：\n1. 基础结构：Django 中间件无需继承特定基类，可直接继承`object`，典型示例如下：\n```python\nclass CommonMiddleware(object):\n def process_request(self, request):\n return None\n def process_response(self, request, response):\n return response\n```\n2. 核心方法与执行时机：\n - 初始化方法`__init__`：无参数，服务器处理第一个请求时仅调用一次，用于确认是否启用当前中间件。\n - `process_request(self, request)`：每个请求都会调用，在请求对象创建后、URL匹配前执行，返回`None`或`HttpResponse`对象。\n - `process_view(self, request, view_func, *view_args, **view_kwargs)`：每个请求调用，在URL匹配后、视图函数执行前执行，返回`None`或`HttpResponse`对象。\n - `process_response(self, request, response)`：每个请求调用，在视图函数执行后、响应返回浏览器前执行，必须返回`HttpResponse`对象。\n - `process_exception(self, request, exception)`：仅当视图函数抛出异常时调用，返回`HttpResponse`对象。\n - `process_template_response(self, request, response)`：当视图返回`TemplateResponse`对象时调用，在模板渲染前执行。",
+    "tags": [
+      "Django",
+      "Python Web开发",
+      "中间件"
+    ]
+  }
+]

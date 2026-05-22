@@ -1,0 +1,410 @@
+[
+  {
+    "id": "JAVA-T-033",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "synchronized",
+      "technical",
+      "互斥",
+      "可见性"
+    ],
+    "question": "synchronized 能解决什么问题？常见用法有哪些？",
+    "key_points": [
+      "synchronized",
+      "互斥",
+      "可见性"
+    ],
+    "answer": "先给结论：synchronized 既能保证临界区互斥，也能建立进入和退出监视器时的内存可见性。回答时最好区分锁对象、实例方法和静态方法三种用法，并补一句它不可中断、无法公平的特点。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "synchronized 能保证原子性、可见性还是有序性？",
+      "锁住 this 和锁住类对象有什么区别？"
+    ],
+    "related_knowledge": [
+      "对象监视器",
+      "可见性",
+      "锁粒度"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-033.md",
+    "embedding_text": "synchronized 能解决什么问题？常见用法有哪些？\n\nsynchronized\n互斥\n可见性\n\n先给结论：synchronized 既能保证临界区互斥，也能建立进入和退出监视器时的内存可见性。回答时最好区分锁对象、实例方法和静态方法三种用法，并补一句它不可中断、无法公平的特点。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nsynchronized 能保证原子性、可见性还是有序性？\n锁住 this 和锁住类对象有什么区别？"
+  },
+  {
+    "id": "JAVA-T-034",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "technical",
+      "协程",
+      "线程",
+      "进程"
+    ],
+    "question": "线程、进程、协程三者有什么区别？",
+    "key_points": [
+      "线程",
+      "进程",
+      "协程"
+    ],
+    "answer": "先给结论：进程是资源分配单位，线程是 CPU 调度单位，协程更像用户态协作式任务。Java 后端面试里回答这题，重点是说明上下文切换成本、共享内存模型和适用场景。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "Java 里为什么说没有真正语言级协程直到 Loom？",
+      "线程多就一定并发高吗？"
+    ],
+    "related_knowledge": [
+      "上下文切换",
+      "调度",
+      "Project Loom"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-034.md",
+    "embedding_text": "线程、进程、协程三者有什么区别？\n\n线程\n进程\n协程\n\n先给结论：进程是资源分配单位，线程是 CPU 调度单位，协程更像用户态协作式任务。Java 后端面试里回答这题，重点是说明上下文切换成本、共享内存模型和适用场景。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nJava 里为什么说没有真正语言级协程直到 Loom？\n线程多就一定并发高吗？"
+  },
+  {
+    "id": "JAVA-T-035",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "technical",
+      "volatile",
+      "可见性",
+      "禁止重排"
+    ],
+    "question": "volatile 能保证什么，又不能保证什么？",
+    "key_points": [
+      "volatile",
+      "可见性",
+      "禁止重排"
+    ],
+    "answer": "先给结论：volatile 能保证写入对其他线程可见，并在一定程度上禁止指令重排，但它不能把复合操作变成原子操作。面试里经常会追问“i++ 为什么依然不安全”，这点一定要说透。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "volatile 为什么常和双重检查单例一起出现？",
+      "哪些场景必须升级为锁或原子类？"
+    ],
+    "related_knowledge": [
+      "JMM",
+      "happens-before",
+      "双重检查锁"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-035.md",
+    "embedding_text": "volatile 能保证什么，又不能保证什么？\n\nvolatile\n可见性\n禁止重排\n\n先给结论：volatile 能保证写入对其他线程可见，并在一定程度上禁止指令重排，但它不能把复合操作变成原子操作。面试里经常会追问“i++ 为什么依然不安全”，这点一定要说透。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nvolatile 为什么常和双重检查单例一起出现？\n哪些场景必须升级为锁或原子类？"
+  },
+  {
+    "id": "JAVA-T-036",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "notify",
+      "sleep",
+      "technical",
+      "wait"
+    ],
+    "question": "wait/notify 和 sleep 的区别是什么？",
+    "key_points": [
+      "wait",
+      "notify",
+      "sleep"
+    ],
+    "answer": "先给结论：sleep 是 Thread 的静态方法，只让当前线程暂停但不释放锁；wait 是 Object 的方法，必须在同步块里调用，并会释放当前持有的监视器。回答时要把它们的语义和使用场景区分开。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么 wait 要放在 while 里而不是 if？",
+      "notify 和 notifyAll 如何取舍？"
+    ],
+    "related_knowledge": [
+      "监视器",
+      "条件等待",
+      "虚假唤醒"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-036.md",
+    "embedding_text": "wait/notify 和 sleep 的区别是什么？\n\nwait\nnotify\nsleep\n\n先给结论：sleep 是 Thread 的静态方法，只让当前线程暂停但不释放锁；wait 是 Object 的方法，必须在同步块里调用，并会释放当前持有的监视器。回答时要把它们的语义和使用场景区分开。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么 wait 要放在 while 里而不是 if？\nnotify 和 notifyAll 如何取舍？"
+  },
+  {
+    "id": "JAVA-T-037",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "technical",
+      "threadlocal",
+      "上下文",
+      "线程隔离"
+    ],
+    "question": "ThreadLocal 的作用和典型使用场景是什么？",
+    "key_points": [
+      "ThreadLocal",
+      "线程隔离",
+      "上下文"
+    ],
+    "answer": "先给结论：ThreadLocal 通过为每个线程保存独立变量副本，避免共享状态带来的同步成本。它常用于保存用户上下文、traceId、数据库会话等线程内传播数据，但一定要注意生命周期管理。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么在线程池里更要小心 ThreadLocal？",
+      "InheritableThreadLocal 有什么限制？"
+    ],
+    "related_knowledge": [
+      "上下文传递",
+      "线程池",
+      "内存泄漏"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-037.md",
+    "embedding_text": "ThreadLocal 的作用和典型使用场景是什么？\n\nThreadLocal\n线程隔离\n上下文\n\n先给结论：ThreadLocal 通过为每个线程保存独立变量副本，避免共享状态带来的同步成本。它常用于保存用户上下文、traceId、数据库会话等线程内传播数据，但一定要注意生命周期管理。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么在线程池里更要小心 ThreadLocal？\nInheritableThreadLocal 有什么限制？"
+  },
+  {
+    "id": "JAVA-T-038",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "corepoolsize",
+      "java",
+      "technical",
+      "线程池",
+      "队列"
+    ],
+    "question": "线程池的核心参数应该怎么配置？",
+    "key_points": [
+      "线程池",
+      "corePoolSize",
+      "队列"
+    ],
+    "answer": "先给结论：配置线程池时要结合任务类型、机器资源和 SLA。CPU 密集型更关注核数附近的并发，IO 密集型更关注等待时间与队列长度，同时还要明确拒绝策略和监控指标。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么不建议直接用 Executors 创建线程池？",
+      "拒绝策略应该怎样和业务结合？"
+    ],
+    "related_knowledge": [
+      "阻塞队列",
+      "拒绝策略",
+      "任务类型"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-038.md",
+    "embedding_text": "线程池的核心参数应该怎么配置？\n\n线程池\ncorePoolSize\n队列\n\n先给结论：配置线程池时要结合任务类型、机器资源和 SLA。CPU 密集型更关注核数附近的并发，IO 密集型更关注等待时间与队列长度，同时还要明确拒绝策略和监控指标。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么不建议直接用 Executors 创建线程池？\n拒绝策略应该怎样和业务结合？"
+  },
+  {
+    "id": "JAVA-T-039",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "aba",
+      "cas",
+      "concurrency",
+      "java",
+      "technical",
+      "乐观锁"
+    ],
+    "question": "CAS 是什么？ABA 问题怎么理解？",
+    "key_points": [
+      "CAS",
+      "乐观锁",
+      "ABA"
+    ],
+    "answer": "先给结论：CAS 通过比较内存中的旧值是否未变来决定是否更新，避免了很多轻量级同步的阻塞成本。但如果值从 A 变成 B 又回到 A，CAS 可能误以为没有变化，这就是 ABA 问题。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "AtomicStampedReference 是怎么解决 ABA 的？",
+      "CAS 一定比锁快吗？"
+    ],
+    "related_knowledge": [
+      "自旋",
+      "版本号",
+      "原子类"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-039.md",
+    "embedding_text": "CAS 是什么？ABA 问题怎么理解？\n\nCAS\n乐观锁\nABA\n\n先给结论：CAS 通过比较内存中的旧值是否未变来决定是否更新，避免了很多轻量级同步的阻塞成本。但如果值从 A 变成 B 又回到 A，CAS 可能误以为没有变化，这就是 ABA 问题。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nAtomicStampedReference 是怎么解决 ABA 的？\nCAS 一定比锁快吗？"
+  },
+  {
+    "id": "JAVA-T-040",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "reentrantlock",
+      "technical",
+      "公平锁",
+      "可中断"
+    ],
+    "question": "synchronized 和 ReentrantLock 有什么区别？",
+    "key_points": [
+      "ReentrantLock",
+      "可中断",
+      "公平锁"
+    ],
+    "answer": "先给结论：两者都能做互斥，但 ReentrantLock 提供了可中断、可超时、公平锁、条件队列等更细的控制；synchronized 语法更简洁、由 JVM 深度优化。取舍要看你要的是能力还是简洁性。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "Condition 和 Object.wait/notify 的区别是什么？",
+      "公平锁为什么吞吐通常更低？"
+    ],
+    "related_knowledge": [
+      "Condition",
+      "公平锁",
+      "锁优化"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-040.md",
+    "embedding_text": "synchronized 和 ReentrantLock 有什么区别？\n\nReentrantLock\n可中断\n公平锁\n\n先给结论：两者都能做互斥，但 ReentrantLock 提供了可中断、可超时、公平锁、条件队列等更细的控制；synchronized 语法更简洁、由 JVM 深度优化。取舍要看你要的是能力还是简洁性。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nCondition 和 Object.wait/notify 的区别是什么？\n公平锁为什么吞吐通常更低？"
+  },
+  {
+    "id": "JAVA-T-041",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "aqs",
+      "concurrency",
+      "java",
+      "technical",
+      "同步器",
+      "队列"
+    ],
+    "question": "AQS 是什么？ReentrantLock 和 CountDownLatch 为什么都基于它？",
+    "key_points": [
+      "AQS",
+      "同步器",
+      "队列"
+    ],
+    "answer": "先给结论：AQS 可以理解为一套基于状态值和等待队列的同步框架。很多并发组件都在它之上实现获取资源失败后入队等待、被唤醒再竞争的流程，所以掌握 AQS 能把很多并发工具串起来理解。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "独占模式和共享模式的区别是什么？",
+      "AQS 为什么通常要配合 CAS 使用？"
+    ],
+    "related_knowledge": [
+      "CLH 队列",
+      "state",
+      "共享与独占"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-041.md",
+    "embedding_text": "AQS 是什么？ReentrantLock 和 CountDownLatch 为什么都基于它？\n\nAQS\n同步器\n队列\n\n先给结论：AQS 可以理解为一套基于状态值和等待队列的同步框架。很多并发组件都在它之上实现获取资源失败后入队等待、被唤醒再竞争的流程，所以掌握 AQS 能把很多并发工具串起来理解。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n独占模式和共享模式的区别是什么？\nAQS 为什么通常要配合 CAS 使用？"
+  },
+  {
+    "id": "JAVA-T-042",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "technical",
+      "threadlocal",
+      "内存泄漏",
+      "线程池"
+    ],
+    "question": "ThreadLocal 为什么可能造成内存泄漏？",
+    "key_points": [
+      "ThreadLocal",
+      "内存泄漏",
+      "线程池"
+    ],
+    "answer": "先给结论：ThreadLocalMap 的 key 是弱引用，但 value 不是；当 key 被回收后，如果线程长期存活且没有及时清理，value 可能一直挂在线程上。在线程池环境中，这类泄漏尤其隐蔽。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么在 finally 里 remove 很重要？",
+      "弱引用为什么不能完全杜绝泄漏？"
+    ],
+    "related_knowledge": [
+      "弱引用",
+      "ThreadLocalMap",
+      "线程复用"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-042.md",
+    "embedding_text": "ThreadLocal 为什么可能造成内存泄漏？\n\nThreadLocal\n内存泄漏\n线程池\n\n先给结论：ThreadLocalMap 的 key 是弱引用，但 value 不是；当 key 被回收后，如果线程长期存活且没有及时清理，value 可能一直挂在线程上。在线程池环境中，这类泄漏尤其隐蔽。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么在 finally 里 remove 很重要？\n弱引用为什么不能完全杜绝泄漏？"
+  },
+  {
+    "id": "JAVA-T-043",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "completablefuture",
+      "concurrency",
+      "java",
+      "technical",
+      "异步编排",
+      "线程池"
+    ],
+    "question": "CompletableFuture 适合什么场景？常见坑有哪些？",
+    "key_points": [
+      "CompletableFuture",
+      "异步编排",
+      "线程池"
+    ],
+    "answer": "先给结论：CompletableFuture 适合表达依赖关系明确的异步编排，例如并行拉取多个下游结果后汇总。常见问题包括默认线程池不可控、异常链路丢失、阻塞 join 破坏异步收益，以及上下文透传困难。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "thenApply 和 thenCompose 的区别是什么？",
+      "为什么异步链路里必须显式处理异常？"
+    ],
+    "related_knowledge": [
+      "ForkJoinPool",
+      "异常传播",
+      "异步编排"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-043.md",
+    "embedding_text": "CompletableFuture 适合什么场景？常见坑有哪些？\n\nCompletableFuture\n异步编排\n线程池\n\n先给结论：CompletableFuture 适合表达依赖关系明确的异步编排，例如并行拉取多个下游结果后汇总。常见问题包括默认线程池不可控、异常链路丢失、阻塞 join 破坏异步收益，以及上下文透传困难。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nthenApply 和 thenCompose 的区别是什么？\n为什么异步链路里必须显式处理异常？"
+  },
+  {
+    "id": "JAVA-T-044",
+    "role": "java",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "java",
+      "technical",
+      "死锁",
+      "活锁",
+      "线程饥饿"
+    ],
+    "question": "如何分析死锁、活锁和线程饥饿？",
+    "key_points": [
+      "死锁",
+      "活锁",
+      "线程饥饿"
+    ],
+    "answer": "先给结论：死锁是相互等待资源，活锁是线程一直让步却没有推进，线程饥饿则是长期拿不到资源。面试里要体现出区分现象、定位证据和治理手段三个层次，而不是把这些概念混为一谈。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "jstack 在死锁排查里能提供什么证据？",
+      "如何通过资源顺序约束降低死锁概率？"
+    ],
+    "related_knowledge": [
+      "jstack",
+      "资源排序",
+      "公平性"
+    ],
+    "original_md_path": "question_bank/java/01_technical/concurrency/JAVA-T-044.md",
+    "embedding_text": "如何分析死锁、活锁和线程饥饿？\n\n死锁\n活锁\n线程饥饿\n\n先给结论：死锁是相互等待资源，活锁是线程一直让步却没有推进，线程饥饿则是长期拿不到资源。面试里要体现出区分现象、定位证据和治理手段三个层次，而不是把这些概念混为一谈。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\njstack 在死锁排查里能提供什么证据？\n如何通过资源顺序约束降低死锁概率？"
+  }
+]

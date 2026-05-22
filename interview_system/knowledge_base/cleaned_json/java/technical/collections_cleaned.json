@@ -1,0 +1,274 @@
+[
+  {
+    "id": "JAVA-T-013",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "collections",
+      "java",
+      "list",
+      "map",
+      "set",
+      "technical"
+    ],
+    "question": "List、Set、Map 三种集合接口的核心差异是什么？",
+    "key_points": [
+      "List",
+      "Set",
+      "Map"
+    ],
+    "answer": "先给结论：List 强调有序可重复，Set 强调去重，Map 强调键值映射。回答这类题不要只停在定义层面，要补充典型实现、时间复杂度和适用场景。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么 Map 不属于 Collection 体系？",
+      "LinkedHashSet 解决了什么问题？"
+    ],
+    "related_knowledge": [
+      "Collection",
+      "迭代器",
+      "常见实现"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-013.md",
+    "embedding_text": "List、Set、Map 三种集合接口的核心差异是什么？\n\nList\nSet\nMap\n\n先给结论：List 强调有序可重复，Set 强调去重，Map 强调键值映射。回答这类题不要只停在定义层面，要补充典型实现、时间复杂度和适用场景。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么 Map 不属于 Collection 体系？\nLinkedHashSet 解决了什么问题？"
+  },
+  {
+    "id": "JAVA-T-014",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "arraylist",
+      "collections",
+      "java",
+      "linkedlist",
+      "technical",
+      "随机访问"
+    ],
+    "question": "ArrayList 和 LinkedList 的适用场景分别是什么？",
+    "key_points": [
+      "ArrayList",
+      "LinkedList",
+      "随机访问"
+    ],
+    "answer": "先给结论：ArrayList 基于动态数组，随机访问快、内存更紧凑；LinkedList 适合频繁在已知节点附近插入删除，但遍历和对象开销更大。实战里大多数场景优先选 ArrayList。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么 LinkedList 在业务代码里并不常见？",
+      "ArrayList 删除元素为什么也可能很慢？"
+    ],
+    "related_knowledge": [
+      "动态数组",
+      "链表",
+      "CPU 缓存友好性"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-014.md",
+    "embedding_text": "ArrayList 和 LinkedList 的适用场景分别是什么？\n\nArrayList\nLinkedList\n随机访问\n\n先给结论：ArrayList 基于动态数组，随机访问快、内存更紧凑；LinkedList 适合频繁在已知节点附近插入删除，但遍历和对象开销更大。实战里大多数场景优先选 ArrayList。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么 LinkedList 在业务代码里并不常见？\nArrayList 删除元素为什么也可能很慢？"
+  },
+  {
+    "id": "JAVA-T-015",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "collections",
+      "hashcode",
+      "hashset",
+      "java",
+      "technical",
+      "去重"
+    ],
+    "question": "HashSet 为什么能够去重？",
+    "key_points": [
+      "HashSet",
+      "去重",
+      "hashCode"
+    ],
+    "answer": "先给结论：HashSet 底层通常借助 HashMap，把元素当作 key 存储。是否重复，先看 hashCode 再看 equals，所以自定义对象想正确去重，必须同时保证这两个方法的契约。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "如果只重写 equals 不重写 hashCode 会怎样？",
+      "HashSet 能保证遍历顺序吗？"
+    ],
+    "related_knowledge": [
+      "HashMap",
+      "对象相等性",
+      "LinkedHashSet"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-015.md",
+    "embedding_text": "HashSet 为什么能够去重？\n\nHashSet\n去重\nhashCode\n\n先给结论：HashSet 底层通常借助 HashMap，把元素当作 key 存储。是否重复，先看 hashCode 再看 equals，所以自定义对象想正确去重，必须同时保证这两个方法的契约。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n如果只重写 equals 不重写 hashCode 会怎样？\nHashSet 能保证遍历顺序吗？"
+  },
+  {
+    "id": "JAVA-T-016",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "arraylist",
+      "collections",
+      "java",
+      "technical",
+      "复制成本",
+      "扩容"
+    ],
+    "question": "ArrayList 的扩容机制是怎样的？",
+    "key_points": [
+      "ArrayList",
+      "扩容",
+      "复制成本"
+    ],
+    "answer": "先给结论：ArrayList 底层是连续数组，容量不够时会创建更大的新数组并把旧数据复制过去。它的均摊追加性能不错，但在大对象或大数组场景里，扩容和搬迁成本要提前预估。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么要用均摊复杂度看 append？",
+      "初始化容量时应该怎么估算？"
+    ],
+    "related_knowledge": [
+      "数组复制",
+      "均摊复杂度",
+      "内存分配"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-016.md",
+    "embedding_text": "ArrayList 的扩容机制是怎样的？\n\nArrayList\n扩容\n复制成本\n\n先给结论：ArrayList 底层是连续数组，容量不够时会创建更大的新数组并把旧数据复制过去。它的均摊追加性能不错，但在大对象或大数组场景里，扩容和搬迁成本要提前预估。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么要用均摊复杂度看 append？\n初始化容量时应该怎么估算？"
+  },
+  {
+    "id": "JAVA-T-017",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "collections",
+      "hashmap",
+      "java",
+      "technical",
+      "数组加链表",
+      "树化"
+    ],
+    "question": "HashMap 的底层结构以及 put/get 过程是怎样的？",
+    "key_points": [
+      "HashMap",
+      "数组加链表",
+      "树化"
+    ],
+    "answer": "先给结论：HashMap 在 JDK8 里通常是数组加链表加红黑树。put 时先定位桶，再在桶内比较 hash 和 key；get 也是先定位桶，再在链表或树里查找。高碰撞场景下会触发树化来降低查找开销。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么扩容后元素位置会变化？",
+      "红黑树化一定能提升性能吗？"
+    ],
+    "related_knowledge": [
+      "hash 扰动",
+      "红黑树",
+      "负载因子"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-017.md",
+    "embedding_text": "HashMap 的底层结构以及 put/get 过程是怎样的？\n\nHashMap\n数组加链表\n树化\n\n先给结论：HashMap 在 JDK8 里通常是数组加链表加红黑树。put 时先定位桶，再在桶内比较 hash 和 key；get 也是先定位桶，再在链表或树里查找。高碰撞场景下会触发树化来降低查找开销。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么扩容后元素位置会变化？\n红黑树化一定能提升性能吗？"
+  },
+  {
+    "id": "JAVA-T-018",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "collections",
+      "java",
+      "technical",
+      "treemap",
+      "有序",
+      "红黑树"
+    ],
+    "question": "TreeMap 为什么能保持有序？它和 HashMap 的取舍是什么？",
+    "key_points": [
+      "TreeMap",
+      "有序",
+      "红黑树"
+    ],
+    "answer": "先给结论：TreeMap 底层基于红黑树，所以能按自然顺序或比较器维持有序遍历。代价是增删查的常数项更高，也要求 key 具备稳定的比较规则。是否选择它，取决于你是否真的需要有序性。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "Comparator 和 Comparable 应该怎么选？",
+      "TreeMap 能接受 null key 吗？"
+    ],
+    "related_knowledge": [
+      "红黑树",
+      "排序规则",
+      "NavigableMap"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-018.md",
+    "embedding_text": "TreeMap 为什么能保持有序？它和 HashMap 的取舍是什么？\n\nTreeMap\n有序\n红黑树\n\n先给结论：TreeMap 底层基于红黑树，所以能按自然顺序或比较器维持有序遍历。代价是增删查的常数项更高，也要求 key 具备稳定的比较规则。是否选择它，取决于你是否真的需要有序性。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nComparator 和 Comparable 应该怎么选？\nTreeMap 能接受 null key 吗？"
+  },
+  {
+    "id": "JAVA-T-019",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "collections",
+      "hashmap",
+      "java",
+      "technical",
+      "并发修改",
+      "线程安全"
+    ],
+    "question": "HashMap 为什么线程不安全？",
+    "key_points": [
+      "HashMap",
+      "线程安全",
+      "并发修改"
+    ],
+    "answer": "先给结论：HashMap 没有为并发读写提供同步保证，多线程下可能出现数据覆盖、链表或树结构被并发破坏，以及 resize 期间读取到不一致结果。面试里最好把风险和出现条件都说清楚。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "JDK7 和 JDK8 在并发扩容问题上有什么差异？",
+      "只读场景下 HashMap 一定不安全吗？"
+    ],
+    "related_knowledge": [
+      "并发写入",
+      "resize",
+      "可见性"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-019.md",
+    "embedding_text": "HashMap 为什么线程不安全？\n\nHashMap\n线程安全\n并发修改\n\n先给结论：HashMap 没有为并发读写提供同步保证，多线程下可能出现数据覆盖、链表或树结构被并发破坏，以及 resize 期间读取到不一致结果。面试里最好把风险和出现条件都说清楚。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nJDK7 和 JDK8 在并发扩容问题上有什么差异？\n只读场景下 HashMap 一定不安全吗？"
+  },
+  {
+    "id": "JAVA-T-020",
+    "role": "java",
+    "type": "technical",
+    "topic": "collections",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cas",
+      "collections",
+      "concurrenthashmap",
+      "java",
+      "technical",
+      "细粒度锁"
+    ],
+    "question": "JDK8 的 ConcurrentHashMap 是如何保证并发安全的？",
+    "key_points": [
+      "ConcurrentHashMap",
+      "CAS",
+      "细粒度锁"
+    ],
+    "answer": "先给结论：JDK8 的 ConcurrentHashMap 用 CAS、volatile 和桶级别同步协同实现并发安全，不再像早期那样依赖 Segment 分段锁。它的目标不是无锁，而是在热点冲突下把锁粒度压得更细。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么说 ConcurrentHashMap 适合高并发读多写少场景？",
+      "size 统计为什么可能不是强实时精确值？"
+    ],
+    "related_knowledge": [
+      "volatile",
+      "CAS",
+      "桶级锁"
+    ],
+    "original_md_path": "question_bank/java/01_technical/collections/JAVA-T-020.md",
+    "embedding_text": "JDK8 的 ConcurrentHashMap 是如何保证并发安全的？\n\nConcurrentHashMap\nCAS\n细粒度锁\n\n先给结论：JDK8 的 ConcurrentHashMap 用 CAS、volatile 和桶级别同步协同实现并发安全，不再像早期那样依赖 Segment 分段锁。它的目标不是无锁，而是在热点冲突下把锁粒度压得更细。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么说 ConcurrentHashMap 适合高并发读多写少场景？\nsize 统计为什么可能不是强实时精确值？"
+  }
+]

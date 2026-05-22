@@ -1,0 +1,410 @@
+[
+  {
+    "id": "CPP-T-001",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "technical",
+      "引用",
+      "指针",
+      "语义差异"
+    ],
+    "question": "C++ 中指针和引用有什么区别？",
+    "key_points": [
+      "指针",
+      "引用",
+      "语义差异"
+    ],
+    "answer": "先给结论：指针本质上是保存地址的变量，可以为空、可以改变指向、支持指针运算；引用更像一个已有对象的别名，定义时必须绑定对象，之后不能重新绑定。工程里选择哪一种，通常取决于你想表达的是“可能为空的拥有关系”还是“必然存在的别名语义”。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "什么时候更适合传指针而不是传引用？",
+      "为什么很多接口喜欢用 const 引用？"
+    ],
+    "related_knowledge": [
+      "空指针",
+      "const 引用",
+      "参数传递"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-001.md",
+    "embedding_text": "C++ 中指针和引用有什么区别？\n\n指针\n引用\n语义差异\n\n先给结论：指针本质上是保存地址的变量，可以为空、可以改变指向、支持指针运算；引用更像一个已有对象的别名，定义时必须绑定对象，之后不能重新绑定。工程里选择哪一种，通常取决于你想表达的是“可能为空的拥有关系”还是“必然存在的别名语义”。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n什么时候更适合传指针而不是传引用？\n为什么很多接口喜欢用 const 引用？"
+  },
+  {
+    "id": "CPP-T-002",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "const",
+      "cpp",
+      "cpp_basic",
+      "technical",
+      "只读语义",
+      "成员函数"
+    ],
+    "question": "const 在 C++ 里修饰变量、指针、引用和成员函数时分别是什么意思？",
+    "key_points": [
+      "const",
+      "只读语义",
+      "成员函数"
+    ],
+    "answer": "先给结论：const 的核心价值是表达不变性约束。修饰变量表示值不能改，修饰指针时要区分“指针本身不能变”还是“指向内容不能变”，修饰引用通常意味着通过该引用不能修改目标对象，修饰成员函数则表示该函数承诺不修改对象的逻辑状态。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "const 成员函数里为什么 this 的类型会变化？",
+      "mutable 关键字通常用在什么场景？"
+    ],
+    "related_knowledge": [
+      "顶层 const",
+      "底层 const",
+      "mutable"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-002.md",
+    "embedding_text": "const 在 C++ 里修饰变量、指针、引用和成员函数时分别是什么意思？\n\nconst\n只读语义\n成员函数\n\n先给结论：const 的核心价值是表达不变性约束。修饰变量表示值不能改，修饰指针时要区分“指针本身不能变”还是“指向内容不能变”，修饰引用通常意味着通过该引用不能修改目标对象，修饰成员函数则表示该函数承诺不修改对象的逻辑状态。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nconst 成员函数里为什么 this 的类型会变化？\nmutable 关键字通常用在什么场景？"
+  },
+  {
+    "id": "CPP-T-003",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "class",
+      "cpp",
+      "cpp_basic",
+      "struct",
+      "technical",
+      "默认权限"
+    ],
+    "question": "C++ 里的 struct 和 class 有什么区别？",
+    "key_points": [
+      "struct",
+      "class",
+      "默认权限"
+    ],
+    "answer": "先给结论：语法层面上两者几乎等价，最直接的区别是 struct 默认 public，class 默认 private。但面试里更好的回答是再补一句：很多团队会用 struct 表示轻量数据聚合，用 class 表示带封装和约束的对象设计，这是一种约定而不是语言硬限制。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "struct 能有构造函数和继承吗？",
+      "为什么只背默认权限差异通常不够？"
+    ],
+    "related_knowledge": [
+      "访问控制",
+      "封装",
+      "代码约定"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-003.md",
+    "embedding_text": "C++ 里的 struct 和 class 有什么区别？\n\nstruct\nclass\n默认权限\n\n先给结论：语法层面上两者几乎等价，最直接的区别是 struct 默认 public，class 默认 private。但面试里更好的回答是再补一句：很多团队会用 struct 表示轻量数据聚合，用 class 表示带封装和约束的对象设计，这是一种约定而不是语言硬限制。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nstruct 能有构造函数和继承吗？\n为什么只背默认权限差异通常不够？"
+  },
+  {
+    "id": "CPP-T-004",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "explicit",
+      "technical",
+      "构造函数",
+      "隐式转换"
+    ],
+    "question": "explicit 关键字解决了什么问题？",
+    "key_points": [
+      "explicit",
+      "隐式转换",
+      "构造函数"
+    ],
+    "answer": "先给结论：explicit 用来阻止编译器进行你未明确要求的隐式转换，最典型的场景是单参数构造函数和转换运算符。它能减少接口被误用的风险，让调用点更清晰。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 bool 转换运算符也常配合 explicit？",
+      "哪些构造函数最应该优先考虑加 explicit？"
+    ],
+    "related_knowledge": [
+      "用户自定义转换",
+      "构造函数",
+      "接口安全"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-004.md",
+    "embedding_text": "explicit 关键字解决了什么问题？\n\nexplicit\n隐式转换\n构造函数\n\n先给结论：explicit 用来阻止编译器进行你未明确要求的隐式转换，最典型的场景是单参数构造函数和转换运算符。它能减少接口被误用的风险，让调用点更清晰。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 bool 转换运算符也常配合 explicit？\n哪些构造函数最应该优先考虑加 explicit？"
+  },
+  {
+    "id": "CPP-T-005",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "auto",
+      "cpp",
+      "cpp_basic",
+      "decltype",
+      "technical",
+      "类型推导"
+    ],
+    "question": "auto 和 decltype 的类型推导规则分别是什么？",
+    "key_points": [
+      "auto",
+      "decltype",
+      "类型推导"
+    ],
+    "answer": "先给结论：auto 更像根据初始化表达式推断变量类型，decltype 更像按表达式规则精确获取类型信息。两者经常一起出现，但它们在保留引用、cv 限定符和表达式类别上的行为差异很大，答题时最好结合例子说明。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "decltype((x)) 和 decltype(x) 为什么可能不同？",
+      "为什么模板代码里 decltype 常和 auto 搭配返回值推导？"
+    ],
+    "related_knowledge": [
+      "类型萃取",
+      "引用折叠",
+      "返回值推导"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-005.md",
+    "embedding_text": "auto 和 decltype 的类型推导规则分别是什么？\n\nauto\ndecltype\n类型推导\n\n先给结论：auto 更像根据初始化表达式推断变量类型，decltype 更像按表达式规则精确获取类型信息。两者经常一起出现，但它们在保留引用、cv 限定符和表达式类别上的行为差异很大，答题时最好结合例子说明。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\ndecltype((x)) 和 decltype(x) 为什么可能不同？\n为什么模板代码里 decltype 常和 auto 搭配返回值推导？"
+  },
+  {
+    "id": "CPP-T-006",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "technical",
+      "右值",
+      "右值引用",
+      "左值"
+    ],
+    "question": "什么是左值、右值和右值引用？",
+    "key_points": [
+      "左值",
+      "右值",
+      "右值引用"
+    ],
+    "answer": "先给结论：左值通常有稳定身份和可取地址性，右值更偏向临时结果；右值引用的出现，是为了让编译器识别“可以安全转移资源的对象”。真正拿分的关键，是把值类别和移动语义的关系讲清楚。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么具名的右值引用变量本身是左值？",
+      "std::move 真正做了什么？"
+    ],
+    "related_knowledge": [
+      "值类别",
+      "移动语义",
+      "std::move"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-006.md",
+    "embedding_text": "什么是左值、右值和右值引用？\n\n左值\n右值\n右值引用\n\n先给结论：左值通常有稳定身份和可取地址性，右值更偏向临时结果；右值引用的出现，是为了让编译器识别“可以安全转移资源的对象”。真正拿分的关键，是把值类别和移动语义的关系讲清楚。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么具名的右值引用变量本身是左值？\nstd::move 真正做了什么？"
+  },
+  {
+    "id": "CPP-T-007",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "static",
+      "technical",
+      "存储期",
+      "类级别成员"
+    ],
+    "question": "static 在局部变量、全局变量、成员变量和成员函数上分别起什么作用？",
+    "key_points": [
+      "static",
+      "存储期",
+      "类级别成员"
+    ],
+    "answer": "先给结论：static 的含义要放到上下文里看：局部 static 表示静态存储期，全局 static 影响链接可见性，静态成员变量属于类而不是对象，静态成员函数没有 this 指针。回答时不要把它们混成同一种语义。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "局部 static 的初始化为什么在现代 C++ 里常被用来做单例？",
+      "文件内 static 变量和匿名命名空间有什么关系？"
+    ],
+    "related_knowledge": [
+      "静态存储期",
+      "内部链接",
+      "类成员"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-007.md",
+    "embedding_text": "static 在局部变量、全局变量、成员变量和成员函数上分别起什么作用？\n\nstatic\n存储期\n类级别成员\n\n先给结论：static 的含义要放到上下文里看：局部 static 表示静态存储期，全局 static 影响链接可见性，静态成员变量属于类而不是对象，静态成员函数没有 this 指针。回答时不要把它们混成同一种语义。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n局部 static 的初始化为什么在现代 C++ 里常被用来做单例？\n文件内 static 变量和匿名命名空间有什么关系？"
+  },
+  {
+    "id": "CPP-T-008",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "constexpr",
+      "cpp",
+      "cpp_basic",
+      "inline",
+      "technical",
+      "宏"
+    ],
+    "question": "inline、constexpr 和宏分别解决什么问题？",
+    "key_points": [
+      "inline",
+      "constexpr",
+      "宏"
+    ],
+    "answer": "先给结论：inline 主要帮助链接层面处理多重定义并给编译器内联优化机会，constexpr 强调编译期可求值，宏只是预处理文本替换。真正工程里应优先用语言特性替代宏，因为类型安全、作用域和调试体验都会更好。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "inline 一定会真正内联吗？",
+      "constexpr 函数在运行期还能调用吗？"
+    ],
+    "related_knowledge": [
+      "预处理",
+      "编译期求值",
+      "ODR"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-008.md",
+    "embedding_text": "inline、constexpr 和宏分别解决什么问题？\n\ninline\nconstexpr\n宏\n\n先给结论：inline 主要帮助链接层面处理多重定义并给编译器内联优化机会，constexpr 强调编译期可求值，宏只是预处理文本替换。真正工程里应优先用语言特性替代宏，因为类型安全、作用域和调试体验都会更好。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\ninline 一定会真正内联吗？\nconstexpr 函数在运行期还能调用吗？"
+  },
+  {
+    "id": "CPP-T-009",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "lambda",
+      "technical",
+      "捕获",
+      "生命周期"
+    ],
+    "question": "lambda 的捕获方式有哪些？使用时要注意什么生命周期问题？",
+    "key_points": [
+      "lambda",
+      "捕获",
+      "生命周期"
+    ],
+    "answer": "先给结论：lambda 可以按值、按引用、默认方式或初始化捕获。面试里不只要会背语法，更要说明捕获对象的生命周期是否覆盖 lambda 的执行时机，尤其是在异步任务和回调场景里，引用捕获最容易埋隐患。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么异步回调里要格外小心引用捕获？",
+      "初始化捕获解决了哪些问题？"
+    ],
+    "related_knowledge": [
+      "闭包对象",
+      "异步回调",
+      "初始化捕获"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-009.md",
+    "embedding_text": "lambda 的捕获方式有哪些？使用时要注意什么生命周期问题？\n\nlambda\n捕获\n生命周期\n\n先给结论：lambda 可以按值、按引用、默认方式或初始化捕获。面试里不只要会背语法，更要说明捕获对象的生命周期是否覆盖 lambda 的执行时机，尤其是在异步任务和回调场景里，引用捕获最容易埋隐患。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么异步回调里要格外小心引用捕获？\n初始化捕获解决了哪些问题？"
+  },
+  {
+    "id": "CPP-T-010",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "raii",
+      "technical",
+      "异常安全",
+      "资源管理"
+    ],
+    "question": "为什么说 RAII 是 C++ 资源管理的核心思想？",
+    "key_points": [
+      "RAII",
+      "资源管理",
+      "异常安全"
+    ],
+    "answer": "先给结论：RAII 的本质是把资源生命周期绑定到对象生命周期：构造时拿资源，析构时释放资源。这样即使函数中途返回或抛异常，也能靠栈展开自动回收资源，显著降低泄漏和清理遗漏的概率。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "RAII 为什么特别适合锁和文件句柄？",
+      "RAII 和垃圾回收的思路有什么不同？"
+    ],
+    "related_knowledge": [
+      "异常安全",
+      "资源句柄",
+      "析构"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-010.md",
+    "embedding_text": "为什么说 RAII 是 C++ 资源管理的核心思想？\n\nRAII\n资源管理\n异常安全\n\n先给结论：RAII 的本质是把资源生命周期绑定到对象生命周期：构造时拿资源，析构时释放资源。这样即使函数中途返回或抛异常，也能靠栈展开自动回收资源，显著降低泄漏和清理遗漏的概率。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nRAII 为什么特别适合锁和文件句柄？\nRAII 和垃圾回收的思路有什么不同？"
+  },
+  {
+    "id": "CPP-T-011",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "technical",
+      "动态绑定",
+      "虚函数",
+      "虚表"
+    ],
+    "question": "虚函数表通常是如何工作的？",
+    "key_points": [
+      "虚函数",
+      "虚表",
+      "动态绑定"
+    ],
+    "answer": "先给结论：主流实现里，含虚函数的对象通常会带一个隐藏的虚表指针，运行时根据对象实际类型找到对应虚表，再定位具体函数地址。它让多态调用在运行期决议，但也带来对象布局和间接跳转的开销。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "构造和析构期间调用虚函数为什么容易出问题？",
+      "为什么多重继承会让对象布局更复杂？"
+    ],
+    "related_knowledge": [
+      "vptr",
+      "对象布局",
+      "动态绑定"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-011.md",
+    "embedding_text": "虚函数表通常是如何工作的？\n\n虚函数\n虚表\n动态绑定\n\n先给结论：主流实现里，含虚函数的对象通常会带一个隐藏的虚表指针，运行时根据对象实际类型找到对应虚表，再定位具体函数地址。它让多态调用在运行期决议，但也带来对象布局和间接跳转的开销。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n构造和析构期间调用虚函数为什么容易出问题？\n为什么多重继承会让对象布局更复杂？"
+  },
+  {
+    "id": "CPP-T-012",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "cpp_basic",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "cpp_basic",
+      "technical",
+      "拷贝控制",
+      "移动语义",
+      "资源转移"
+    ],
+    "question": "拷贝构造、拷贝赋值、移动构造、移动赋值应该如何理解和设计？",
+    "key_points": [
+      "拷贝控制",
+      "移动语义",
+      "资源转移"
+    ],
+    "answer": "先给结论：这四个函数的核心问题是：对象之间复制资源还是转移资源，以及旧对象和新对象分别应处于什么状态。只要类自己管理资源，就必须认真考虑深拷贝、移动后对象有效性、自赋值保护和异常安全。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "什么场景下应该显式 delete 拷贝操作？",
+      "移动后对象为什么通常要保持可析构、可赋值的有效状态？"
+    ],
+    "related_knowledge": [
+      "Rule of Five",
+      "深浅拷贝",
+      "异常安全"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/cpp_basic/CPP-T-012.md",
+    "embedding_text": "拷贝构造、拷贝赋值、移动构造、移动赋值应该如何理解和设计？\n\n拷贝控制\n移动语义\n资源转移\n\n先给结论：这四个函数的核心问题是：对象之间复制资源还是转移资源，以及旧对象和新对象分别应处于什么状态。只要类自己管理资源，就必须认真考虑深拷贝、移动后对象有效性、自赋值保护和异常安全。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n什么场景下应该显式 delete 拷贝操作？\n移动后对象为什么通常要保持可析构、可赋值的有效状态？"
+  }
+]

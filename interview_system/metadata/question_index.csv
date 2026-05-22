@@ -1,0 +1,367 @@
+﻿id,role,type,topic,difficulty,question,file_path,tags
+JAVA-B-001,java,behavioral,role_cognition,easy,你如何理解 Java 后端工程师的核心职责？,interview_system/question_bank/java/04_behavioral/role_cognition/JAVA-B-001.md,java;behavioral;role_cognition;岗位认知;责任边界;稳定性
+JAVA-B-002,java,behavioral,role_cognition,easy,你在团队中通常扮演什么角色？,interview_system/question_bank/java/04_behavioral/role_cognition/JAVA-B-002.md,java;behavioral;role_cognition;团队角色;协作;执行力
+JAVA-B-003,java,behavioral,role_cognition,medium,你做项目时更看重速度还是质量？为什么？,interview_system/question_bank/java/04_behavioral/role_cognition/JAVA-B-003.md,java;behavioral;role_cognition;速度与质量;取舍;工程判断
+JAVA-B-004,java,behavioral,role_cognition,medium,如果安排你接手一个不熟悉的老系统，你会怎么进入状态？,interview_system/question_bank/java/04_behavioral/role_cognition/JAVA-B-004.md,java;behavioral;role_cognition;接手老系统;学习路径;排查能力
+JAVA-B-005,java,behavioral,role_cognition,medium,你如何看待加班和项目压力？,interview_system/question_bank/java/04_behavioral/role_cognition/JAVA-B-005.md,java;behavioral;role_cognition;项目压力;抗压;职业态度
+JAVA-B-006,java,behavioral,role_cognition,hard,如果你发现需求本身不合理，但排期很紧，你会怎么办？,interview_system/question_bank/java/04_behavioral/role_cognition/JAVA-B-006.md,java;behavioral;role_cognition;需求质疑;沟通;风险控制
+JAVA-B-007,java,behavioral,growth,easy,你如何快速学习一个陌生技术？,interview_system/question_bank/java/04_behavioral/growth/JAVA-B-007.md,java;behavioral;growth;学习能力;陌生技术;方法论
+JAVA-B-008,java,behavioral,growth,easy,你做错过什么事情，后来怎么改进？,interview_system/question_bank/java/04_behavioral/growth/JAVA-B-008.md,java;behavioral;growth;复盘能力;改进;责任感
+JAVA-B-009,java,behavioral,growth,medium,面对自己不熟悉的模块时，你通常怎么推进工作？,interview_system/question_bank/java/04_behavioral/growth/JAVA-B-009.md,java;behavioral;growth;陌生模块;推进方式;拆解能力
+JAVA-B-010,java,behavioral,growth,medium,最近一次你主动推动改进是什么？,interview_system/question_bank/java/04_behavioral/growth/JAVA-B-010.md,java;behavioral;growth;主动改进;影响力;工程意识
+JAVA-B-011,java,behavioral,growth,medium,如果连续几次面试都被问住，你会怎么调整？,interview_system/question_bank/java/04_behavioral/growth/JAVA-B-011.md,java;behavioral;growth;面试复盘;自我调整;持续成长
+JAVA-B-012,java,behavioral,growth,hard,你如何规划自己从初级开发成长为能独立负责模块的工程师？,interview_system/question_bank/java/04_behavioral/growth/JAVA-B-012.md,java;behavioral;growth;成长规划;独立负责;模块 owner
+JAVA-S-001,java,scenario,high_concurrency,medium,如果系统在高并发下出现重复下单，你会怎么处理？,interview_system/question_bank/java/03_scenario/high_concurrency/JAVA-S-001.md,java;scenario;high_concurrency;重复下单;幂等;并发控制
+JAVA-S-002,java,scenario,high_concurrency,medium,秒杀场景下库存扣减出现超卖，你会如何治理？,interview_system/question_bank/java/03_scenario/high_concurrency/JAVA-S-002.md,java;scenario;high_concurrency;秒杀;库存扣减;超卖
+JAVA-S-003,java,scenario,high_concurrency,hard,热点商品请求暴涨导致 Redis 单个 key 被打爆，你会怎么处理？,interview_system/question_bank/java/03_scenario/high_concurrency/JAVA-S-003.md,java;scenario;high_concurrency;热点 key;Redis;缓存热点
+JAVA-S-004,java,scenario,high_concurrency,hard,支付回调和前端轮询同时更新订单状态，你会如何避免并发写冲突？,interview_system/question_bank/java/03_scenario/high_concurrency/JAVA-S-004.md,java;scenario;high_concurrency;订单状态;并发写冲突;乐观锁
+JAVA-S-005,java,scenario,high_concurrency,hard,大促场景下限流、熔断、降级应该如何组合设计？,interview_system/question_bank/java/03_scenario/high_concurrency/JAVA-S-005.md,java;scenario;high_concurrency;限流;熔断;降级
+JAVA-S-006,java,scenario,cache_consistency,medium,如果 Redis 和 MySQL 数据不一致，你会怎么排查？,interview_system/question_bank/java/03_scenario/cache_consistency/JAVA-S-006.md,java;scenario;cache_consistency;缓存一致性;Redis;MySQL
+JAVA-S-007,java,scenario,cache_consistency,medium,延迟双删为什么不是银弹？它会在哪些场景失效？,interview_system/question_bank/java/03_scenario/cache_consistency/JAVA-S-007.md,java;scenario;cache_consistency;延迟双删;一致性;并发时序
+JAVA-S-008,java,scenario,cache_consistency,hard,读多写少系统里，如何兼顾缓存一致性和整体吞吐？,interview_system/question_bank/java/03_scenario/cache_consistency/JAVA-S-008.md,java;scenario;cache_consistency;读多写少;一致性;吞吐量
+JAVA-S-009,java,scenario,cache_consistency,hard,如果用 binlog + MQ 来刷新缓存，这套方案如何设计？,interview_system/question_bank/java/03_scenario/cache_consistency/JAVA-S-009.md,java;scenario;cache_consistency;binlog;MQ;缓存刷新
+JAVA-S-010,java,scenario,cache_consistency,hard,如果某类数据需要强一致读，缓存层应该如何让位数据库？,interview_system/question_bank/java/03_scenario/cache_consistency/JAVA-S-010.md,java;scenario;cache_consistency;强一致读;缓存旁路;数据库优先
+JAVA-S-011,java,scenario,slow_query,easy,如果线上接口突然变慢，你会先看哪些指标？,interview_system/question_bank/java/03_scenario/slow_query/JAVA-S-011.md,java;scenario;slow_query;接口变慢;监控指标;初步定位
+JAVA-S-012,java,scenario,slow_query,medium,深分页导致 SQL 很慢时，你一般怎么优化？,interview_system/question_bank/java/03_scenario/slow_query/JAVA-S-012.md,java;scenario;slow_query;深分页;偏移量;SQL 优化
+JAVA-S-013,java,scenario,slow_query,medium,索引明明建了但查询还是慢，可能是什么原因？,interview_system/question_bank/java/03_scenario/slow_query/JAVA-S-013.md,java;scenario;slow_query;索引命中;执行计划;慢查询
+JAVA-S-014,java,scenario,slow_query,medium,数据库 CPU 飙高但错误率不高，你会如何定位慢查询根因？,interview_system/question_bank/java/03_scenario/slow_query/JAVA-S-014.md,java;scenario;slow_query;CPU 飙高;慢查询;根因定位
+JAVA-S-015,java,scenario,slow_query,hard,长事务导致锁等待和 RT 飙升时，你会怎么处理？,interview_system/question_bank/java/03_scenario/slow_query/JAVA-S-015.md,java;scenario;slow_query;长事务;锁等待;RT 飙升
+JAVA-S-016,java,scenario,fault_troubleshooting,easy,如果某个服务频繁宕机，你会按什么顺序排障？,interview_system/question_bank/java/03_scenario/fault_troubleshooting/JAVA-S-016.md,java;scenario;fault_troubleshooting;服务宕机;排障顺序;止血
+JAVA-S-017,java,scenario,fault_troubleshooting,medium,数据库连接池被打满时，你会怎么止血和定位？,interview_system/question_bank/java/03_scenario/fault_troubleshooting/JAVA-S-017.md,java;scenario;fault_troubleshooting;连接池打满;止血;资源耗尽
+JAVA-S-018,java,scenario,fault_troubleshooting,medium,线程池队列堆积导致请求超时，你会怎么处理？,interview_system/question_bank/java/03_scenario/fault_troubleshooting/JAVA-S-018.md,java;scenario;fault_troubleshooting;线程池堆积;请求超时;异步任务
+JAVA-S-019,java,scenario,fault_troubleshooting,hard,Full GC 频繁但堆看起来还没满，你会如何分析？,interview_system/question_bank/java/03_scenario/fault_troubleshooting/JAVA-S-019.md,java;scenario;fault_troubleshooting;Full GC;GC 分析;内存压力
+JAVA-S-020,java,scenario,fault_troubleshooting,hard,某实例内存持续上涨最终 OOM，你怎么确认是否发生了内存泄漏？,interview_system/question_bank/java/03_scenario/fault_troubleshooting/JAVA-S-020.md,java;scenario;fault_troubleshooting;内存泄漏;OOM;对象分析
+JAVA-S-021,java,scenario,distributed_system,medium,如果消息队列出现重复消费，你会怎么设计幂等？,interview_system/question_bank/java/03_scenario/distributed_system/JAVA-S-021.md,java;scenario;distributed_system;重复消费;幂等;分布式系统
+JAVA-S-022,java,scenario,distributed_system,medium,分布式定时任务如何避免多实例重复执行？,interview_system/question_bank/java/03_scenario/distributed_system/JAVA-S-022.md,java;scenario;distributed_system;定时任务;多实例;重复执行
+JAVA-S-023,java,scenario,distributed_system,hard,跨服务调用链很长时，超时、重试和幂等应该如何一起设计？,interview_system/question_bank/java/03_scenario/distributed_system/JAVA-S-023.md,java;scenario;distributed_system;超时;重试;幂等
+JAVA-S-024,java,scenario,distributed_system,hard,跨多个服务和数据库的事务做不到本地 ACID 时，你会怎么选方案？,interview_system/question_bank/java/03_scenario/distributed_system/JAVA-S-024.md,java;scenario;distributed_system;分布式事务;Saga;最终一致性
+JAVA-S-025,java,scenario,distributed_system,hard,Redis 分布式锁里的误删和锁续期问题，你会如何处理？,interview_system/question_bank/java/03_scenario/distributed_system/JAVA-S-025.md,java;scenario;distributed_system;分布式锁;误删;锁续期
+JAVA-S-026,java,scenario,system_design,easy,如果让你设计一个登录鉴权服务，你会考虑哪些关键点？,interview_system/question_bank/java/03_scenario/system_design/JAVA-S-026.md,java;scenario;system_design;登录鉴权;认证;授权
+JAVA-S-027,java,scenario,system_design,easy,如果要设计一个简单的文件上传服务，你会优先考虑哪些能力？,interview_system/question_bank/java/03_scenario/system_design/JAVA-S-027.md,java;scenario;system_design;文件上传;对象存储;安全校验
+JAVA-S-028,java,scenario,system_design,medium,如果要设计一个秒杀系统，你会从哪些方面考虑？,interview_system/question_bank/java/03_scenario/system_design/JAVA-S-028.md,java;scenario;system_design;秒杀系统;高并发;削峰
+JAVA-S-029,java,scenario,system_design,medium,如果要设计一个站内消息通知系统，你会怎么拆分模块？,interview_system/question_bank/java/03_scenario/system_design/JAVA-S-029.md,java;scenario;system_design;站内消息;通知系统;模块拆分
+JAVA-S-030,java,scenario,system_design,medium,如果要设计一个接口限流平台，你会如何设计规则和落地方式？,interview_system/question_bank/java/03_scenario/system_design/JAVA-S-030.md,java;scenario;system_design;限流平台;规则中心;网关
+JAVA-T-001,java,technical,java_basic,easy,Java 中基本数据类型和包装类型有什么区别？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-001.md,java;technical;java_basic;基本类型;包装类型;自动装箱
+JAVA-T-002,java,technical,java_basic,easy,Java 中方法重载和方法重写有什么区别？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-002.md,java;technical;java_basic;重载;重写;多态
+JAVA-T-003,java,technical,java_basic,easy,String、StringBuilder 和 StringBuffer 的区别是什么？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-003.md,java;technical;java_basic;String;StringBuilder;StringBuffer
+JAVA-T-004,java,technical,java_basic,easy,== 和 equals 在 Java 中分别比较什么？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-004.md,java;technical;java_basic;==;equals;hashCode
+JAVA-T-005,java,technical,java_basic,medium,为什么说 Java 只有值传递？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-005.md,java;technical;java_basic;值传递;引用副本;参数传递
+JAVA-T-006,java,technical,java_basic,medium,接口和抽象类分别适合什么场景？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-006.md,java;technical;java_basic;接口;抽象类;设计取舍
+JAVA-T-007,java,technical,java_basic,medium,checked exception 和 unchecked exception 应该如何使用？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-007.md,java;technical;java_basic;异常体系;checked;unchecked
+JAVA-T-008,java,technical,java_basic,medium,Java 泛型为什么会发生类型擦除？它带来哪些限制？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-008.md,java;technical;java_basic;泛型;类型擦除;编译期检查
+JAVA-T-009,java,technical,java_basic,medium,反射机制的原理、优点和代价是什么？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-009.md,java;technical;java_basic;反射;运行期元数据;框架能力
+JAVA-T-010,java,technical,java_basic,hard,Java 注解和元注解是如何工作的？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-010.md,java;technical;java_basic;注解;元注解;Retention
+JAVA-T-011,java,technical,java_basic,hard,Java SPI 机制是什么？它和普通工厂模式有什么区别？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-011.md,java;technical;java_basic;SPI;ServiceLoader;扩展点
+JAVA-T-012,java,technical,java_basic,hard,Java 序列化和 serialVersionUID 要注意什么？,interview_system/question_bank/java/01_technical/java_basic/JAVA-T-012.md,java;technical;java_basic;序列化;serialVersionUID;兼容性
+JAVA-T-013,java,technical,collections,easy,List、Set、Map 三种集合接口的核心差异是什么？,interview_system/question_bank/java/01_technical/collections/JAVA-T-013.md,java;technical;collections;List;Set;Map
+JAVA-T-014,java,technical,collections,easy,ArrayList 和 LinkedList 的适用场景分别是什么？,interview_system/question_bank/java/01_technical/collections/JAVA-T-014.md,java;technical;collections;ArrayList;LinkedList;随机访问
+JAVA-T-015,java,technical,collections,easy,HashSet 为什么能够去重？,interview_system/question_bank/java/01_technical/collections/JAVA-T-015.md,java;technical;collections;HashSet;去重;hashCode
+JAVA-T-016,java,technical,collections,medium,ArrayList 的扩容机制是怎样的？,interview_system/question_bank/java/01_technical/collections/JAVA-T-016.md,java;technical;collections;ArrayList;扩容;复制成本
+JAVA-T-017,java,technical,collections,medium,HashMap 的底层结构以及 put/get 过程是怎样的？,interview_system/question_bank/java/01_technical/collections/JAVA-T-017.md,java;technical;collections;HashMap;数组加链表;树化
+JAVA-T-018,java,technical,collections,medium,TreeMap 为什么能保持有序？它和 HashMap 的取舍是什么？,interview_system/question_bank/java/01_technical/collections/JAVA-T-018.md,java;technical;collections;TreeMap;有序;红黑树
+JAVA-T-019,java,technical,collections,hard,HashMap 为什么线程不安全？,interview_system/question_bank/java/01_technical/collections/JAVA-T-019.md,java;technical;collections;HashMap;线程安全;并发修改
+JAVA-T-020,java,technical,collections,hard,JDK8 的 ConcurrentHashMap 是如何保证并发安全的？,interview_system/question_bank/java/01_technical/collections/JAVA-T-020.md,java;technical;collections;ConcurrentHashMap;CAS;细粒度锁
+JAVA-T-021,java,technical,jvm,easy,JVM 内存结构有哪些？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-021.md,java;technical;jvm;JVM 内存结构;堆;方法区
+JAVA-T-022,java,technical,jvm,easy,Java 对象从创建到回收大致会经历哪些过程？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-022.md,java;technical;jvm;对象生命周期;分配;回收
+JAVA-T-023,java,technical,jvm,medium,类加载过程分为哪些阶段？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-023.md,java;technical;jvm;类加载;链接;初始化
+JAVA-T-024,java,technical,jvm,medium,双亲委派机制解决了什么问题？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-024.md,java;technical;jvm;双亲委派;类加载器;安全性
+JAVA-T-025,java,technical,jvm,medium,什么是 GC Roots？可达性分析为什么重要？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-025.md,java;technical;jvm;GC Roots;可达性分析;对象回收
+JAVA-T-026,java,technical,jvm,medium,Minor GC、Major GC 和 Full GC 有什么区别？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-026.md,java;technical;jvm;Minor GC;Major GC;Full GC
+JAVA-T-027,java,technical,jvm,medium,CMS 和 G1 的核心区别是什么？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-027.md,java;technical;jvm;CMS;G1;停顿控制
+JAVA-T-028,java,technical,jvm,medium,JVM 调优时常看的指标和工具有哪些？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-028.md,java;technical;jvm;JVM 调优;jstat;jmap
+JAVA-T-029,java,technical,jvm,medium,对象什么时候会进入老年代？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-029.md,java;technical;jvm;晋升;老年代;对象年龄
+JAVA-T-030,java,technical,jvm,hard,JVM 常见 OOM 类型有哪些？你会怎么排查？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-030.md,java;technical;jvm;OOM;排查;dump
+JAVA-T-031,java,technical,jvm,hard,G1 的 Region、Remembered Set 和 Mixed GC 是怎么配合工作的？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-031.md,java;technical;jvm;G1;Region;Remembered Set
+JAVA-T-032,java,technical,jvm,hard,JVM 参数如何在吞吐量、停顿时间和内存占用之间做取舍？,interview_system/question_bank/java/01_technical/jvm/JAVA-T-032.md,java;technical;jvm;JVM 参数;吞吐量;停顿时间
+JAVA-T-033,java,technical,concurrency,easy,synchronized 能解决什么问题？常见用法有哪些？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-033.md,java;technical;concurrency;synchronized;互斥;可见性
+JAVA-T-034,java,technical,concurrency,easy,线程、进程、协程三者有什么区别？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-034.md,java;technical;concurrency;线程;进程;协程
+JAVA-T-035,java,technical,concurrency,medium,volatile 能保证什么，又不能保证什么？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-035.md,java;technical;concurrency;volatile;可见性;禁止重排
+JAVA-T-036,java,technical,concurrency,medium,wait/notify 和 sleep 的区别是什么？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-036.md,java;technical;concurrency;wait;notify;sleep
+JAVA-T-037,java,technical,concurrency,medium,ThreadLocal 的作用和典型使用场景是什么？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-037.md,java;technical;concurrency;ThreadLocal;线程隔离;上下文
+JAVA-T-038,java,technical,concurrency,medium,线程池的核心参数应该怎么配置？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-038.md,java;technical;concurrency;线程池;corePoolSize;队列
+JAVA-T-039,java,technical,concurrency,medium,CAS 是什么？ABA 问题怎么理解？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-039.md,java;technical;concurrency;CAS;乐观锁;ABA
+JAVA-T-040,java,technical,concurrency,medium,synchronized 和 ReentrantLock 有什么区别？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-040.md,java;technical;concurrency;ReentrantLock;可中断;公平锁
+JAVA-T-041,java,technical,concurrency,hard,AQS 是什么？ReentrantLock 和 CountDownLatch 为什么都基于它？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-041.md,java;technical;concurrency;AQS;同步器;队列
+JAVA-T-042,java,technical,concurrency,hard,ThreadLocal 为什么可能造成内存泄漏？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-042.md,java;technical;concurrency;ThreadLocal;内存泄漏;线程池
+JAVA-T-043,java,technical,concurrency,hard,CompletableFuture 适合什么场景？常见坑有哪些？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-043.md,java;technical;concurrency;CompletableFuture;异步编排;线程池
+JAVA-T-044,java,technical,concurrency,hard,如何分析死锁、活锁和线程饥饿？,interview_system/question_bank/java/01_technical/concurrency/JAVA-T-044.md,java;technical;concurrency;死锁;活锁;线程饥饿
+JAVA-T-045,java,technical,spring,easy,Spring 中 IoC 和 AOP 分别解决什么问题？,interview_system/question_bank/java/01_technical/spring/JAVA-T-045.md,java;technical;spring;IoC;AOP;解耦
+JAVA-T-046,java,technical,spring,easy,Spring Bean 的生命周期大致流程是什么？,interview_system/question_bank/java/01_technical/spring/JAVA-T-046.md,java;technical;spring;Bean 生命周期;初始化;销毁
+JAVA-T-047,java,technical,spring,easy,Spring Boot 自动配置带来的价值是什么？,interview_system/question_bank/java/01_technical/spring/JAVA-T-047.md,java;technical;spring;Spring Boot;自动配置;starter
+JAVA-T-048,java,technical,spring,medium,@Autowired 按类型注入时常见会遇到什么问题？,interview_system/question_bank/java/01_technical/spring/JAVA-T-048.md,java;technical;spring;@Autowired;按类型注入;歧义
+JAVA-T-049,java,technical,spring,medium,Spring 事务传播行为常见有哪些？,interview_system/question_bank/java/01_technical/spring/JAVA-T-049.md,java;technical;spring;事务传播;REQUIRED;REQUIRES_NEW
+JAVA-T-050,java,technical,spring,medium,Spring MVC 一次请求从进入到返回大致经历哪些环节？,interview_system/question_bank/java/01_technical/spring/JAVA-T-050.md,java;technical;spring;Spring MVC;DispatcherServlet;拦截器
+JAVA-T-051,java,technical,spring,medium,Spring Bean 作用域有哪些？分别适合什么场景？,interview_system/question_bank/java/01_technical/spring/JAVA-T-051.md,java;technical;spring;Bean Scope;singleton;prototype
+JAVA-T-052,java,technical,spring,hard,Spring 为什么会出现循环依赖？它是如何处理 singleton 循环依赖的？,interview_system/question_bank/java/01_technical/spring/JAVA-T-052.md,java;technical;spring;循环依赖;三级缓存;singleton
+JAVA-T-053,java,technical,spring,hard,Spring 事务为什么会失效？你踩过哪些常见坑？,interview_system/question_bank/java/01_technical/spring/JAVA-T-053.md,java;technical;spring;事务失效;AOP 代理;自调用
+JAVA-T-054,java,technical,spring,hard,Spring AOP 里 JDK 动态代理和 CGLIB 应该怎么选？,interview_system/question_bank/java/01_technical/spring/JAVA-T-054.md,java;technical;spring;JDK 动态代理;CGLIB;AOP
+JAVA-T-055,java,technical,mysql,easy,MySQL 为什么普遍使用 B+ 树索引？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-055.md,java;technical;mysql;B+树;索引;磁盘 IO
+JAVA-T-056,java,technical,mysql,easy,什么是聚簇索引和二级索引？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-056.md,java;technical;mysql;聚簇索引;二级索引;回表
+JAVA-T-057,java,technical,mysql,medium,回表和覆盖索引分别是什么意思？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-057.md,java;technical;mysql;回表;覆盖索引;查询优化
+JAVA-T-058,java,technical,mysql,medium,联合索引的最左前缀原则是什么？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-058.md,java;technical;mysql;联合索引;最左前缀;索引命中
+JAVA-T-059,java,technical,mysql,medium,MySQL 索引失效的常见场景有哪些？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-059.md,java;technical;mysql;索引失效;函数操作;隐式转换
+JAVA-T-060,java,technical,mysql,medium,MySQL 事务的四大特性和隔离级别应该怎么理解？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-060.md,java;technical;mysql;ACID;隔离级别;一致性
+JAVA-T-061,java,technical,mysql,hard,InnoDB 的行锁、间隙锁和 Next-Key Lock 是怎么回事？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-061.md,java;technical;mysql;行锁;间隙锁;Next-Key Lock
+JAVA-T-062,java,technical,mysql,hard,遇到慢 SQL 时，你一般怎么排查和优化？,interview_system/question_bank/java/01_technical/mysql/JAVA-T-062.md,java;technical;mysql;慢 SQL;执行计划;优化
+JAVA-T-063,java,technical,redis,easy,缓存击穿、缓存穿透、缓存雪崩有什么区别？,interview_system/question_bank/java/01_technical/redis/JAVA-T-063.md,java;technical;redis;缓存击穿;缓存穿透;缓存雪崩
+JAVA-T-064,java,technical,redis,medium,Redis 常见数据结构分别适合什么场景？,interview_system/question_bank/java/01_technical/redis/JAVA-T-064.md,java;technical;redis;Redis 数据结构;String;ZSet
+JAVA-T-065,java,technical,redis,medium,Redis 持久化里 RDB 和 AOF 有什么区别？,interview_system/question_bank/java/01_technical/redis/JAVA-T-065.md,java;technical;redis;RDB;AOF;持久化
+JAVA-T-066,java,technical,redis,medium,Redis 的过期删除和淘汰策略会怎样影响缓存效果？,interview_system/question_bank/java/01_technical/redis/JAVA-T-066.md,java;technical;redis;过期策略;淘汰策略;内存管理
+JAVA-T-067,java,technical,redis,hard,Redis 分布式锁有哪些典型风险？你会怎么规避？,interview_system/question_bank/java/01_technical/redis/JAVA-T-067.md,java;technical;redis;分布式锁;误删;续期
+JAVA-T-068,java,technical,network,easy,TCP 三次握手为什么不是两次？,interview_system/question_bank/java/01_technical/network/JAVA-T-068.md,java;technical;network;TCP;三次握手;连接建立
+JAVA-T-069,java,technical,network,medium,TCP 四次挥手和 TIME_WAIT 的意义是什么？,interview_system/question_bank/java/01_technical/network/JAVA-T-069.md,java;technical;network;四次挥手;TIME_WAIT;可靠关闭
+JAVA-T-070,java,technical,network,medium,HTTPS 建连过程中发生了什么？,interview_system/question_bank/java/01_technical/network/JAVA-T-070.md,java;technical;network;HTTPS;TLS;证书校验
+JAVA-T-071,java,technical,network,medium,长连接、短连接和连接池分别适合什么场景？,interview_system/question_bank/java/01_technical/network/JAVA-T-071.md,java;technical;network;长连接;短连接;连接池
+JAVA-T-072,java,technical,network,hard,TCP 的拥塞控制和流量控制有什么区别？,interview_system/question_bank/java/01_technical/network/JAVA-T-072.md,java;technical;network;拥塞控制;流量控制;滑动窗口
+JAVA-T-073,java,technical,mq,easy,消息队列为什么能削峰填谷？,interview_system/question_bank/java/01_technical/mq/JAVA-T-073.md,java;technical;mq;消息队列;削峰填谷;异步解耦
+JAVA-T-074,java,technical,mq,medium,消息为什么会出现重复消费？一般怎么设计幂等？,interview_system/question_bank/java/01_technical/mq/JAVA-T-074.md,java;technical;mq;重复消费;幂等;至少一次
+JAVA-T-075,java,technical,mq,medium,消息积压时你会怎么定位和处理？,interview_system/question_bank/java/01_technical/mq/JAVA-T-075.md,java;technical;mq;消息积压;消费能力;扩容
+JAVA-T-076,java,technical,mq,hard,事务消息和本地消息表分别适合什么场景？,interview_system/question_bank/java/01_technical/mq/JAVA-T-076.md,java;technical;mq;事务消息;本地消息表;最终一致性
+JAVA-T-077,java,technical,algorithm,easy,常见时间复杂度应该如何估算？,interview_system/question_bank/java/01_technical/algorithm/JAVA-T-077.md,java;technical;algorithm;时间复杂度;大 O;估算
+JAVA-T-078,java,technical,algorithm,medium,二分查找为什么经常写错？边界应该怎么处理？,interview_system/question_bank/java/01_technical/algorithm/JAVA-T-078.md,java;technical;algorithm;二分查找;边界;循环不变式
+JAVA-T-079,java,technical,algorithm,medium,LRU 缓存为什么常用哈希表加双向链表实现？,interview_system/question_bank/java/01_technical/algorithm/JAVA-T-079.md,java;technical;algorithm;LRU;哈希表;双向链表
+JAVA-T-080,java,technical,algorithm,medium,Top K 问题为什么常用堆而不是全量排序？,interview_system/question_bank/java/01_technical/algorithm/JAVA-T-080.md,java;technical;algorithm;Top K;堆;排序
+CPP-B-001,cpp,behavioral,role_cognition,easy,你如何理解 C++ 开发工程师的核心职责？,question_bank/cpp/04_behavioral/role_cognition/CPP-B-001.md,cpp;behavioral;role_cognition;responsibility
+CPP-B-002,cpp,behavioral,role_cognition,easy,你为什么选择 C++ 方向，而不是其他后端语言？,question_bank/cpp/04_behavioral/role_cognition/CPP-B-002.md,cpp;behavioral;role_cognition;motivation
+CPP-B-003,cpp,behavioral,role_cognition,medium,你在团队里通常扮演什么角色？,question_bank/cpp/04_behavioral/role_cognition/CPP-B-003.md,cpp;behavioral;role_cognition;team_role
+CPP-B-004,cpp,behavioral,role_cognition,medium,你如何看待性能和可维护性的平衡？,question_bank/cpp/04_behavioral/role_cognition/CPP-B-004.md,cpp;behavioral;role_cognition;tradeoff
+CPP-B-005,cpp,behavioral,role_cognition,medium,如果让你接手一个底层模块或历史较久的 C++ 系统，你会怎么让自己快速进入状态？,question_bank/cpp/04_behavioral/role_cognition/CPP-B-005.md,cpp;behavioral;role_cognition;legacy_system
+CPP-B-006,cpp,behavioral,role_cognition,hard,如果你认为某个需求的实现方式有明显风险，但时间很紧，团队又倾向于先上线，你会怎么沟通？,question_bank/cpp/04_behavioral/role_cognition/CPP-B-006.md,cpp;behavioral;role_cognition;risk_communication
+CPP-B-007,cpp,behavioral,growth,easy,你如何快速补一个陌生的 Linux/C++ 技术栈？,question_bank/cpp/04_behavioral/growth/CPP-B-007.md,cpp;behavioral;growth;learning
+CPP-B-008,cpp,behavioral,growth,easy,如果你面对一个自己不熟悉的模块，你通常会怎么推进，而不是一直卡住？,question_bank/cpp/04_behavioral/growth/CPP-B-008.md,cpp;behavioral;growth;unfamiliar_module
+CPP-B-009,cpp,behavioral,growth,medium,你做错过什么技术决策，后来是怎么改进的？,question_bank/cpp/04_behavioral/growth/CPP-B-009.md,cpp;behavioral;growth;reflection
+CPP-B-010,cpp,behavioral,growth,medium,面对一个很难查的 bug，你通常怎么保持推进节奏，而不是越查越乱？,question_bank/cpp/04_behavioral/growth/CPP-B-010.md,cpp;behavioral;growth;debugging
+CPP-B-011,cpp,behavioral,growth,medium,如果连续几次面试或模拟都被问住，你会怎么调整自己的准备方式？,question_bank/cpp/04_behavioral/growth/CPP-B-011.md,cpp;behavioral;growth;interview_preparation
+CPP-B-012,cpp,behavioral,growth,hard,你如何规划自己从初级 C++ 开发成长为能够独立负责模块的人？,question_bank/cpp/04_behavioral/growth/CPP-B-012.md,cpp;behavioral;growth;career_plan
+CPP-S-001,cpp,scenario,performance_optimization,medium,如果一个 C++ 服务上线后 CPU 飙高，但错误率不高、日志也没有明显异常，你会怎么定位性能瓶颈？,question_bank/cpp/03_scenario/performance_optimization/CPP-S-001.md,cpp;scenario;performance_optimization;cpu;profiling
+CPP-S-002,cpp,scenario,performance_optimization,medium,如果某个 C++ 服务加了新功能后 RT 明显变长，你怀疑是对象拷贝和序列化开销导致的，你会怎么分析和优化？,question_bank/cpp/03_scenario/performance_optimization/CPP-S-002.md,cpp;scenario;performance_optimization;copy;serialization
+CPP-S-003,cpp,scenario,performance_optimization,hard,如果一个高频 C++ 服务的 RT 抖动明显，你发现大量时间花在 malloc/free 上，你会怎么优化内存分配路径？,question_bank/cpp/03_scenario/performance_optimization/CPP-S-003.md,cpp;scenario;performance_optimization;allocator;latency
+CPP-S-004,cpp,scenario,performance_optimization,hard,如果你的 C++ 网关服务在单机上随着 CPU 核数增加，吞吐并没有线性提升，你会怎么分析瓶颈？,question_bank/cpp/03_scenario/performance_optimization/CPP-S-004.md,cpp;scenario;performance_optimization;gateway;scaling
+CPP-S-005,cpp,scenario,performance_optimization,hard,如果一个低延迟 C++ 撮合或行情服务平均 RT 还可以，但 p99 和 p999 持续升高，你会如何做尾延迟优化？,question_bank/cpp/03_scenario/performance_optimization/CPP-S-005.md,cpp;scenario;performance_optimization;tail_latency;low_latency
+CPP-S-006,cpp,scenario,memory_bug,easy,如果一个 C++ 服务在线上发生了段错误并生成 core 文件，你会怎么开始排查？,question_bank/cpp/03_scenario/memory_bug/CPP-S-006.md,cpp;scenario;memory_bug;core_dump;segfault
+CPP-S-007,cpp,scenario,memory_bug,medium,如果一个 C++ 进程内存长期缓慢上涨，但没有明显崩溃，你会如何判断是内存泄漏还是缓存策略问题？,question_bank/cpp/03_scenario/memory_bug/CPP-S-007.md,cpp;scenario;memory_bug;memory_leak;cache
+CPP-S-008,cpp,scenario,memory_bug,medium,如果一个 C++ 模块升级后偶发出现 double free 或 heap corruption，你会怎么定位责任代码？,question_bank/cpp/03_scenario/memory_bug/CPP-S-008.md,cpp;scenario;memory_bug;double_free;heap_corruption
+CPP-S-009,cpp,scenario,memory_bug,hard,如果一个异步回调链路里偶发访问已释放对象，怀疑是 use-after-free，你会如何治理这种生命周期问题？,question_bank/cpp/03_scenario/memory_bug/CPP-S-009.md,cpp;scenario;memory_bug;async;callback
+CPP-S-010,cpp,scenario,memory_bug,hard,如果一个长期运行的 C++ 插件化系统偶发随机崩溃，你怀疑是野指针或栈内存越界，但很难稳定复现，你会怎么推进？,question_bank/cpp/03_scenario/memory_bug/CPP-S-010.md,cpp;scenario;memory_bug;wild_pointer;plugin
+CPP-S-011,cpp,scenario,multithread_debug,medium,如果一个 C++ 服务偶发卡死，初步怀疑是死锁，你会怎么定位？,question_bank/cpp/03_scenario/multithread_debug/CPP-S-011.md,cpp;scenario;multithread_debug;deadlock;gdb
+CPP-S-012,cpp,scenario,multithread_debug,medium,如果消费者线程一直在等条件变量，生产者明明在工作，但系统还是挂住了，你会怎么分析？,question_bank/cpp/03_scenario/multithread_debug/CPP-S-012.md,cpp;scenario;multithread_debug;condition_variable;hang
+CPP-S-013,cpp,scenario,multithread_debug,medium,如果一个共享 map 在压测下偶发数据错误，但很难稳定复现，你会如何判断是不是数据竞争？,question_bank/cpp/03_scenario/multithread_debug/CPP-S-013.md,cpp;scenario;multithread_debug;data_race;tsan
+CPP-S-014,cpp,scenario,multithread_debug,hard,如果一个自研无锁队列在高并发下偶发崩溃，你会如何判断是不是内存序或 ABA 问题？,question_bank/cpp/03_scenario/multithread_debug/CPP-S-014.md,cpp;scenario;multithread_debug;lock_free;aba
+CPP-S-015,cpp,scenario,multithread_debug,hard,如果线程池任务大量堆积、接口 RT 飙升，但 CPU 利用率并不高，你会怎么排查？,question_bank/cpp/03_scenario/multithread_debug/CPP-S-015.md,cpp;scenario;multithread_debug;thread_pool;queue_backlog
+CPP-S-016,cpp,scenario,network_service,easy,如果一个 C++ 网络服务连接建立正常，但读写超时逐渐升高，你会优先检查哪些地方？,question_bank/cpp/03_scenario/network_service/CPP-S-016.md,cpp;scenario;network_service;timeout;latency
+CPP-S-017,cpp,scenario,network_service,medium,如果一个基于 epoll 的 C++ 服务在几乎没有流量时 CPU 却很高，你会怎么分析 epoll busy loop 问题？,question_bank/cpp/03_scenario/network_service/CPP-S-017.md,cpp;scenario;network_service;epoll;busy_loop
+CPP-S-018,cpp,scenario,network_service,medium,如果一个自定义二进制协议服务经常出现拆包、粘包导致的解析错乱，你会怎么改造协议处理层？,question_bank/cpp/03_scenario/network_service/CPP-S-018.md,cpp;scenario;network_service;protocol;framing
+CPP-S-019,cpp,scenario,network_service,medium,如果系统改成短连接后 TIME_WAIT 激增，端口资源开始紧张，你会怎么处理？,question_bank/cpp/03_scenario/network_service/CPP-S-019.md,cpp;scenario;network_service;time_wait;short_connection
+CPP-S-020,cpp,scenario,network_service,hard,如果一个长连接 C++ 服务随着运行时间增加，连接数和内存都持续上涨，你会如何设计排查和治理方案？,question_bank/cpp/03_scenario/network_service/CPP-S-020.md,cpp;scenario;network_service;long_connection;session
+CPP-S-021,cpp,scenario,system_design,easy,如果要给公司里的 C++ 服务设计一个配置中心客户端 SDK，你会优先考虑哪些核心能力？,question_bank/cpp/03_scenario/system_design/CPP-S-021.md,cpp;scenario;system_design;config_center;sdk
+CPP-S-022,cpp,scenario,system_design,medium,如果让你设计一个高性能异步日志系统，给 C++ 服务统一接入，你会怎么取舍？,question_bank/cpp/03_scenario/system_design/CPP-S-022.md,cpp;scenario;system_design;logging;async
+CPP-S-023,cpp,scenario,system_design,medium,如果让你为公司内部服务设计一个低延迟的 C++ RPC 框架，你会先讲哪些关键设计点？,question_bank/cpp/03_scenario/system_design/CPP-S-023.md,cpp;scenario;system_design;rpc;framework
+CPP-S-024,cpp,scenario,system_design,hard,如果业务要求规则配置可以热更新，而且更新过程中不能中断请求，你会怎样设计 C++ 服务的热加载方案？,question_bank/cpp/03_scenario/system_design/CPP-S-024.md,cpp;scenario;system_design;hot_reload;consistency
+CPP-S-025,cpp,scenario,system_design,hard,如果要设计一个支撑海量长连接的 C++ 网关，你会从哪些方面考虑整体架构？,question_bank/cpp/03_scenario/system_design/CPP-S-025.md,cpp;scenario;system_design;gateway;massive_connection
+CPP-S-026,cpp,scenario,fault_troubleshooting,easy,如果一个 C++ 服务发版后只在线上环境崩溃，测试环境无法复现，你会如何组织排查？,question_bank/cpp/03_scenario/fault_troubleshooting/CPP-S-026.md,cpp;scenario;fault_troubleshooting;release;production
+CPP-S-027,cpp,scenario,fault_troubleshooting,medium,如果升级第三方 C++ 库后，只有部分机器启动失败或运行异常，你会怎么排查兼容性问题？,question_bank/cpp/03_scenario/fault_troubleshooting/CPP-S-027.md,cpp;scenario;fault_troubleshooting;third_party;compatibility
+CPP-S-028,cpp,scenario,fault_troubleshooting,medium,如果同一个 C++ 服务只有某一个可用区的实例 RT 明显偏高，你会怎么判断是程序问题还是基础设施问题？,question_bank/cpp/03_scenario/fault_troubleshooting/CPP-S-028.md,cpp;scenario;fault_troubleshooting;az;latency
+CPP-S-029,cpp,scenario,fault_troubleshooting,hard,如果 Linux 上的 C++ 进程被 OOM Killer 杀掉了，你会怎么分析是真泄漏、内存碎片还是资源配置不合理？,question_bank/cpp/03_scenario/fault_troubleshooting/CPP-S-029.md,cpp;scenario;fault_troubleshooting;oom;linux
+CPP-S-030,cpp,scenario,fault_troubleshooting,hard,如果一个守护进程还活着，但对请求和管理命令都没有响应，你会怎么判断它是死锁、事件循环卡死还是 I/O 阻塞？,question_bank/cpp/03_scenario/fault_troubleshooting/CPP-S-030.md,cpp;scenario;fault_troubleshooting;hang;daemon
+CPP-T-001,cpp,technical,cpp_basic,easy,C++ 中指针和引用有什么区别？,question_bank/cpp/01_technical/cpp_basic/CPP-T-001.md,cpp;technical;cpp_basic;指针;引用;语义差异
+CPP-T-002,cpp,technical,cpp_basic,easy,const 在 C++ 里修饰变量、指针、引用和成员函数时分别是什么意思？,question_bank/cpp/01_technical/cpp_basic/CPP-T-002.md,cpp;technical;cpp_basic;const;只读语义;成员函数
+CPP-T-003,cpp,technical,cpp_basic,easy,C++ 里的 struct 和 class 有什么区别？,question_bank/cpp/01_technical/cpp_basic/CPP-T-003.md,cpp;technical;cpp_basic;struct;class;默认权限
+CPP-T-004,cpp,technical,cpp_basic,easy,explicit 关键字解决了什么问题？,question_bank/cpp/01_technical/cpp_basic/CPP-T-004.md,cpp;technical;cpp_basic;explicit;隐式转换;构造函数
+CPP-T-005,cpp,technical,cpp_basic,medium,auto 和 decltype 的类型推导规则分别是什么？,question_bank/cpp/01_technical/cpp_basic/CPP-T-005.md,cpp;technical;cpp_basic;auto;decltype;类型推导
+CPP-T-006,cpp,technical,cpp_basic,medium,什么是左值、右值和右值引用？,question_bank/cpp/01_technical/cpp_basic/CPP-T-006.md,cpp;technical;cpp_basic;左值;右值;右值引用
+CPP-T-007,cpp,technical,cpp_basic,medium,static 在局部变量、全局变量、成员变量和成员函数上分别起什么作用？,question_bank/cpp/01_technical/cpp_basic/CPP-T-007.md,cpp;technical;cpp_basic;static;存储期;类级别成员
+CPP-T-008,cpp,technical,cpp_basic,medium,inline、constexpr 和宏分别解决什么问题？,question_bank/cpp/01_technical/cpp_basic/CPP-T-008.md,cpp;technical;cpp_basic;inline;constexpr;宏
+CPP-T-009,cpp,technical,cpp_basic,medium,lambda 的捕获方式有哪些？使用时要注意什么生命周期问题？,question_bank/cpp/01_technical/cpp_basic/CPP-T-009.md,cpp;technical;cpp_basic;lambda;捕获;生命周期
+CPP-T-010,cpp,technical,cpp_basic,medium,为什么说 RAII 是 C++ 资源管理的核心思想？,question_bank/cpp/01_technical/cpp_basic/CPP-T-010.md,cpp;technical;cpp_basic;RAII;资源管理;异常安全
+CPP-T-011,cpp,technical,cpp_basic,hard,虚函数表通常是如何工作的？,question_bank/cpp/01_technical/cpp_basic/CPP-T-011.md,cpp;technical;cpp_basic;虚函数;虚表;动态绑定
+CPP-T-012,cpp,technical,cpp_basic,hard,拷贝构造、拷贝赋值、移动构造、移动赋值应该如何理解和设计？,question_bank/cpp/01_technical/cpp_basic/CPP-T-012.md,cpp;technical;cpp_basic;拷贝控制;移动语义;资源转移
+CPP-T-013,cpp,technical,oop,easy,C++ 中封装、继承、多态三大面向对象特性分别是如何体现的？,question_bank/cpp/01_technical/oop/CPP-T-013.md,cpp;technical;oop;封装;继承;多态
+CPP-T-014,cpp,technical,oop,medium,函数重载、函数重写和名称隐藏有什么区别？,question_bank/cpp/01_technical/oop/CPP-T-014.md,cpp;technical;oop;重载;重写;名称隐藏
+CPP-T-015,cpp,technical,oop,medium,虚函数和纯虚函数有什么区别？,question_bank/cpp/01_technical/oop/CPP-T-015.md,cpp;technical;oop;虚函数;纯虚函数;抽象类
+CPP-T-016,cpp,technical,oop,medium,为什么基类析构函数通常要声明为 virtual？,question_bank/cpp/01_technical/oop/CPP-T-016.md,cpp;technical;oop;虚析构;资源释放;多态删除
+CPP-T-017,cpp,technical,oop,medium,override 和 final 关键字各自解决什么问题？,question_bank/cpp/01_technical/oop/CPP-T-017.md,cpp;technical;oop;override;final;可维护性
+CPP-T-018,cpp,technical,oop,hard,对象切片是什么？为什么它会带来问题？,question_bank/cpp/01_technical/oop/CPP-T-018.md,cpp;technical;oop;对象切片;值语义;多态丢失
+CPP-T-019,cpp,technical,oop,hard,菱形继承和虚继承应该怎么理解？,question_bank/cpp/01_technical/oop/CPP-T-019.md,cpp;technical;oop;菱形继承;虚继承;对象布局
+CPP-T-020,cpp,technical,oop,hard,在工程设计里，什么时候应该优先选择组合而不是继承？,question_bank/cpp/01_technical/oop/CPP-T-020.md,cpp;technical;oop;组合;继承;设计取舍
+CPP-T-021,cpp,technical,stl,easy,vector、deque 和 list 分别适合什么场景？,question_bank/cpp/01_technical/stl/CPP-T-021.md,cpp;technical;stl;vector;deque;list
+CPP-T-022,cpp,technical,stl,easy,map 和 unordered_map 该如何选？,question_bank/cpp/01_technical/stl/CPP-T-022.md,cpp;technical;stl;map;unordered_map;有序性
+CPP-T-023,cpp,technical,stl,easy,set、multiset 和 unordered_set 各自适合什么场景？,question_bank/cpp/01_technical/stl/CPP-T-023.md,cpp;technical;stl;set;multiset;unordered_set
+CPP-T-024,cpp,technical,stl,medium,STL 里常见的迭代器失效场景有哪些？,question_bank/cpp/01_technical/stl/CPP-T-024.md,cpp;technical;stl;迭代器失效;容器修改;安全遍历
+CPP-T-025,cpp,technical,stl,medium,emplace_back 和 push_back 有什么区别？,question_bank/cpp/01_technical/stl/CPP-T-025.md,cpp;technical;stl;emplace_back;push_back;原位构造
+CPP-T-026,cpp,technical,stl,medium,sort 和 stable_sort 的区别是什么？,question_bank/cpp/01_technical/stl/CPP-T-026.md,cpp;technical;stl;sort;stable_sort;稳定性
+CPP-T-027,cpp,technical,stl,medium,lower_bound 和 upper_bound 适合解决什么问题？,question_bank/cpp/01_technical/stl/CPP-T-027.md,cpp;technical;stl;lower_bound;upper_bound;二分查找
+CPP-T-028,cpp,technical,stl,medium,priority_queue 自定义比较器时要注意什么？,question_bank/cpp/01_technical/stl/CPP-T-028.md,cpp;technical;stl;priority_queue;比较器;堆
+CPP-T-029,cpp,technical,stl,hard,unordered_map 在哈希冲突和 rehash 时会发生什么？,question_bank/cpp/01_technical/stl/CPP-T-029.md,cpp;technical;stl;unordered_map;哈希冲突;rehash
+CPP-T-030,cpp,technical,stl,hard,allocator 在 STL 里扮演什么角色？什么时候你会真的关注它？,question_bank/cpp/01_technical/stl/CPP-T-030.md,cpp;technical;stl;allocator;内存分配;定制化
+CPP-T-031,cpp,technical,memory_management,easy,栈上对象和堆上对象有什么区别？,question_bank/cpp/01_technical/memory_management/CPP-T-031.md,cpp;technical;memory_management;栈;堆;生命周期
+CPP-T-032,cpp,technical,memory_management,easy,new/delete 和 malloc/free 有什么核心区别？,question_bank/cpp/01_technical/memory_management/CPP-T-032.md,cpp;technical;memory_management;new;delete;malloc
+CPP-T-033,cpp,technical,memory_management,medium,unique_ptr、shared_ptr 和 weak_ptr 分别适合什么场景？,question_bank/cpp/01_technical/memory_management/CPP-T-033.md,cpp;technical;memory_management;智能指针;unique_ptr;shared_ptr
+CPP-T-034,cpp,technical,memory_management,medium,什么是悬空指针和野指针？如何在工程里避免？,question_bank/cpp/01_technical/memory_management/CPP-T-034.md,cpp;technical;memory_management;悬空指针;野指针;内存安全
+CPP-T-035,cpp,technical,memory_management,medium,Rule of Three、Rule of Five 和 Rule of Zero 应该怎么理解？,question_bank/cpp/01_technical/memory_management/CPP-T-035.md,cpp;technical;memory_management;Rule of Three;Rule of Five;Rule of Zero
+CPP-T-036,cpp,technical,memory_management,medium,移动语义为什么能提升性能？它的边界在哪里？,question_bank/cpp/01_technical/memory_management/CPP-T-036.md,cpp;technical;memory_management;移动语义;资源转移;性能
+CPP-T-037,cpp,technical,memory_management,medium,对象对齐、padding 和 sizeof 为什么会影响内存布局？,question_bank/cpp/01_technical/memory_management/CPP-T-037.md,cpp;technical;memory_management;对齐;padding;内存布局
+CPP-T-038,cpp,technical,memory_management,hard,shared_ptr 循环引用为什么会导致对象无法释放？,question_bank/cpp/01_technical/memory_management/CPP-T-038.md,cpp;technical;memory_management;shared_ptr;循环引用;内存泄漏
+CPP-T-039,cpp,technical,memory_management,hard,placement new 适合什么场景？使用时有什么风险？,question_bank/cpp/01_technical/memory_management/CPP-T-039.md,cpp;technical;memory_management;placement new;对象重建;手动生命周期
+CPP-T-040,cpp,technical,memory_management,hard,线上遇到内存泄漏和 use-after-free 时，你会如何定位？,question_bank/cpp/01_technical/memory_management/CPP-T-040.md,cpp;technical;memory_management;内存泄漏;use-after-free;排查工具
+CPP-T-041,cpp,technical,template,easy,函数模板和类模板分别解决什么问题？,question_bank/cpp/01_technical/template/CPP-T-041.md,cpp;technical;template;函数模板;类模板;泛型编程
+CPP-T-042,cpp,technical,template,medium,模板特化和偏特化有什么区别？,question_bank/cpp/01_technical/template/CPP-T-042.md,cpp;technical;template;模板特化;偏特化;匹配规则
+CPP-T-043,cpp,technical,template,medium,typename 和 class 在模板参数里有什么区别？,question_bank/cpp/01_technical/template/CPP-T-043.md,cpp;technical;template;typename;class;依赖名
+CPP-T-044,cpp,technical,template,medium,constexpr if 解决了什么问题？,question_bank/cpp/01_technical/template/CPP-T-044.md,cpp;technical;template;constexpr if;编译期分支;模板简化
+CPP-T-045,cpp,technical,template,medium,模板实例化和链接阶段为什么会出现未定义引用问题？,question_bank/cpp/01_technical/template/CPP-T-045.md,cpp;technical;template;模板实例化;链接错误;头文件实现
+CPP-T-046,cpp,technical,template,hard,可变参数模板的核心思想是什么？,question_bank/cpp/01_technical/template/CPP-T-046.md,cpp;technical;template;可变参数模板;参数包;展开
+CPP-T-047,cpp,technical,template,hard,完美转发和 std::forward 为什么经常让人写错？,question_bank/cpp/01_technical/template/CPP-T-047.md,cpp;technical;template;完美转发;std::forward;引用折叠
+CPP-T-048,cpp,technical,template,hard,SFINAE 和 concepts 分别解决什么问题？,question_bank/cpp/01_technical/template/CPP-T-048.md,cpp;technical;template;SFINAE;concepts;约束表达
+CPP-T-049,cpp,technical,concurrency,easy,std::thread 的 join 和 detach 有什么区别？,question_bank/cpp/01_technical/concurrency/CPP-T-049.md,cpp;technical;concurrency;std::thread;join;detach
+CPP-T-050,cpp,technical,concurrency,easy,mutex、lock_guard 和 unique_lock 应该怎么选？,question_bank/cpp/01_technical/concurrency/CPP-T-050.md,cpp;technical;concurrency;mutex;lock_guard;unique_lock
+CPP-T-051,cpp,technical,concurrency,medium,condition_variable 应该如何正确使用？,question_bank/cpp/01_technical/concurrency/CPP-T-051.md,cpp;technical;concurrency;condition_variable;等待条件;虚假唤醒
+CPP-T-052,cpp,technical,concurrency,medium,atomic 和 mutex 应该如何取舍？,question_bank/cpp/01_technical/concurrency/CPP-T-052.md,cpp;technical;concurrency;atomic;mutex;同步原语
+CPP-T-053,cpp,technical,concurrency,medium,用 C++ 实现生产者消费者模型时，核心同步点有哪些？,question_bank/cpp/01_technical/concurrency/CPP-T-053.md,cpp;technical;concurrency;生产者消费者;队列;同步
+CPP-T-054,cpp,technical,concurrency,medium,线程池设计时需要重点考虑哪些问题？,question_bank/cpp/01_technical/concurrency/CPP-T-054.md,cpp;technical;concurrency;线程池;任务队列;生命周期
+CPP-T-055,cpp,technical,concurrency,hard,C++ 内存模型里的 memory_order 应该怎么理解？,question_bank/cpp/01_technical/concurrency/CPP-T-055.md,cpp;technical;concurrency;memory_order;内存模型;可见性
+CPP-T-056,cpp,technical,concurrency,hard,死锁通常是怎么形成的？你会如何预防和排查？,question_bank/cpp/01_technical/concurrency/CPP-T-056.md,cpp;technical;concurrency;死锁;锁顺序;排查
+CPP-T-057,cpp,technical,linux_system,easy,进程和线程的核心区别是什么？,question_bank/cpp/01_technical/linux_system/CPP-T-057.md,cpp;technical;linux_system;进程;线程;资源隔离
+CPP-T-058,cpp,technical,linux_system,medium,select、poll 和 epoll 有什么区别？,question_bank/cpp/01_technical/linux_system/CPP-T-058.md,cpp;technical;linux_system;select;poll;epoll
+CPP-T-059,cpp,technical,linux_system,medium,用户态和内核态切换为什么会带来成本？,question_bank/cpp/01_technical/linux_system/CPP-T-059.md,cpp;technical;linux_system;用户态;内核态;上下文切换
+CPP-T-060,cpp,technical,linux_system,medium,mmap 适合解决哪些问题？,question_bank/cpp/01_technical/linux_system/CPP-T-060.md,cpp;technical;linux_system;mmap;内存映射;零拷贝
+CPP-T-061,cpp,technical,linux_system,hard,Linux 信号机制常见的坑有哪些？,question_bank/cpp/01_technical/linux_system/CPP-T-061.md,cpp;technical;linux_system;信号;异步中断;可重入性
+CPP-T-062,cpp,technical,linux_system,hard,文件描述符泄漏会带来什么问题？你会如何定位？,question_bank/cpp/01_technical/linux_system/CPP-T-062.md,cpp;technical;linux_system;文件描述符泄漏;资源耗尽;排查
+CPP-T-063,cpp,technical,network,easy,TCP 三次握手为什么不是两次？,question_bank/cpp/01_technical/network/CPP-T-063.md,cpp;technical;network;TCP;三次握手;连接建立
+CPP-T-064,cpp,technical,network,medium,阻塞 IO、非阻塞 IO 和 IO 多路复用有什么区别？,question_bank/cpp/01_technical/network/CPP-T-064.md,cpp;technical;network;阻塞 IO;非阻塞 IO;多路复用
+CPP-T-065,cpp,technical,network,medium,网络编程里的粘包和拆包问题通常如何解决？,question_bank/cpp/01_technical/network/CPP-T-065.md,cpp;technical;network;粘包拆包;协议设计;报文边界
+CPP-T-066,cpp,technical,network,medium,Reactor 模型是什么？为什么 C++ 网络服务常用它？,question_bank/cpp/01_technical/network/CPP-T-066.md,cpp;technical;network;Reactor;事件驱动;网络服务
+CPP-T-067,cpp,technical,network,hard,TIME_WAIT 过多时你会如何分析和治理？,question_bank/cpp/01_technical/network/CPP-T-067.md,cpp;technical;network;TIME_WAIT;连接关闭;端口消耗
+CPP-T-068,cpp,technical,network,hard,设计一个网络序列化协议时，你会重点考虑哪些问题？,question_bank/cpp/01_technical/network/CPP-T-068.md,cpp;technical;network;序列化协议;兼容性;性能
+CPP-T-069,cpp,technical,design_patterns,easy,观察者模式适合解决什么问题？,question_bank/cpp/01_technical/design_patterns/CPP-T-069.md,cpp;technical;design_patterns;观察者模式;事件通知;解耦
+CPP-T-070,cpp,technical,design_patterns,easy,策略模式通常在什么场景下替代大量 if-else？,question_bank/cpp/01_technical/design_patterns/CPP-T-070.md,cpp;technical;design_patterns;策略模式;行为切换;扩展性
+CPP-T-071,cpp,technical,design_patterns,medium,工厂方法和抽象工厂有什么区别？,question_bank/cpp/01_technical/design_patterns/CPP-T-071.md,cpp;technical;design_patterns;工厂方法;抽象工厂;对象创建
+CPP-T-072,cpp,technical,design_patterns,medium,适配器模式和桥接模式有什么不同？,question_bank/cpp/01_technical/design_patterns/CPP-T-072.md,cpp;technical;design_patterns;适配器模式;桥接模式;结构型模式
+CPP-T-073,cpp,technical,design_patterns,medium,装饰器模式和继承扩展相比有什么优缺点？,question_bank/cpp/01_technical/design_patterns/CPP-T-073.md,cpp;technical;design_patterns;装饰器模式;继承;功能叠加
+CPP-T-074,cpp,technical,design_patterns,hard,在 C++ 里实现单例时，线程安全和生命周期管理上有哪些常见陷阱？,question_bank/cpp/01_technical/design_patterns/CPP-T-074.md,cpp;technical;design_patterns;单例模式;线程安全;生命周期
+CPP-T-075,cpp,technical,algorithm,easy,常见排序算法的时间复杂度和适用场景应该如何比较？,question_bank/cpp/01_technical/algorithm/CPP-T-075.md,cpp;technical;algorithm;排序算法;复杂度;适用场景
+CPP-T-076,cpp,technical,algorithm,medium,为什么二分查找经常写错？你如何保证边界正确？,question_bank/cpp/01_technical/algorithm/CPP-T-076.md,cpp;technical;algorithm;二分查找;边界;循环不变式
+CPP-T-077,cpp,technical,algorithm,easy,BFS 和 DFS 分别更适合什么类型的问题？,question_bank/cpp/01_technical/algorithm/CPP-T-077.md,cpp;technical;algorithm;BFS;DFS;图遍历
+CPP-T-078,cpp,technical,algorithm,medium,动态规划和贪心策略应该如何区分？,question_bank/cpp/01_technical/algorithm/CPP-T-078.md,cpp;technical;algorithm;动态规划;贪心;状态设计
+CPP-T-079,cpp,technical,algorithm,medium,Top K 问题为什么常用堆来做？,question_bank/cpp/01_technical/algorithm/CPP-T-079.md,cpp;technical;algorithm;Top K;堆;复杂度
+CPP-T-080,cpp,technical,algorithm,easy,LRU 缓存为什么常用哈希表加双向链表实现？,question_bank/cpp/01_technical/algorithm/CPP-T-080.md,cpp;technical;algorithm;LRU;哈希表;双向链表
+PHP-B-001,php,behavioral,role_cognition,easy,你如何理解 PHP 开发工程师的核心职责？,question_bank/php/04_behavioral/role_cognition/PHP-B-001.md,php;behavioral;role_cognition
+PHP-B-002,php,behavioral,role_cognition,easy,你为什么选择 PHP 方向，而不是其他后端语言？,question_bank/php/04_behavioral/role_cognition/PHP-B-002.md,php;behavioral;role_cognition
+PHP-B-003,php,behavioral,role_cognition,medium,你在团队中通常扮演什么角色？,question_bank/php/04_behavioral/role_cognition/PHP-B-003.md,php;behavioral;role_cognition
+PHP-B-004,php,behavioral,role_cognition,medium,你如何看待开发速度和代码质量之间的平衡？,question_bank/php/04_behavioral/role_cognition/PHP-B-004.md,php;behavioral;role_cognition
+PHP-B-005,php,behavioral,role_cognition,medium,如果让你接手一个历史较久的 PHP 项目，你会怎么让自己尽快进入状态？,question_bank/php/04_behavioral/role_cognition/PHP-B-005.md,php;behavioral;role_cognition
+PHP-B-006,php,behavioral,role_cognition,hard,如果你认为某个需求方案风险很高，但排期又很紧，你会怎么沟通？,question_bank/php/04_behavioral/role_cognition/PHP-B-006.md,php;behavioral;role_cognition
+PHP-B-007,php,behavioral,growth,easy,你如何快速补一个陌生的 PHP 框架或业务模块？,question_bank/php/04_behavioral/growth/PHP-B-007.md,php;behavioral;growth
+PHP-B-008,php,behavioral,growth,easy,面对自己不熟悉的模块时，你通常怎么推进，而不是一直卡住？,question_bank/php/04_behavioral/growth/PHP-B-008.md,php;behavioral;growth
+PHP-B-009,php,behavioral,growth,medium,你做错过什么技术决策，后来是怎么改进的？,question_bank/php/04_behavioral/growth/PHP-B-009.md,php;behavioral;growth
+PHP-B-010,php,behavioral,growth,medium,面对线上问题或项目压力时，你通常怎么保持推进节奏？,question_bank/php/04_behavioral/growth/PHP-B-010.md,php;behavioral;growth
+PHP-B-011,php,behavioral,growth,medium,如果连续几次面试或模拟训练都暴露出同类短板，你会怎么调整准备方式？,question_bank/php/04_behavioral/growth/PHP-B-011.md,php;behavioral;growth
+PHP-B-012,php,behavioral,growth,hard,你如何规划自己从初级 PHP 开发成长为能够独立负责模块的人？,question_bank/php/04_behavioral/growth/PHP-B-012.md,php;behavioral;growth
+PHP-S-001,php,scenario,high_concurrency,easy,如果电商系统在高并发下出现重复下单，你会怎么处理？,question_bank/php/03_scenario/high_concurrency/PHP-S-001.md,php;scenario;high_concurrency
+PHP-S-002,php,scenario,high_concurrency,medium,如果秒杀场景下库存经常超卖，你会怎么设计扣减链路？,question_bank/php/03_scenario/high_concurrency/PHP-S-002.md,php;scenario;high_concurrency
+PHP-S-003,php,scenario,high_concurrency,medium,如果某个热点接口突然流量暴涨，把 PHP-FPM worker 打满了，你会优先怎么做？,question_bank/php/03_scenario/high_concurrency/PHP-S-003.md,php;scenario;high_concurrency
+PHP-S-004,php,scenario,high_concurrency,hard,如果订单创建流量远高于数据库写入能力，你会怎么用消息队列做削峰？,question_bank/php/03_scenario/high_concurrency/PHP-S-004.md,php;scenario;high_concurrency
+PHP-S-005,php,scenario,high_concurrency,hard,如果让你设计一个适合 PHP 中后台的秒杀系统，你会从哪些方面考虑？,question_bank/php/03_scenario/high_concurrency/PHP-S-005.md,php;scenario;high_concurrency
+PHP-S-006,php,scenario,cache_consistency,easy,如果 Redis 和 MySQL 的数据不一致，你会先从哪些地方开始排查？,question_bank/php/03_scenario/cache_consistency/PHP-S-006.md,php;scenario;cache_consistency
+PHP-S-007,php,scenario,cache_consistency,medium,延迟双删方案适合什么场景？它能解决什么问题，又不能解决什么问题？,question_bank/php/03_scenario/cache_consistency/PHP-S-007.md,php;scenario;cache_consistency
+PHP-S-008,php,scenario,cache_consistency,medium,如果商品价格更新后，部分请求仍然读到旧值，你会怎么定位是缓存失效问题还是读链路问题？,question_bank/php/03_scenario/cache_consistency/PHP-S-008.md,php;scenario;cache_consistency
+PHP-S-009,php,scenario,cache_consistency,hard,如果 Redis 部分节点抖动，业务既不能完全停，又不能把数据库打穿，你会怎么设计降级策略？,question_bank/php/03_scenario/cache_consistency/PHP-S-009.md,php;scenario;cache_consistency
+PHP-S-010,php,scenario,cache_consistency,hard,如果热点商品缓存过期瞬间，大量请求同时回源，你会怎么处理缓存重建风暴？,question_bank/php/03_scenario/cache_consistency/PHP-S-010.md,php;scenario;cache_consistency
+PHP-S-011,php,scenario,slow_query,easy,如果线上接口突然变慢，你怀疑是慢查询导致的，第一轮会先看什么？,question_bank/php/03_scenario/slow_query/PHP-S-011.md,php;scenario;slow_query
+PHP-S-012,php,scenario,slow_query,medium,如果一个订单列表接口涉及多表关联，线上越来越慢，你会怎么优化？,question_bank/php/03_scenario/slow_query/PHP-S-012.md,php;scenario;slow_query
+PHP-S-013,php,scenario,slow_query,medium,如果后台列表用了大分页，翻到后面几页特别慢，你会怎么改？,question_bank/php/03_scenario/slow_query/PHP-S-013.md,php;scenario;slow_query
+PHP-S-014,php,scenario,slow_query,medium,如果统计报表 SQL 很慢，但业务又必须实时看到结果，你会怎么取舍？,question_bank/php/03_scenario/slow_query/PHP-S-014.md,php;scenario;slow_query
+PHP-S-015,php,scenario,slow_query,hard,如果数据库连接池被打满，应用线程大量等待，你会如何判断根因是在慢 SQL、连接泄漏还是流量峰值？,question_bank/php/03_scenario/slow_query/PHP-S-015.md,php;scenario;slow_query
+PHP-S-016,php,scenario,fault_troubleshooting,easy,如果线上突然大量出现 502，而你发现 PHP-FPM worker 基本都被占满了，你会怎么处理？,question_bank/php/03_scenario/fault_troubleshooting/PHP-S-016.md,php;scenario;fault_troubleshooting
+PHP-S-017,php,scenario,fault_troubleshooting,medium,如果代码在本地和测试环境都正常，但线上一发布就报 500，你会怎么定位？,question_bank/php/03_scenario/fault_troubleshooting/PHP-S-017.md,php;scenario;fault_troubleshooting
+PHP-S-018,php,scenario,fault_troubleshooting,medium,如果消息队列消费者开始大量积压或反复消费失败，你会怎么排查？,question_bank/php/03_scenario/fault_troubleshooting/PHP-S-018.md,php;scenario;fault_troubleshooting
+PHP-S-019,php,scenario,fault_troubleshooting,hard,如果 Redis 和 MySQL 都出现抖动，接口 RT 飙升但错误率不算高，你会怎么分析？,question_bank/php/03_scenario/fault_troubleshooting/PHP-S-019.md,php;scenario;fault_troubleshooting
+PHP-S-020,php,scenario,fault_troubleshooting,hard,如果一个长时间运行的 PHP worker 内存越来越高，最终被系统杀掉，你会怎么推进排查？,question_bank/php/03_scenario/fault_troubleshooting/PHP-S-020.md,php;scenario;fault_troubleshooting
+PHP-S-021,php,scenario,session_auth,medium,如果应用做了多机部署，用户经常出现“刚登录又掉线”，你会怎么排查登录态问题？,question_bank/php/03_scenario/session_auth/PHP-S-021.md,php;scenario;session_auth
+PHP-S-022,php,scenario,session_auth,medium,如果系统使用 JWT，但产品要求“用户退出登录后令牌立即失效”，你会怎么设计？,question_bank/php/03_scenario/session_auth/PHP-S-022.md,php;scenario;session_auth
+PHP-S-023,php,scenario,session_auth,medium,如果管理员刚调整了用户角色权限，但该用户短时间内仍然能访问旧权限接口，你会怎么处理？,question_bank/php/03_scenario/session_auth/PHP-S-023.md,php;scenario;session_auth
+PHP-S-024,php,scenario,session_auth,hard,如果你要重构登录流程，既要防 Session Fixation，又要防 CSRF，还要兼顾多端接入，你会怎么设计？,question_bank/php/03_scenario/session_auth/PHP-S-024.md,php;scenario;session_auth
+PHP-S-025,php,scenario,session_auth,hard,如果产品要求支持单点登录、单设备登录和多端并存三种模式，你会怎么设计账号会话体系？,question_bank/php/03_scenario/session_auth/PHP-S-025.md,php;scenario;session_auth
+PHP-S-026,php,scenario,system_design,medium,如果让你设计一个优惠券领取系统，你会优先考虑哪些核心点？,question_bank/php/03_scenario/system_design/PHP-S-026.md,php;scenario;system_design
+PHP-S-027,php,scenario,system_design,medium,如果后台要支持大数据量导出，你会怎么设计，避免把接口直接拖死？,question_bank/php/03_scenario/system_design/PHP-S-027.md,php;scenario;system_design
+PHP-S-028,php,scenario,system_design,hard,如果让你设计一个站内信和通知中心，你会从哪些维度拆系统？,question_bank/php/03_scenario/system_design/PHP-S-028.md,php;scenario;system_design
+PHP-S-029,php,scenario,system_design,hard,如果你要设计一个订单详情聚合页接口，背后依赖订单、支付、物流、优惠等多个服务，你会怎么做？,question_bank/php/03_scenario/system_design/PHP-S-029.md,php;scenario;system_design
+PHP-S-030,php,scenario,system_design,hard,如果让你设计一个账号登录中心，既要支撑高并发，又要兼顾安全和审计，你会怎么拆？,question_bank/php/03_scenario/system_design/PHP-S-030.md,php;scenario;system_design
+PHP-T-001,php,technical,php_basic,easy,PHP 中 `==` 和 `===` 的区别是什么？,question_bank/php/01_technical/php_basic/PHP-T-001.md,php;technical;php_basic;comparison;type_juggling
+PHP-T-002,php,technical,php_basic,easy,`include`、`require`、`include_once`、`require_once` 的区别是什么？,question_bank/php/01_technical/php_basic/PHP-T-002.md,php;technical;php_basic;include;require
+PHP-T-003,php,technical,php_basic,easy,PHP 的数组为什么既能当列表又能当字典？,question_bank/php/01_technical/php_basic/PHP-T-003.md,php;technical;php_basic;array;hashmap
+PHP-T-004,php,technical,php_basic,easy,Cookie 和 Session 的区别是什么？,question_bank/php/01_technical/php_basic/PHP-T-004.md,php;technical;php_basic;cookie;session
+PHP-T-005,php,technical,php_basic,medium,PHP 的引用传递和写时复制机制是怎样的？,question_bank/php/01_technical/php_basic/PHP-T-005.md,php;technical;php_basic;reference;cow
+PHP-T-006,php,technical,php_basic,medium,异常、错误、warning、notice 在 PHP 里有什么区别？,question_bank/php/01_technical/php_basic/PHP-T-006.md,php;technical;php_basic;exception;warning
+PHP-T-007,php,technical,php_basic,medium,命名空间在 PHP 项目里解决了什么问题？,question_bank/php/01_technical/php_basic/PHP-T-007.md,php;technical;php_basic;namespace;autoload
+PHP-T-008,php,technical,php_basic,medium,Trait 的作用是什么？和继承相比怎么选？,question_bank/php/01_technical/php_basic/PHP-T-008.md,php;technical;php_basic;trait;reuse
+PHP-T-009,php,technical,php_basic,medium,Generator 和普通数组返回相比有什么优势？,question_bank/php/01_technical/php_basic/PHP-T-009.md,php;technical;php_basic;generator;yield
+PHP-T-010,php,technical,php_basic,medium,匿名函数和闭包在 PHP 里是怎么工作的？,question_bank/php/01_technical/php_basic/PHP-T-010.md,php;technical;php_basic;closure;callback
+PHP-T-011,php,technical,php_basic,hard,PHP 请求从 Nginx 到 PHP-FPM 再到脚本执行，大致经历了什么过程？,question_bank/php/01_technical/php_basic/PHP-T-011.md,php;technical;php_basic;request_lifecycle;php_fpm
+PHP-T-012,php,technical,php_basic,hard,长生命周期 PHP 进程和传统 PHP-FPM 请求模型在开发习惯上有什么不同？,question_bank/php/01_technical/php_basic/PHP-T-012.md,php;technical;php_basic;long_running;worker
+PHP-T-013,php,technical,oop,easy,接口、抽象类、普通类在 PHP 中分别适合什么场景？,question_bank/php/01_technical/oop/PHP-T-013.md,php;technical;oop;interface;abstract
+PHP-T-014,php,technical,oop,easy,面向对象里的封装、继承、多态在 PHP 代码里如何体现？,question_bank/php/01_technical/oop/PHP-T-014.md,php;technical;oop;oop;polymorphism
+PHP-T-015,php,technical,oop,medium,`public`、`protected`、`private` 的使用边界怎么把握？,question_bank/php/01_technical/oop/PHP-T-015.md,php;technical;oop;visibility;encapsulation
+PHP-T-016,php,technical,oop,medium,静态成员和实例成员有什么区别？,question_bank/php/01_technical/oop/PHP-T-016.md,php;technical;oop;static;instance
+PHP-T-017,php,technical,oop,medium,依赖注入为什么能改善 PHP 项目的可维护性？,question_bank/php/01_technical/oop/PHP-T-017.md,php;technical;oop;dependency_injection;ioc
+PHP-T-018,php,technical,oop,medium,对象克隆和深拷贝在 PHP 中要注意什么？,question_bank/php/01_technical/oop/PHP-T-018.md,php;technical;oop;clone;deep_copy
+PHP-T-019,php,technical,oop,hard,`self`、`static`、`parent` 和 late static binding 分别是什么含义？,question_bank/php/01_technical/oop/PHP-T-019.md,php;technical;oop;lsb;self_static
+PHP-T-020,php,technical,oop,hard,PHP 的魔术方法如 `__get`、`__set`、`__call` 该如何使用和避坑？,question_bank/php/01_technical/oop/PHP-T-020.md,php;technical;oop;magic_method;dynamic
+PHP-T-021,php,technical,composer_framework,easy,`composer.json` 在 PHP 项目里主要承担什么职责？,question_bank/php/01_technical/composer_framework/PHP-T-021.md,php;technical;composer_framework;composer_json;dependency
+PHP-T-022,php,technical,composer_framework,easy,PSR-4 自动加载的基本原理是什么？,question_bank/php/01_technical/composer_framework/PHP-T-022.md,php;technical;composer_framework;psr4;autoload
+PHP-T-023,php,technical,composer_framework,medium,`composer.lock` 在团队协作里为什么重要？,question_bank/php/01_technical/composer_framework/PHP-T-023.md,php;technical;composer_framework;lockfile;version
+PHP-T-024,php,technical,composer_framework,medium,Composer 的版本约束如 `^`、`~`、精确版本分别代表什么含义？,question_bank/php/01_technical/composer_framework/PHP-T-024.md,php;technical;composer_framework;semver;constraint
+PHP-T-025,php,technical,composer_framework,medium,`composer install` 和 `composer update` 的区别是什么？,question_bank/php/01_technical/composer_framework/PHP-T-025.md,php;technical;composer_framework;install_update;deployment
+PHP-T-026,php,technical,composer_framework,medium,为什么有些项目会执行 `composer dump-autoload -o`？,question_bank/php/01_technical/composer_framework/PHP-T-026.md,php;technical;composer_framework;autoload_opt;classmap
+PHP-T-027,php,technical,composer_framework,hard,Composer 依赖冲突通常是怎么产生的？遇到冲突时你会怎么排查？,question_bank/php/01_technical/composer_framework/PHP-T-027.md,php;technical;composer_framework;dependency_conflict;debug
+PHP-T-028,php,technical,composer_framework,hard,如果让你设计一个可复用的 Composer 包，你会优先考虑哪些事情？,question_bank/php/01_technical/composer_framework/PHP-T-028.md,php;technical;composer_framework;package_design;reusable
+PHP-T-029,php,technical,laravel_thinkphp,easy,Laravel 的一次典型请求生命周期大致会经过哪些关键环节？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-029.md,php;technical;laravel_thinkphp;laravel;lifecycle
+PHP-T-030,php,technical,laravel_thinkphp,easy,Eloquent ORM 和 Query Builder 分别适合什么场景？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-030.md,php;technical;laravel_thinkphp;orm;query_builder
+PHP-T-031,php,technical,laravel_thinkphp,medium,在 Laravel 项目里，路由、中间件、控制器各自的职责应该怎么划分？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-031.md,php;technical;laravel_thinkphp;route;middleware
+PHP-T-032,php,technical,laravel_thinkphp,medium,Laravel 的服务容器为什么对项目可维护性很重要？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-032.md,php;technical;laravel_thinkphp;container;di
+PHP-T-033,php,technical,laravel_thinkphp,medium,Laravel 中配置、`.env`、配置缓存分别是什么关系？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-033.md,php;technical;laravel_thinkphp;config;env
+PHP-T-034,php,technical,laravel_thinkphp,medium,ThinkPHP 里的中间件、Facade 和依赖注入各自适合做什么？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-034.md,php;technical;laravel_thinkphp;thinkphp;facade
+PHP-T-035,php,technical,laravel_thinkphp,hard,Laravel 里的队列、事件、监听器应该怎样划清边界，避免系统越来越绕？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-035.md,php;technical;laravel_thinkphp;queue;event_listener
+PHP-T-036,php,technical,laravel_thinkphp,hard,高流量下，Laravel 或 ThinkPHP 项目通常会从哪些方向做性能优化？,question_bank/php/01_technical/laravel_thinkphp/PHP-T-036.md,php;technical;laravel_thinkphp;framework_perf;optimization
+PHP-T-037,php,technical,mysql,easy,InnoDB 和 MyISAM 的主要区别是什么？,question_bank/php/01_technical/mysql/PHP-T-037.md,php;technical;mysql;engine;innodb
+PHP-T-038,php,technical,mysql,easy,MySQL 为什么通常使用 B+ 树作为索引结构？,question_bank/php/01_technical/mysql/PHP-T-038.md,php;technical;mysql;index;bplus_tree
+PHP-T-039,php,technical,mysql,medium,主键索引和唯一索引在使用上有什么区别？,question_bank/php/01_technical/mysql/PHP-T-039.md,php;technical;mysql;primary_key;unique_index
+PHP-T-040,php,technical,mysql,medium,什么是覆盖索引和回表？为什么它会影响查询性能？,question_bank/php/01_technical/mysql/PHP-T-040.md,php;technical;mysql;covering_index;back_to_table
+PHP-T-041,php,technical,mysql,medium,联合索引为什么要关注最左前缀原则？,question_bank/php/01_technical/mysql/PHP-T-041.md,php;technical;mysql;composite_index;leftmost
+PHP-T-042,php,technical,mysql,medium,事务隔离级别分别解决了什么问题，又会带来什么代价？,question_bank/php/01_technical/mysql/PHP-T-042.md,php;technical;mysql;isolation;transaction
+PHP-T-043,php,technical,mysql,medium,MySQL 里的 MVCC 是做什么的？,question_bank/php/01_technical/mysql/PHP-T-043.md,php;technical;mysql;mvcc;snapshot
+PHP-T-044,php,technical,mysql,hard,排查一条慢 SQL 时，`EXPLAIN` 通常重点看哪些信息？,question_bank/php/01_technical/mysql/PHP-T-044.md,php;technical;mysql;explain;slow_sql
+PHP-T-045,php,technical,mysql,hard,MySQL 中为什么会出现死锁？遇到死锁通常怎么处理？,question_bank/php/01_technical/mysql/PHP-T-045.md,php;technical;mysql;deadlock;lock
+PHP-T-046,php,technical,mysql,hard,读写分离和分库分表分别解决什么问题？它们各自会引入哪些复杂度？,question_bank/php/01_technical/mysql/PHP-T-046.md,php;technical;mysql;sharding;read_write_split
+PHP-T-047,php,technical,redis,easy,Redis 的 String、Hash、List、Set、ZSet 分别适合什么场景？,question_bank/php/01_technical/redis/PHP-T-047.md,php;technical;redis;data_structure;redis_basic
+PHP-T-048,php,technical,redis,easy,缓存穿透、击穿、雪崩分别是什么意思？,question_bank/php/01_technical/redis/PHP-T-048.md,php;technical;redis;cache_issue;high_concurrency
+PHP-T-049,php,technical,redis,medium,Redis 的 RDB 和 AOF 持久化机制分别适合什么场景？,question_bank/php/01_technical/redis/PHP-T-049.md,php;technical;redis;persistence;rdb_aof
+PHP-T-050,php,technical,redis,medium,Redis 的过期删除和内存淘汰策略分别在解决什么问题？,question_bank/php/01_technical/redis/PHP-T-050.md,php;technical;redis;expire;eviction
+PHP-T-051,php,technical,redis,medium,用 Redis 做分布式锁时，为什么不能只会 `setnx` 就结束？,question_bank/php/01_technical/redis/PHP-T-051.md,php;technical;redis;distributed_lock;lua
+PHP-T-052,php,technical,redis,medium,什么是 Redis 的 big key 和 hot key？为什么它们会带来问题？,question_bank/php/01_technical/redis/PHP-T-052.md,php;technical;redis;big_key;hot_key
+PHP-T-053,php,technical,redis,hard,Redis 和 MySQL 双写时，为什么容易出现数据不一致？,question_bank/php/01_technical/redis/PHP-T-053.md,php;technical;redis;cache_consistency;double_write
+PHP-T-054,php,technical,redis,hard,秒杀或热点库存场景下，Redis 层通常要怎样设计才能既快又稳？,question_bank/php/01_technical/redis/PHP-T-054.md,php;technical;redis;flash_sale;inventory
+PHP-T-055,php,technical,network,easy,HTTP 和 HTTPS 的核心区别是什么？,question_bank/php/01_technical/network/PHP-T-055.md,php;technical;network;http_https;tls
+PHP-T-056,php,technical,network,easy,Session、Token、JWT 分别适合什么认证场景？,question_bank/php/01_technical/network/PHP-T-056.md,php;technical;network;auth;jwt
+PHP-T-057,php,technical,network,medium,TCP 为什么要三次握手、四次挥手？,question_bank/php/01_technical/network/PHP-T-057.md,php;technical;network;tcp;handshake
+PHP-T-058,php,technical,network,medium,HTTP Keep-Alive 和连接复用为什么能提升接口性能？,question_bank/php/01_technical/network/PHP-T-058.md,php;technical;network;keepalive;connection_pool
+PHP-T-059,php,technical,network,medium,Nginx 为什么经常和 PHP-FPM 配合使用？,question_bank/php/01_technical/network/PHP-T-059.md,php;technical;network;nginx;fastcgi
+PHP-T-060,php,technical,network,hard,为什么高并发接口常常要额外设计幂等和重试边界？,question_bank/php/01_technical/network/PHP-T-060.md,php;technical;network;idempotency;retry
+PHP-T-061,php,technical,security,easy,什么是 SQL 注入？在 PHP 项目里通常怎么防？,question_bank/php/01_technical/security/PHP-T-061.md,php;technical;security;sql_injection;prepared_statement
+PHP-T-062,php,technical,security,medium,XSS 和 CSRF 分别是什么？它们的防护重点有什么不同？,question_bank/php/01_technical/security/PHP-T-062.md,php;technical;security;xss;csrf
+PHP-T-063,php,technical,security,medium,密码为什么不能直接做 md5 存库？PHP 里更推荐怎么处理？,question_bank/php/01_technical/security/PHP-T-063.md,php;technical;security;password;hashing
+PHP-T-064,php,technical,security,medium,文件上传接口为什么是高风险点？通常要做哪些防护？,question_bank/php/01_technical/security/PHP-T-064.md,php;technical;security;upload;file_security
+PHP-T-065,php,technical,security,hard,PHP 项目里为什么要警惕反序列化、`eval` 和命令执行类风险？,question_bank/php/01_technical/security/PHP-T-065.md,php;technical;security;deserialize;command_exec
+PHP-T-066,php,technical,security,hard,什么是 Session Fixation？Cookie 安全属性通常应该怎么设置？,question_bank/php/01_technical/security/PHP-T-066.md,php;technical;security;session_fixation;cookie_security
+PHP-T-067,php,technical,performance,easy,OPcache 在 PHP 项目里主要解决什么问题？,question_bank/php/01_technical/performance/PHP-T-067.md,php;technical;performance;opcache;bytecode
+PHP-T-068,php,technical,performance,medium,PHP-FPM 的 worker 数量和进程模型为什么会影响接口性能？,question_bank/php/01_technical/performance/PHP-T-068.md,php;technical;performance;php_fpm;tuning
+PHP-T-069,php,technical,performance,medium,什么是 N+1 查询问题？在 PHP 框架项目里通常怎么识别和优化？,question_bank/php/01_technical/performance/PHP-T-069.md,php;technical;performance;n_plus_one;orm_perf
+PHP-T-070,php,technical,performance,medium,处理大批量数据时，为什么很多 PHP 项目会用 `chunk`、`cursor` 或分批处理？,question_bank/php/01_technical/performance/PHP-T-070.md,php;technical;performance;batch;cursor
+PHP-T-071,php,technical,performance,medium,接口性能优化时，什么时候应该上本地缓存，什么时候应该上 Redis 这类分布式缓存？,question_bank/php/01_technical/performance/PHP-T-071.md,php;technical;performance;cache;multi_level
+PHP-T-072,php,technical,performance,hard,为什么长生命周期的 PHP worker 更容易暴露内存泄漏和状态污染问题？,question_bank/php/01_technical/performance/PHP-T-072.md,php;technical;performance;memory_leak;long_worker
+PHP-T-073,php,technical,performance,hard,为什么消息队列和异步化能提升系统吞吐，但又不能无脑上？,question_bank/php/01_technical/performance/PHP-T-073.md,php;technical;performance;queue;async_perf
+PHP-T-074,php,technical,performance,hard,如果一个 PHP 接口变慢了，你会按什么思路做性能优化，而不是直接拍脑袋改代码？,question_bank/php/01_technical/performance/PHP-T-074.md,php;technical;performance;profiling;methodology
+PHP-T-075,php,technical,algorithm,easy,PHP 里常见的数组去重方法有哪些？它们的思路有什么差别？,question_bank/php/01_technical/algorithm/PHP-T-075.md,php;technical;algorithm;dedupe;array
+PHP-T-076,php,technical,algorithm,easy,PHP 中常见排序函数和排序算法复杂度，面试里通常需要理解到什么程度？,question_bank/php/01_technical/algorithm/PHP-T-076.md,php;technical;algorithm;sort;complexity
+PHP-T-077,php,technical,algorithm,medium,为什么很多查找和去重问题会优先想到哈希表思路？,question_bank/php/01_technical/algorithm/PHP-T-077.md,php;technical;algorithm;hash;lookup
+PHP-T-078,php,technical,algorithm,medium,栈和队列这两类数据结构，在后端业务里常见在哪些场景？,question_bank/php/01_technical/algorithm/PHP-T-078.md,php;technical;algorithm;stack;queue
+PHP-T-079,php,technical,algorithm,medium,二分查找为什么经常出边界 bug？写这类代码时你会重点注意什么？,question_bank/php/01_technical/algorithm/PHP-T-079.md,php;technical;algorithm;binary_search;boundary
+PHP-T-080,php,technical,algorithm,hard,滑动窗口或双指针思路为什么适合处理连续区间类问题？,question_bank/php/01_technical/algorithm/PHP-T-080.md,php;technical;algorithm;sliding_window;two_pointers

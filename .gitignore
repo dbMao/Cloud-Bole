@@ -1,0 +1,14 @@
+﻿backend/.venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/data/*.sqlite3
+interview_system/backend/storage/*.sqlite3
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+legacy_rag_archive/data/gold_chroma_db/**

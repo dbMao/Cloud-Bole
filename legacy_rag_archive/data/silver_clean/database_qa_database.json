@@ -1,0 +1,2487 @@
+[
+  {
+    "question": "数据库sql语句查询，跨表查询有哪几种方式",
+    "standard_answer": "常见的跨表查询方式包括：1. 内连接（INNER JOIN）：返回两张表中匹配连接条件的记录；2. 左连接（LEFT JOIN）：返回左表所有记录，以及右表匹配的记录；3. 右连接（RIGHT JOIN）：返回右表所有记录，以及左表匹配的记录；4. 全外连接（FULL OUTER JOIN）：返回两张表所有记录，匹配的合并，不匹配的补NULL（MySQL部分版本不支持，可用UNION实现）；5. 交叉连接（CROSS JOIN）：返回两张表的笛卡尔积；6. 子查询：通过嵌套查询实现跨表数据获取，比如IN、EXISTS子句。",
+    "tags": [
+      "MySQL",
+      "SQL",
+      "Cross Table Query",
+      "Join"
+    ]
+  },
+  {
+    "question": "数据库的索引用到的是什么数据结构？",
+    "standard_answer": "MySQL主流存储引擎（InnoDB、MyISAM）默认使用B+树作为索引的数据结构，部分场景也会使用哈希索引（比如Memory存储引擎默认哈希索引）。B+树是平衡多路搜索树，适合磁盘存储的索引结构，通过层级结构减少磁盘IO次数，同时支持范围查询。",
+    "tags": [
+      "MySQL",
+      "Index",
+      "Data Structure",
+      "B+ Tree"
+    ]
+  },
+  {
+    "question": "MyISAM、InnoDB的区别",
+    "standard_answer": "核心区别如下：1. 事务支持：InnoDB支持ACID事务，MyISAM不支持；2. 外键：InnoDB支持外键约束，MyISAM不支持；3. 锁机制：InnoDB支持行级锁，MyISAM仅支持表级锁；4. 索引结构：InnoDB是聚簇索引，主键索引叶子节点存储完整行数据，二级索引叶子节点存储主键值；MyISAM是非聚簇索引，索引和数据文件分离；5. 计数方式：MyISAM可快速读取总行数（无WHERE时），InnoDB需扫描全表；6. 崩溃恢复：InnoDB支持事务日志恢复，更可靠；7. 存储文件：InnoDB使用.ibd（独立表空间）或共享表空间，MyISAM使用.MYD（数据）和.MYI（索引）文件。",
+    "tags": [
+      "MySQL",
+      "Storage Engine",
+      "InnoDB",
+      "MyISAM"
+    ]
+  },
+  {
+    "question": "MySQL的Gtid复制原理是什么？",
+    "standard_answer": "GTID（Global Transaction ID）是全局唯一的事务标识，绑定到每个提交的事务。原理：1. 主库提交事务时生成GTID并写入二进制日志；2. 从库读取主库二进制日志，获取GTID并记录到自身的gtid_executed集合；3. 从库启动复制时，通过GTID集合向主库请求未执行的事务，无需指定二进制日志文件名和位置，简化复制拓扑管理；4. 主库根据从库的GTID集合，精准推送缺失的事务，避免重复执行。",
+    "tags": [
+      "MySQL",
+      "Replication",
+      "GTID"
+    ]
+  },
+  {
+    "question": "同步、半同步、异步复制原理是什么？",
+    "standard_answer": "1. 异步复制：主库提交事务写入二进制日志后，直接返回客户端，无需等待从库接收日志，性能最高但数据一致性最差，从库可能延迟；2. 半同步复制：主库需等待至少1个从库接收并写入中继日志后，才返回客户端给用户，兼顾性能和数据安全性，降低数据丢失风险；3. 同步复制：主库需等待所有从库完全执行事务并返回确认后才返回客户端，数据一致性最强但性能损耗最大，适合金融级场景。",
+    "tags": [
+      "MySQL",
+      "Replication",
+      "Async Replication",
+      "Semi-sync Replication",
+      "Sync Replication"
+    ]
+  },
+  {
+    "question": "说说你了解的MySQL慢查询？",
+    "standard_answer": "MySQL慢查询指执行时间超过预设阈值（默认10秒）的SQL语句。相关内容包括：1. 慢查询日志：可开启slow_query_log记录慢SQL，用于优化；2. 慢查询原因：通常包括未加索引、索引失效、大结果集、复杂关联查询、服务器资源瓶颈等；3. 优化手段：添加合适索引、重构SQL、拆分大查询、调整服务器参数、升级硬件等；4. 工具：可使用EXPLAIN分析执行计划、pt-query-digest分析慢查询日志。",
+    "tags": [
+      "MySQL",
+      "Slow Query",
+      "Query Optimization"
+    ]
+  },
+  {
+    "question": "说说MySQL的执行计划",
+    "standard_answer": "MySQL执行计划是数据库优化器生成的SQL执行步骤方案，通过EXPLAIN关键字查看。它展示了：1. 表的访问顺序；2. 使用的索引类型（如ALL、range、ref）；3. 预估扫描行数；4. 连接类型、过滤条件、排序方式等信息。通过执行计划可以分析SQL性能瓶颈，比如全表扫描、未命中索引、临时表创建等问题，指导SQL优化。",
+    "tags": [
+      "MySQL",
+      "Execution Plan",
+      "EXPLAIN"
+    ]
+  },
+  {
+    "question": "说说MySQL支持的数据类型",
+    "standard_answer": "MySQL主要数据类型分为几大类：1. 数值类型：TINYINT、SMALLINT、MEDIUMINT、INT/BIGINT、FLOAT、DOUBLE、DECIMAL（精确小数）；2. 字符串类型：CHAR（固定长度）、VARCHAR（可变长度）、TINYTEXT、TEXT、MEDIUMTEXT、LONGTEXT、BLOB（二进制字符串）；3. 日期时间类型：DATE、TIME、DATETIME、TIMESTAMP、YEAR；4. 枚举（ENUM）和集合（SET）类型：ENUM单选可选值，SET多选可选值；5. 空间数据类型：用于存储地理空间信息。",
+    "tags": [
+      "MySQL",
+      "Data Types"
+    ]
+  },
+  {
+    "question": "了解数据库如何备份吗",
+    "standard_answer": "常见数据库备份方式：1. 物理备份：直接复制数据库文件（如InnoDB的.ibd、.frm文件），恢复速度快，需停库或使用快照；2. 逻辑备份：使用工具导出SQL语句或数据文件，如mysqldump（MySQL官方逻辑备份工具）、mydumper（并行备份）；3. 热备份：在线备份不影响业务，如Percona XtraBackup（InnoDB热备）；4. 冷备份：停库后复制文件；5. 增量备份：基于全量备份，仅备份变更的数据，如MySQL二进制日志增量恢复。",
+    "tags": [
+      "Database Backup",
+      "MySQL"
+    ]
+  },
+  {
+    "question": "Oracle和Mysql的区别",
+    "standard_answer": "核心区别：1. 授权方式：Oracle闭源商用需付费，MySQL开源社区版免费，企业版付费；2. 存储引擎：Oracle仅支持自身引擎，MySQL支持多存储引擎（InnoDB、MyISAM等）；3. 事务隔离级别：默认隔离级别Oracle为READ COMMITTED，MySQL InnoDB默认REPEATABLE READ；4. 语法差异：部分SQL语法不同，如分页（Oracle用ROWNUM，MySQL用LIMIT）；5. 适用场景：Oracle适合大型企业级复杂业务、高并发金融场景，MySQL适合中小型Web应用、轻量级业务；6. 管理复杂度：Oracle管理更复杂，需专业DBA，MySQL相对简单。",
+    "tags": [
+      "MySQL",
+      "Oracle",
+      "Database Comparison"
+    ]
+  },
+  {
+    "question": "事务的四种特性",
+    "standard_answer": "事务的ACID四大特性：1. 原子性（Atomicity）：事务是不可分割的操作单元，要么全部执行成功，要么全部回滚；2. 一致性（Consistency）：事务执行前后，数据库从一个合法状态切换到另一个合法状态，约束不被破坏；3. 隔离性（Isolation）：多个并发事务之间相互隔离，互不干扰；4. 持久性（Durability）：事务提交后，对数据库的修改会永久保存，即使系统崩溃也不会丢失。",
+    "tags": [
+      "Database Transaction",
+      "ACID"
+    ]
+  },
+  {
+    "question": "四种隔离级别以及什么是脏读，幻读，不可重复读",
+    "standard_answer": "1. 四种隔离级别（从低到高）：READ UNCOMMITTED（读未提交）、READ COMMITTED（读已提交）、REPEATABLE READ（可重复读，MySQL默认）、SERIALIZABLE（可串行化）。2. 并发问题：- 脏读：一个事务读取到另一个事务未提交的修改数据；- 不可重复读：一个事务内两次读取同一数据，结果因另一个事务已提交的修改而不同；- 幻读：一个事务内两次查询范围数据，结果集行数因另一个事务已提交的插入/删除操作而不同。3. 各隔离级别解决的问题：READ UNCOMMITTED无解决；READ COMMITTED解决脏读；REPEATABLE READ解决脏读、不可重复读，部分解决幻读；SERIALIZABLE解决所有并发问题。",
+    "tags": [
+      "Database Transaction",
+      "Isolation Level",
+      "Concurrency Control"
+    ]
+  },
+  {
+    "question": "MySQL中 主键索引、普通索引、唯一索引的区别",
+    "standard_answer": "1. 主键索引：特殊的唯一索引，不允许NULL值，一个表只能有一个主键索引，用于唯一标识表中每一行数据，InnoDB中是聚簇索引；2. 唯一索引：允许NULL值，一个表可以有多个唯一索引，确保索引列的值唯一；3. 普通索引：最基础的索引，仅用于加速查询，无唯一性约束，一个表可以有多个普通索引。",
+    "tags": [
+      "MySQL",
+      "Index",
+      "Primary Index",
+      "Unique Index",
+      "Normal Index"
+    ]
+  },
+  {
+    "question": "数据库三大范式",
+    "standard_answer": "数据库三大范式是规范化设计的标准：1. 第一范式（1NF）：每一列都是不可分割的原子数据项，确保列的原子性；2. 第二范式（2NF）：在1NF基础上，非主键列必须完全依赖于主键，而非部分依赖（消除部分函数依赖，适用于复合主键的表）；3. 第三范式（3NF）：在2NF基础上，所有非主键列都直接依赖于主键，消除传递函数依赖（非主键列之间不能有依赖关系）。更高阶的还有BC范式等，用于进一步优化表结构。",
+    "tags": [
+      "Database Normalization",
+      "3NF"
+    ]
+  },
+  {
+    "question": "sql语句各种条件的执行顺序，如select， where， order by， group by",
+    "standard_answer": "SQL标准执行顺序（从先到后）：1. FROM/JOIN：加载并关联基础表数据；2. WHERE：过滤符合条件的行；3. GROUP BY：对过滤后的行进行分组；4. HAVING：过滤分组后的结果；5. SELECT：查询指定列，包括聚合函数计算；6. DISTINCT：去除重复行；7. ORDER BY：对结果集排序；8. LIMIT/OFFSET：截取指定数量的结果集。注意：编写顺序和执行顺序不同，编写时SELECT在前，执行时FROM等在前。",
+    "tags": [
+      "SQL",
+      "Query Execution Order"
+    ]
+  },
+  {
+    "question": "求表的size，或做数据统计可用什么存储引擎",
+    "standard_answer": "适合的存储引擎是MyISAM或InnoDB（新版）：1. MyISAM：会预先存储总行数，无WHERE条件时可直接返回COUNT(*)，速度极快，同时可以快速获取表的磁盘占用大小；2. InnoDB：默认不存储总行数，需扫描全表统计，但独立表空间可以精准计算表文件大小，8.0版本后也优化了COUNT(*)性能，同时支持事务和行级锁，兼顾统计和业务需求。",
+    "tags": [
+      "MySQL",
+      "Storage Engine",
+      "Table Statistics"
+    ]
+  },
+  {
+    "question": "读多写少可用什么引擎",
+    "standard_answer": "优先选择MyISAM或InnoDB：1. MyISAM：适合读多写少的场景，因为表级锁开销小，查询速度快，且无事务开销，适合静态数据、日志查询等；2. InnoDB：如果需要事务支持但读多写少也适用，虽然行级锁开销略大，但支持并发读，同时保障数据一致性，现代业务场景更常用InnoDB。",
+    "tags": [
+      "MySQL",
+      "Storage Engine",
+      "Read Heavy"
+    ]
+  },
+  {
+    "question": "假如要统计多个表应该用什么引擎",
+    "standard_answer": "优先选择InnoDB：1. InnoDB支持事务，可以保障统计操作的原子性，避免统计过程中数据变更导致结果不一致；2. 支持行级锁，统计多个表时不会阻塞其他业务的读写操作；3. 支持外键和数据一致性约束，适合复杂的多表关联统计业务。如果仅需要快速纯统计且无需事务，也可使用MyISAM，但安全性和并发能力较差。",
+    "tags": [
+      "MySQL",
+      "Storage Engine",
+      "Multi-table Statistics"
+    ]
+  },
+  {
+    "question": "MySQL Explain各字段意思",
+    "standard_answer": "EXPLAIN输出的核心字段：1. id：查询的序列号，标识执行顺序；2. select_type：查询类型（SIMPLE简单查询、SUBQUERY子查询、DERIVED派生表等）；3. table：查询的表名；4. type：访问类型（从好到坏：system > const > eq_ref > ref > range > index > ALL）；5. possible_keys：可能使用的索引；6. key：实际使用的索引；7. key_len：索引使用的字节长度；8. ref：索引匹配的列或常量；9. rows：预估扫描的行数；10. Extra：额外信息（如Using index表示覆盖索引，Using where表示使用WHERE过滤，Using temporary表示创建临时表等）。",
+    "tags": [
+      "MySQL",
+      "EXPLAIN",
+      "Execution Plan"
+    ]
+  },
+  {
+    "question": "索引设计的原则？",
+    "standard_answer": "索引设计核心原则：1. 按需创建：仅为经常用于WHERE、JOIN、ORDER BY、GROUP BY的列创建索引，避免过度索引；2. 最左前缀匹配：联合索引需遵循最左前缀规则，查询时需从联合索引的最左列开始；3. 选择基数高的列：索引列的唯一值越多，过滤效果越好；4. 避免索引失效：避免在索引列上使用函数、类型转换、隐式转换，避免OR条件（无索引时）；5. 覆盖索引：查询的列都包含在索引中，避免回表查询；6. 小表不建索引：数据量小的表全表扫描比索引更快；7. 定期维护：定期分析、优化索引，删除无用索引，重建碎片化索引。",
+    "tags": [
+      "MySQL",
+      "Index Design",
+      "Optimization"
+    ]
+  },
+  {
+    "question": "MySQL有关权限的表有哪几个？",
+    "standard_answer": "MySQL权限表存储在mysql系统库中，核心权限表：1. user：全局权限表，存储用户的全局权限（如CREATE USER、RELOAD等），所有主机的权限；2. db：数据库级权限表，存储指定数据库的权限；3. tables_priv：表级权限表；4. columns_priv：列级权限表；5. procs_priv：存储过程和函数的权限表；6. proxies_priv：代理用户权限表。权限验证顺序从全局到具体对象，逐级匹配。",
+    "tags": [
+      "MySQL",
+      "Permissions",
+      "System Tables"
+    ]
+  },
+  {
+    "question": "Redis能存储哪些数据类型？",
+    "standard_answer": "Redis支持5种基础数据类型：字符串(String)、哈希(Hash)、列表(List)、集合(Set)、有序集合(ZSet)。此外高版本还支持位图(Bitmap)、HyperLogLog、地理位置(GEO)、流(Stream)等扩展数据类型。",
+    "tags": [
+      "Redis",
+      "数据类型",
+      "后端开发"
+    ]
+  },
+  {
+    "question": "Redis为什么这么快？高并发如何处理的？",
+    "standard_answer": "Redis速度快的核心原因：1. 基于内存存储，读写性能极高；2. 采用单线程模型避免了线程切换和竞态冲突的开销；3. 使用IO多路复用机制处理大量客户端连接；4. 高效的数据结构设计，针对常用场景优化了内部存储结构。高并发处理：通过集群部署拆分请求，利用主从复制实现读写分离，结合连接池复用客户端连接，同时通过内存级操作快速响应请求。",
+    "tags": [
+      "Redis",
+      "性能优化",
+      "高并发"
+    ]
+  },
+  {
+    "question": "过期键的删除策略",
+    "standard_answer": "Redis的过期键删除策略有三种：1. 定时删除：创建定时器，到期立即删除，对CPU不友好；2. 惰性删除：仅在访问键时检查是否过期，对内存不友好；3. 定期删除：每隔一段时间扫描一批过期键并删除，平衡CPU和内存开销，Redis实际采用惰性删除+定期删除的组合策略。",
+    "tags": [
+      "Redis",
+      "过期键",
+      "内存管理"
+    ]
+  },
+  {
+    "question": "Redis的内存淘汰策略有哪些",
+    "standard_answer": "Redis的内存淘汰策略分为两大类：1. 不淘汰任何数据：当内存不足时拒绝写入请求；2. 淘汰数据：分为Volatile系列（仅淘汰设置了过期时间的键）和AllKeys系列（淘汰所有键），具体包括volatile-lru、allkeys-lru、volatile-random、allkeys-random、volatile-ttl、noeviction，Redis 4.0+新增了volatile-lfu和allkeys-lfu。",
+    "tags": [
+      "Redis",
+      "内存淘汰",
+      "缓存策略"
+    ]
+  },
+  {
+    "question": "RedLock",
+    "standard_answer": "RedLock（红锁）是Redis官方提出的分布式锁实现方案，原理是通过多个独立的Redis节点（通常为5个）获取锁，仅当大多数节点成功获取锁且总耗时未超过锁超时时间时，才算成功获取锁，以此避免单节点故障导致的锁失效问题。但实际使用中存在一些争议和复杂度，需谨慎评估场景。",
+    "tags": [
+      "Redis",
+      "分布式锁",
+      "RedLock"
+    ]
+  },
+  {
+    "question": "Redis缓存异常--缓存雪崩",
+    "standard_answer": "缓存雪崩指大量缓存键同时过期或缓存服务宕机，导致所有请求直接打到数据库，引发数据库压力骤增甚至宕机的问题。解决方案：1. 随机化过期时间，避免大量键同时失效；2. 搭建缓存集群避免单点故障；3. 采用多级缓存；4. 使用互斥锁或队列限制数据库并发；5. 提前预热缓存。",
+    "tags": [
+      "Redis",
+      "缓存雪崩",
+      "缓存异常"
+    ]
+  },
+  {
+    "question": "Redis缓存异常--缓存穿透",
+    "standard_answer": "缓存穿透指查询一个不存在的键，请求每次都绕过缓存直接打到数据库，导致数据库压力激增的问题。解决方案：1. 对查询结果为空的键也缓存空值或默认值；2. 使用布隆过滤器过滤不存在的请求；3. 加强参数校验，拦截非法请求。",
+    "tags": [
+      "Redis",
+      "缓存穿透",
+      "缓存异常"
+    ]
+  },
+  {
+    "question": "Redis缓存异常--缓存击穿",
+    "standard_answer": "缓存击穿指某个热点键突然过期，大量请求同时访问该键并直接打到数据库，引发数据库压力骤增的问题。解决方案：1. 设置热点键永不过期；2. 使用互斥锁（如Redis分布式锁）限制同时只有一个线程去加载缓存；3. 二级缓存方案。",
+    "tags": [
+      "Redis",
+      "缓存击穿",
+      "缓存异常"
+    ]
+  },
+  {
+    "question": "缓存预热",
+    "standard_answer": "缓存预热指在系统正式启动前，提前将常用的热点数据加载到缓存中，避免系统启动初期大量请求直接打到数据库的方案。常见方式：手动导入脚本、启动时自动加载配置数据、通过定时任务提前更新缓存。",
+    "tags": [
+      "缓存",
+      "性能优化",
+      "系统启动"
+    ]
+  },
+  {
+    "question": "如何保证数据库和缓存双写一致性",
+    "standard_answer": "保证数据库和缓存双写一致性的方案：1. 先更新数据库，再删除缓存（主流方案，需配合重试机制解决并发问题）；2. 先删除缓存，再更新数据库（存在短暂不一致风险，需加锁）；3. 延迟双删策略；4. 使用订阅数据库binlog来更新缓存（如Canal）。需根据业务场景选择合适的方案，优先保证最终一致性。",
+    "tags": [
+      "数据库",
+      "缓存",
+      "数据一致性"
+    ]
+  },
+  {
+    "question": "假如Redis里面有1亿个key，其中有10w个key是以某个固定的已知的前缀开头的，如果将它们全部找出来？",
+    "standard_answer": "可以通过以下方式实现：1. 使用SCAN命令：SCAN 0 MATCH prefix* COUNT 1000，逐步遍历所有键并匹配前缀，避免KEYS命令导致的阻塞；2. 如果业务频繁需要按前缀查询，可提前将这类键存入单独的Redis集合或使用Redis的Hash Tag将前缀相同的键分配到同一个槽，便于批量处理。注意KEYS命令在生产环境禁用，因为会阻塞主线程。",
+    "tags": [
+      "Redis",
+      "批量查询",
+      "性能优化"
+    ]
+  },
+  {
+    "question": "数据库SQL跨表查询有哪几种方式？",
+    "standard_answer": "常见跨表查询方式包括：1. 内连接：分为隐式内连接（通过WHERE子句关联两张表）和显式内连接（使用INNER JOIN语法，INNER可省略），仅返回匹配ON关联条件的记录，不匹配则不返回结果。2. 左外连接（LEFT JOIN）：以左表为基准，返回左表所有记录，匹配右表的记录会填充对应字段值，无匹配则右表字段为NULL。3. 右外连接（RIGHT JOIN）：以右表为基准，返回右表所有记录，匹配左表的记录会填充对应字段值，无匹配则左表字段为NULL。4. 全外连接（FULL OUTER JOIN，OUTER可省略）：返回两张表的所有记录，无匹配的一侧字段为NULL，MySQL原生不支持该语法，可通过UNION左右连接实现。5. 交叉连接（CROSS JOIN）：又称笛卡尔积，返回两张表的所有字段组合记录，通常需要配合WHERE子句过滤有效关联数据。",
+    "tags": [
+      "MySQL",
+      "SQL",
+      "跨表查询",
+      "连接查询"
+    ]
+  },
+  {
+    "question": "数据库索引常用的数据结构是什么？MySQL默认使用哪种？",
+    "standard_answer": "数据库索引常用的数据结构包括B+树、哈希表等，MySQL的InnoDB和MyISAM存储引擎默认均使用B+树作为索引的底层数据结构。",
+    "tags": [
+      "MySQL",
+      "数据库索引",
+      "数据结构"
+    ]
+  },
+  {
+    "question": "B+树的特点是什么？为什么它比其他结构更适合作为数据库索引？",
+    "standard_answer": "B+树的核心特点：1. 属于平衡多叉树，是B树的优化变种，单个节点可存储多个关键字，树的深度极低，大幅减少磁盘IO次数。2. 非叶子节点仅存储索引关键字，不存储实际业务数据，相同磁盘页大小可容纳更多索引项，进一步降低树的高度。3. 所有关键字和对应数据指针都存储在叶子节点，且叶子节点通过双向链表串联，支持高效的范围查询和顺序遍历。4. 充分利用磁盘局部性原理，每次磁盘读取会加载一整个磁盘页作为节点数据，所有查找操作都在内存中完成，相比平衡二叉树等结构大幅提升效率。相比其他结构，B+树更适合数据库索引的原因：相比平衡二叉树：树高更低，磁盘IO次数更少，内存查找耗时可忽略；相比B树：非叶子节点不存储数据，能存储更多索引项，树高更低；叶子节点链表结构更适配数据库的范围查询需求，更适合作为外部存储的索引结构。",
+    "tags": [
+      "B+树",
+      "数据库索引",
+      "数据结构",
+      "MySQL"
+    ]
+  },
+  {
+    "question": "MyISAM和InnoDB存储引擎有哪些核心区别？",
+    "standard_answer": "两者核心区别如下：1. 事务与崩溃恢复：InnoDB支持事务、ACID特性，具备自动崩溃恢复能力；MyISAM不支持事务，崩溃后无法安全恢复。2. 锁机制：InnoDB支持行级锁和表级锁，并发性能优异；MyISAM仅支持表级锁，并发能力较差。3. 索引与存储结构：InnoDB是聚簇索引组织表，数据和索引存储在同一个.ibd文件中，主键索引的叶子节点存储完整行数据，二级索引的叶子节点存储主键值；MyISAM是堆表，数据和索引分离，分别存储在.MYD（数据文件）和.MYI（索引文件）中，索引为非聚簇结构。4. 外键支持：InnoDB支持外键约束，MyISAM不支持。5. 全文索引：MyISAM原生支持全文索引，InnoDB在MySQL 5.6及以上版本开始支持全文索引。6. COUNT(*)查询：MyISAM内部维护了总行数计数器，无WHERE条件的COUNT(*)查询速度更快；InnoDB需要扫描全表或索引来估算总行数。7. 存储空间：MyISAM支持压缩存储，占用存储空间更小；InnoDB需要更多内存和存储用于构建缓冲池以缓存数据和索引。8. 备份与迁移：MyISAM以单个文件形式存储数据，跨平台迁移和单表备份恢复更方便；InnoDB的备份恢复相对复杂，大数据量下耗时更久。",
+    "tags": [
+      "MySQL",
+      "存储引擎",
+      "MyISAM",
+      "InnoDB"
+    ]
+  },
+  {
+    "question": "MySQL的GTID复制原理是什么？",
+    "standard_answer": "GTID即全局事务标识符，是每个在主库提交的事务的唯一标识，格式为`server_uuid:transaction_id`，其中server_uuid是主库的唯一标识，transaction_id是该主库上提交的事务的递增序列号。GTID复制的完整原理：1. 主库配置：创建专用的复制账号，授予`REPLICATION SLAVE`权限，允许从库拉取binlog。2. 主库运行逻辑：每次提交事务时，主库会生成对应的GTID并写入binlog，同时将该GTID添加到本地的`gtid_executed`集合中。3. 从库运行逻辑：从库启动GTID复制时，无需手动指定binlog文件名和同步位点，仅需告知主库自己已经执行过的GTID集合（`gtid_purged`）。主库对比自身的`gtid_executed`集合和从库的`gtid_purged`集合，将从库未执行的GTID对应的binlog事件发送给从库。4. 从库同步：从库接收并执行这些binlog事件，执行完成后将对应的GTID添加到自身的`gtid_executed`集合中，完成数据同步。相比传统的基于binlog文件名+位点的复制方式，GTID复制无需手动定位同步位点，操作更简单可靠，支持自动主从切换和故障转移。",
+    "tags": [
+      "MySQL",
+      "GTID",
+      "主从复制",
+      "数据库复制"
+    ]
+  },
+  {
+    "question": "同步、半同步、异步复制原理是什么？",
+    "standard_answer": "同步、半同步、异步复制是MySQL从库拉取主库binlog日志的三种复制模式：1. 异步复制：主库写入redo log（事务处于prepare状态）、binlog后直接提交事务，无需等待从库的任何确认，无法保证主从数据一致性；2. 半同步复制：主库写入redo log（prepare状态）和binlog后，等待至少一个从库返回binlog接收确认后再提交事务，兼顾性能与数据一致性；3. 同步复制：主库写入redo log（prepare状态）和binlog后，需等待所有从库完成binlog回放并返回确认后再提交事务，可完全保证主从数据一致，但性能开销极大，速度较慢。若出现主从数据不一致，可能导致从库断开连接。",
+    "tags": [
+      "MySQL",
+      "数据库复制",
+      "同步复制",
+      "半同步复制",
+      "异步复制"
+    ]
+  },
+  {
+    "question": "说说你了解的MySQL慢查询？",
+    "standard_answer": "MySQL慢查询指执行时间超过预设阈值的SQL语句，MySQL会将这类语句记录到慢查询日志中，相关要点如下：1. 阈值配置：默认阈值为10秒，可通过`show global variables like '%long_query_time%'`查看当前阈值；2. 常见慢查询原因：① 表数据量大且SQL未走索引；② 数据量过大，即使走索引仍超过阈值；③ 大量慢查询占用MySQL连接，导致正常SQL无法执行；④ 查询优化器选错索引；3. 监控与分析：可通过监控系统触发慢查询报警，使用`mysqldumpslow -s a1 -n 10 mysql.slow_log`命令可查看执行时间最长的10条SQL。",
+    "tags": [
+      "MySQL",
+      "慢查询",
+      "数据库优化",
+      "SQL性能"
+    ]
+  },
+  {
+    "question": "说说MySQL的执行计划？",
+    "standard_answer": "MySQL执行计划是MySQL查询优化器为提交的SQL语句生成的最优执行策略，涵盖查询的表、使用的索引、排序分组方式等内容。常见执行计划类型及场景：1. const：通过唯一索引（主键/唯一索引）进行精确匹配查询，无需回表，例如`select * from table where id = x`（id为主键）；2. ref：通过普通二级索引进行精确匹配，查询后需回表查询聚簇索引获取完整数据，例如`select * from table where name = x`（name为普通索引）；3. ref_or_null：匹配精确值同时匹配NULL值的查询，例如`select * from table where name = x or name is null`；4. range：通过二级索引进行范围查询，例如`select * from table where age between x and y`；5. index：扫描整个二级索引树而非全表扫描，适用于查询联合索引的覆盖列且未遵循左前缀原则的场景；6. all：全表扫描，例如无where条件的`select * from table`。多表查询时采用嵌套循环连接，需注意驱动表与被驱动表的索引优化。关注EXPLAIN输出的关键字段：id、select_type、type、possible_keys、rows、table。",
+    "tags": [
+      "MySQL",
+      "执行计划",
+      "EXPLAIN",
+      "SQL优化",
+      "查询优化器"
+    ]
+  },
+  {
+    "question": "说说MySQL支持的数据类型以及相关细节",
+    "standard_answer": "MySQL支持多种数据类型，常见分类及细节如下：1. 数值类型：例如INT类型，其括号内的数字为显示宽度指示器，该指示器不会限制字段的实际存储范围，超出指定位数的数据仍可正常存储，仅当字段开启ZEROFILL时，不足指定位数的数据会用0填充；超出存储范围的数据才会被截断。2. 字符串类型：- CHAR：定长字符串类型，需在括号内指定0-255范围内的长度，超出指定长度的字符串会被截断，不足长度的字符串会用空格填充；- VARCHAR：可变长字符串类型，需指定最大长度，仅存储实际需要的字符串长度（额外增加1字节存储字符串本身的长度），不足最大长度的字符串不会用空格填充，超出指定长度的字符串会被截断。",
+    "tags": [
+      "MySQL",
+      "data types",
+      "database fundamentals"
+    ]
+  },
+  {
+    "question": "了解数据库如何备份吗？请举例说明MySQL的备份方法",
+    "standard_answer": "数据库备份是保护数据安全的核心操作，MySQL常用mysqldump工具进行逻辑备份，常见命令如下：1. 备份单个数据库：`mysqldump -u root -h host -p dbname > backdb.sql`；2. 备份数据库中的单个或多个表：`mysqldump -u root -h host -p dbname tbname1, tbname2 > backdb.sql`；3. 备份多个指定数据库：`mysqldump -u root -h host -p --databases dbname1, dbname2 > backdb.sql`；4. 备份系统所有数据库：`mysqldump -u root -h host -p --all-databases > backdb.sql`",
+    "tags": [
+      "MySQL",
+      "database backup",
+      "devops"
+    ]
+  },
+  {
+    "question": "Oracle和MySQL的区别有哪些",
+    "standard_answer": "两者主要差异分为宏观和微观层面：### 宏观差异1. 定位与授权：MySQL是开源免费的小型数据库，Oracle是收费的企业级数据库；2. 资源占用：MySQL安装后内存占用较小，Oracle内存占用大且随使用时间增长；3. 并发适配：Oracle更适配大并发、高访问量的生产场景。### 微观差异1. 事务支持：MySQL默认不支持事务，但InnoDB存储引擎支持；Oracle完全支持事务；2. 锁机制：早期MyISAM引擎支持表级锁，InnoDB支持行级锁；Oracle默认支持行级锁；3. 数据持久化：Oracle会先将提交的SQL写入连接日志再落盘，避免数据丢失；MySQL执行更新操作时可能存在数据丢失风险；4. 默认隔离级别：Oracle默认使用读已提交（Read Committed），MySQL默认使用可重复读（Repeatable Read）；5. 事务提交：Oracle默认不自动提交事务，MySQL默认自动提交；6. 备份特性：MySQL使用mysqldump备份时会锁定数据，影响正常DML操作；Oracle备份不会锁定数据；7. 语法特性：MySQL支持LIMIT分页、多行INSERT语句；Oracle需通过伪列+子查询实现分页，仅支持单行INSERT；8. 权限控制：Oracle权限控制与系统用户无关，规则严谨；MySQL权限控制与主机相关，灵活性不足；9. 性能诊断：Oracle内置大量自动性能诊断工具；MySQL主要通过慢查询日志排查性能问题；10. 分区功能：Oracle的分区表和分区索引更成熟；MySQL相关功能不成熟；11. 数据复制：MySQL主从复制故障时可能丢失数据，需手动切换主库；Oracle支持推拉式复制、DataGuard容灾机制，可自动切换主备库但配置复杂度较高。",
+    "tags": [
+      "MySQL",
+      "Oracle",
+      "database comparison",
+      "database administration"
+    ]
+  },
+  {
+    "question": "请简述事务的四种特性",
+    "standard_answer": "事务具有ACID四大核心特性：1. 原子性（Atomicity）：事务是不可分割的最小操作单元，要么全部执行成功并提交，要么全部回滚，不会执行到一半中断；2. 一致性（Consistency）：事务执行前后，数据库的完整性约束始终保持正确，例如转账场景下双方账户的总金额保持不变；3. 隔离性（Isolation）：多个并发事务之间相互隔离，互不干扰，各自的操作不会被其他事务影响；4. 持久性（Durability）：事务一旦提交成功，对数据库的修改会永久持久化到磁盘，不会因系统故障丢失。",
+    "tags": [
+      "transactions",
+      "ACID",
+      "database fundamentals"
+    ]
+  },
+  {
+    "question": "请简述MySQL的四种事务隔离级别，以及脏读、不可重复读、幻读的概念",
+    "standard_answer": "### 事务隔离级别（从低到高排序）1. 读未提交（Read Uncommitted）：最低隔离级别，一个事务可以读取到另一个未提交事务修改的数据，会引发脏读问题；2. 读已提交（Read Committed）：Oracle默认的隔离级别，一个事务只能读取到其他事务已提交的修改数据，会引发不可重复读问题（同一事务内两次读取同一数据结果可能不一致）；3. 可重复读（Repeatable Read）：MySQL默认的隔离级别，同一事务内多次读取同一数据结果保持一致，MySQL的InnoDB引擎通过MVCC解决了幻读问题；4. 可串行化（Serializable）：最高隔离级别，强制事务串行执行，避免所有并发问题，但性能最低。### 并发异常概念1. 脏读：一个事务读取到了另一个事务未提交的修改数据；2. 不可重复读：同一事务内两次读取同一数据集，结果因其他事务已提交的修改操作而不一致；3. 幻读：同一事务内两次查询相同范围的数据，结果集的数量因其他事务插入或删除已提交的数据而不一致。",
+    "tags": [
+      "transactions",
+      "isolation levels",
+      "MySQL",
+      "concurrency control"
+    ]
+  },
+  {
+    "question": "请简述MySQL中主键索引、普通索引、唯一索引的区别",
+    "standard_answer": "三者的核心区别如下：1. 主键索引（Primary Key）：一个表最多只能创建一个主键索引；索引字段不允许为NULL；可作为外键关联其他表；2. 唯一索引（Unique Key）：一个表可以创建多个唯一索引；支持单列或多列组合；索引字段的值必须唯一，仅允许存在一个NULL值；3. 普通索引（Normal Key）：主要作用是加快数据查询和排序速度，通常为频繁被查询或排序的字段创建；索引字段允许出现重复值，无唯一性限制。",
+    "tags": [
+      "MySQL",
+      "database indexes",
+      "performance optimization"
+    ]
+  },
+  {
+    "question": "数据库三大范式是什么？请分别解释其定义",
+    "standard_answer": "1. 第一范式（1NF）：关系模式中的所有属性都不可再分解，例如地址字段可拆分为省市区，则不满足第一范式。2. 第二范式（2NF）：在满足第一范式的基础上，要求所有非主属性完全依赖于主属性，联合主键可能违反第二范式，若部分非主属性仅依赖联合主键中的部分列。3. 第三范式（3NF）：在满足第一范式的基础上，要求所有字段直接与主键相关，不存在间接依赖，例如用户表中不应包含订单表的订单信息。",
+    "tags": [
+      "数据库",
+      "范式",
+      "SQL"
+    ]
+  },
+  {
+    "question": "SQL语句中各条件子句的执行顺序是什么？例如SELECT、WHERE、ORDER BY、GROUP BY等",
+    "standard_answer": "标准SQL子句执行顺序为：FROM（指定数据源表）→ WHERE（分组前过滤单行数据）→ GROUP BY（按指定列分组）→ HAVING（过滤分组结果）→ SELECT（提取指定列/表达式）→ ORDER BY（排序结果集）→ LIMIT（限制返回行数）。原笔记中的代码片段顺序有误。",
+    "tags": [
+      "SQL",
+      "执行顺序",
+      "子句"
+    ]
+  },
+  {
+    "question": "如何查询数据表的大小？如何将结果以兆字节（MB）格式输出？",
+    "standard_answer": "1. 查询数据表总容量（数据+索引）的SQL语句：`SELECT SUM(DATA_LENGTH) + SUM(INDEX_LENGTH) FROM information_schema.tables WHERE table_schema = '数据库名';` 2. 查询指定表的MB格式化大小的SQL语句：`SELECT CONCAT(ROUND(SUM(DATA_LENGTH/1024/1024), 2), 'MB') AS data FROM information_schema.tables WHERE table_schema='blog' AND table_name='catalog';`",
+    "tags": [
+      "MySQL",
+      "数据库容量",
+      "SQL查询"
+    ]
+  },
+  {
+    "question": "读多写少的场景适合使用什么MySQL存储引擎？",
+    "standard_answer": "适合使用MyISAM存储引擎。它设计初衷就是应对读操作远多于写操作的场景，读取速度快，占用内存和存储资源少，适合写操作少且无需使用事务等高级MySQL特性的系统。",
+    "tags": [
+      "MySQL",
+      "存储引擎",
+      "读多写少"
+    ]
+  },
+  {
+    "question": "统计多个表的数据适合使用什么MySQL存储引擎？",
+    "standard_answer": "适合使用报表专用存储引擎（通常为针对读优化的分析型存储引擎，如MyISAM），适配多表统计查询场景。",
+    "tags": [
+      "MySQL",
+      "存储引擎",
+      "多表统计"
+    ]
+  },
+  {
+    "question": "MySQL EXPLAIN语句的各字段分别代表什么含义？",
+    "standard_answer": "各常用字段含义如下：1. id：查询部分的选择标识符；2. select_type：查询类型；3. table：结果集对应的表；4. partitions：匹配的分区；5. type：表的连接类型；6. possible_keys：查询可能使用的索引；7. key：实际使用的索引；8. key_len：索引字段的长度；9. ref：用于索引比较的列或常量；10. rows：估算的扫描行数；11. filtered：按表条件过滤的行百分比；12. Extra：执行情况的描述与说明。",
+    "tags": [
+      "MySQL",
+      "EXPLAIN",
+      "查询优化"
+    ]
+  },
+  {
+    "question": "索引设计的原则有哪些？",
+    "standard_answer": "1. 优先为出现在WHERE子句或连接子句中的列创建索引；2. 避免为基数较小（distinct值少）的列创建索引，收益极低；3. 使用短索引，对长字符串列索引时指定前缀长度以节省索引空间；4. 避免过度索引，索引会占用额外磁盘空间并降低写操作性能，仅创建必要的索引。",
+    "tags": [
+      "MySQL",
+      "索引设计",
+      "数据库优化"
+    ]
+  },
+  {
+    "question": "MySQL中有哪些权限相关的系统表？各自的作用是什么？",
+    "standard_answer": "主要权限表及作用如下：1. user权限表：记录允许连接到服务器的用户账号，包含全局级权限；2. db权限表：记录用户在各数据库上的操作权限；3. table_priv权限表：记录表级操作权限；4. columns_priv权限表：记录列级操作权限；5. host权限表：配合db权限表对指定主机的数据库级权限进行细粒度控制，不受GRANT和REVOKE语句影响。",
+    "tags": [
+      "MySQL",
+      "权限管理",
+      "系统表"
+    ]
+  },
+  {
+    "question": "谈谈MySQL中基数是什么？",
+    "standard_answer": "在MySQL中，基数（cardinality）指的是某一列或索引中不同值的数量。它是查询优化器用于生成最优执行计划的核心统计指标。例如，主键列拥有最高的基数（所有值均唯一），而存储用户性别的列基数较低。优化器会通过基数来判断是否使用索引查找、全表扫描或其他访问路径，因为高基数的索引在过滤行时效果更好。",
+    "tags": [
+      "MySQL",
+      "Database Internals",
+      "Query Optimization"
+    ]
+  },
+  {
+    "question": "聊聊什么是慢查？如何监控？如何排查？",
+    "standard_answer": "1. 慢查询指执行时间超过`long_query_time`系统变量设定阈值的SQL语句（默认值为10秒）。2. 监控方式：通过MySQL配置启用慢查询日志（`slow_query_log=1`、`slow_query_log_file=指定路径`、`long_query_time=N`），可使用MySQL自带的`SHOW SLOW LOG`、Percona Toolkit的`pt-query-digest`，或云数据库监控平台。3. 排查步骤：分析慢查询日志以定位有问题的SQL，使用`EXPLAIN`/`EXPLAIN ANALYZE`检查执行计划，验证索引使用情况与表统计信息，检查锁等待与资源瓶颈（CPU、I/O、内存），随后优化SQL逻辑、添加缺失的索引或调整表结构。",
+    "tags": [
+      "MySQL",
+      "Slow Query",
+      "Troubleshooting",
+      "Monitoring"
+    ]
+  },
+  {
+    "question": "对Not Null字段插入Null值有啥现象？",
+    "standard_answer": "在MySQL中，对于定义了NOT NULL约束的列：1) 若显式插入NULL，在默认情况下MySQL会抛出1048错误 `Column 'column_name' cannot be null`，因为现代MySQL版本默认启用严格SQL模式。2) 若该列拥有预定义的默认值（例如`NOT NULL DEFAULT 0`），插入时省略该列则会使用默认值，不会触发错误。",
+    "tags": [
+      "MySQL",
+      "Constraints",
+      "Data Integrity"
+    ]
+  },
+  {
+    "question": "能谈谈year、date、datetime、time、timestamp的区别吗？",
+    "standard_answer": "以下是这些MySQL日期时间数据类型的主要区别：1. YEAR：存储4位年份（范围1901-2155），占用1字节，支持YYYY或YY格式。2. DATE：仅存储日期（格式为YYYY-MM-DD），占用3字节，范围为'1000-01-01'至'9999-12-31'。3. DATETIME：存储日期和时间（格式为YYYY-MM-DD HH:MM:SS），占用5-8字节，范围为'1000-01-01 00:00:00'至'9999-12-31 23:59:59'，不支持自动时区转换。4. TIME：存储时间间隔，占用3-5字节，范围为'-838:59:59'至'838:59:59'。5. TIMESTAMP：存储带时区感知的日期和时间，占用4字节，范围为UTC时间'1970-01-01 00:00:01'至'2038-01-19 03:14:07'，配置后可在插入或更新行时自动更新为当前时间戳。",
+    "tags": [
+      "MySQL",
+      "Data Types",
+      "Date and Time"
+    ]
+  },
+  {
+    "question": "你有没有搞混查询缓存和Buffer Pool？谈谈看！",
+    "standard_answer": "注意：查询缓存（Query Cache）已在MySQL 8.0中移除。对于旧版MySQL：1. 查询缓存（Query Cache）：缓存SELECT查询的完整结果集，当底层表数据发生变更时会失效，适用于读密集型静态工作负载，但对于频繁更新的表会产生较高开销。2. 缓冲池（Buffer Pool）：InnoDB的核心内存缓存，用于缓存表数据页、索引页、回滚日志（undo log）等，减少磁盘I/O，是InnoDB性能优化的核心组件。核心区别：查询缓存缓存完整的查询结果，而缓冲池缓存底层存储页。MySQL 5.6及以上版本中查询缓存默认处于禁用状态，并在8.0中被彻底移除，而缓冲池仍是数据库的关键组件。",
+    "tags": [
+      "MySQL",
+      "Buffer Pool",
+      "Query Cache",
+      "Database Caching"
+    ]
+  },
+  {
+    "question": "你知道数据库缓冲池中的LRU-List吗？",
+    "standard_answer": "InnoDB的缓冲池（Buffer Pool）使用改进的最近最少使用（LRU，Least Recently Used）列表来管理缓存页：1. 默认的LRU列表分为新生代子列表（young sublist，存放最近刚使用的页）和老年代子列表（old sublist）。新加载的页会先被插入到老年代子列表，以避免一次性扫描查询填满缓存。2. 页在老年代子列表停留一段配置时长（innodb_old_blocks_time，默认1000毫秒）后，会被移动到新生代子列表。3. 当缓存已满时，LRU列表尾部最近最少使用的页会被逐出，以腾出空间给新页。这种改进的LRU算法避免了临时性大规模数据扫描导致的性能下降。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Buffer Pool",
+      "LRU",
+      "Cache Management"
+    ]
+  },
+  {
+    "question": "了解InnoDB的FreeList吗？谈谈看！",
+    "standard_answer": "InnoDB的空闲列表（Free List）是一个由未使用的空缓冲池页组成的链表：1. 当数据库需要将新的数据页加载到缓冲池时，会首先从空闲列表中获取一个空页，以避免不必要地逐出活跃页。2. 当页从LRU列表中被逐出时，会被重新添加到空闲列表以供复用。3. 空闲列表通过复用现有的空页而非动态分配新内存来优化缓冲池的内存分配，降低开销。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Buffer Pool",
+      "Free List"
+    ]
+  },
+  {
+    "question": "了解Flush-List吗？顺便说一下脏页的落盘机制！",
+    "standard_answer": "1. 刷新列表（Flush List）：InnoDB维护一个包含脏页的链表（脏页指在缓冲池中被修改但尚未写入磁盘的页）。2. 脏页落盘机制：后台线程会定期刷新脏页，以避免出现突发的大规模I/O峰值；当被逐出的页是脏页时，必须先将其刷新到磁盘再释放；InnoDB使用模糊检查点（fuzzy checkpointing）机制，定期刷新一部分脏页以确保快速的崩溃恢复，该行为由innodb_max_dirty_pages_pct参数控制；事务提交会根据innodb_flush_log_at_trx_commit配置触发重做日志（redo log）的刷新。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Dirty Pages",
+      "Flush List",
+      "Crash Recovery"
+    ]
+  },
+  {
+    "question": "当你CRUD时BufferPool中发生了什么！以及BufferPool的优化！",
+    "standard_answer": "InnoDB缓冲池的典型CRUD（增删改查）流程：1. 读查询：如果请求的数据页已在缓冲池中，则直接返回（缓存命中）。若未命中，数据库会从磁盘读取该数据页，将其添加到缓冲池的LRU列表，随后返回数据。2. 写查询：修改后的数据会被写入缓冲池的数据页，将该页标记为脏页并添加到Flush List（刷新列表），同时将变更记录到redo log（重做日志）中。当按照配置的策略将重做日志刷新到磁盘后，事务即被视为已提交。缓冲池优化方案：对于专用数据库服务器，将innodb_buffer_pool_size调整为可用服务器内存的50%-70%；使用多个缓冲池实例以减少多核竞争；调整innodb_old_blocks_time参数，避免一次性查询淘汰活跃的缓存页；启用innodb_buffer_pool_dump_at_shutdown和innodb_buffer_pool_load_at_startup参数，以在服务器重启时保留缓存状态。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Buffer Pool",
+      "CRUD",
+      "Performance Optimization"
+    ]
+  },
+  {
+    "question": "了解 MySQL的表空间 和 数据表吗？谈谈看！",
+    "standard_answer": "1. MySQL表空间：用于存储表数据和索引的逻辑存储容器，包括：系统表空间（共享的ibdata1文件，在MySQL 5.6及更早版本中用于存储数据字典、撤销日志和默认表数据）、File-Per-Table Tablespace（独立表空间，每张表对应单独的.ibd文件，便于备份和恢复）、General Tablespaces（通用表空间，用户创建的共享表空间，可容纳多张表）以及Undo Tablespaces（撤销表空间，用于单独存储撤销日志）。2. MySQL数据表：对于InnoDB引擎，表以B+Tree索引的形式存储，主键索引作为聚集索引，包含所有行数据。MyISAM引擎的表则使用单独的.MYD（数据文件）和.MYI（索引文件）。",
+    "tags": [
+      "MySQL",
+      "Table Spaces",
+      "InnoDB",
+      "Storage Engine"
+    ]
+  },
+  {
+    "question": "了解 MySQL的数据行吗？行溢出机制呢？谈谈看！",
+    "standard_answer": "1. MySQL InnoDB行数据：一行数据由定长字段、变长字段、NULL位掩码以及事务元数据组成。单行最大尺寸约为65KB，但InnoDB默认使用16KB的页大小。2. 行溢出机制：如果单行总尺寸超过约8KB（16KB页的一半），InnoDB会将大型变长字段（如TEXT、BLOB、长VARCHAR）存储到外部溢出页中，仅在主行数据中保留一个指向溢出页的20字节指针。此举避免了主缓冲池页的空间浪费，同时实现了大尺寸行的高效存储。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Row Storage",
+      "Overflow Mechanism"
+    ]
+  },
+  {
+    "question": "了解MySQL数据页吗？说说什么是页分裂吧！",
+    "standard_answer": "1. MySQL InnoDB数据页：InnoDB存储和I/O的最小单元，默认大小为16KB。每个数据页存储行数据、索引和元数据，索引以B+Tree结构组织。2. 页分裂：当向已满的B+Tree叶子节点页插入新行时，InnoDB会将该页拆分为两个新页，以容纳新行，从而维持B+Tree的平衡，但会产生额外的I/O和CPU开销。可以通过使用自增主键（将行追加到索引末尾）或调整页大小（尽管16KB是标准配置）来缓解页分裂问题。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Data Pages",
+      "B+Tree",
+      "Page Split"
+    ]
+  },
+  {
+    "question": "用一分钟了解fsync这个系统调用",
+    "standard_answer": "fsync 是一种 POSIX 系统调用，它会将指定文件描述符的所有已修改数据和元数据强制写入持久化存储，并阻塞调用进程直到 I/O 操作完成。在 MySQL 中，fsync 用于确保重做日志和数据文件被安全持久化到磁盘，以防止系统崩溃时发生数据丢失。innodb_flush_log_at_trx_commit 设置控制通过 fsync 将重做日志缓冲区刷新到磁盘的频率：1 表示每次提交时都进行刷新并执行 fsync（安全性最高，持久性最强），2 表示提交时刷新到操作系统缓存，且每秒执行一次 fsync。",
+    "tags": [
+      "Linux System Call",
+      "MySQL",
+      "Storage",
+      "Durability"
+    ]
+  },
+  {
+    "question": "简述undo log、truncate、以及undo log如何帮你回滚事务？",
+    "standard_answer": "1. 回滚日志（Undo Log）：InnoDB 的 Undo Log 会记录被修改数据的前镜像，用于事务回滚、多版本并发控制（MVCC）和一致性读，存储在撤销表空间（undo tablespaces）中。2. 截断表（TRUNCATE TABLE）：在 InnoDB 中，该操作通过删除并重建表来快速删除表中的所有行，跳过逐行删除的日志记录，且无法通过 Undo Log 回滚。3. 用于回滚的 Undo Log：当事务修改数据时，Undo Log 会存储原始行的值。如果回滚事务，InnoDB 会使用 Undo Log 恢复原始表数据，同时还会为 MVCC 提供一致性读视图。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Undo Log",
+      "Transactions",
+      "MVCC"
+    ]
+  },
+  {
+    "question": "谈谈MySQL InnoDB的MVCC机制",
+    "standard_answer": "MySQL InnoDB 的多版本并发控制（MVCC）通过维护行数据的多个版本，实现读写操作并发执行且互不阻塞：1. 核心隐藏行字段：每一行都包含 DB_TRX_ID（修改该行的事务 ID）和 DB_ROLL_PTR（指向该行前一个版本的回滚日志记录的指针）。2. 读视图（Read View）：读查询执行时的活跃事务快照，用于判断当前事务可见的行版本。3. 操作流程：对于一致性读的 SELECT 查询，InnoDB 会使用读视图过滤行版本，仅返回可见的版本，无需获取行锁，减少锁竞争并提升并发读性能。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "MVCC",
+      "Concurrency Control"
+    ]
+  },
+  {
+    "question": "传说中的MySQL的redo log是什么？谈谈看！",
+    "standard_answer": "MySQL的redo log是物理重做日志，又称事务重做日志，用于实现MySQL的崩溃安全特性。它记录数据页的修改状态而非最终数据，以循环写入的方式存储在默认名为ib_logfile0、ib_logfile1的磁盘文件中。当MySQL崩溃重启时，会通过重做日志回放已提交但未刷写到磁盘数据文件的事务，避免数据丢失。",
+    "tags": [
+      "MySQL",
+      "Redo Log",
+      "数据库内核",
+      "崩溃恢复"
+    ]
+  },
+  {
+    "question": "LSN、Checkpoint？谈谈MYSQL的崩溃恢复是怎么回事！",
+    "standard_answer": "1. LSN（日志序列号）：单调递增的数字，用于标记重做日志条目位置，追踪日志写入和数据页更新的进度；2. Checkpoint：将缓冲池中的脏页刷写到磁盘的机制，通过截断已应用到数据文件的重做日志，缩短崩溃恢复时间。崩溃恢复流程：①读取最新检查点对应的LSN；②从该LSN位置开始回放重做日志，应用已提交事务、回滚未提交事务；最后将脏页刷写到磁盘完成恢复。",
+    "tags": [
+      "MySQL",
+      "LSN",
+      "Checkpoint",
+      "崩溃恢复"
+    ]
+  },
+  {
+    "question": "MySQL的 bin log有啥用？在哪里？谁写的？怎么配置？",
+    "standard_answer": "1. 用途：记录所有DDL和DML（不含SELECT）操作的二进制日志，用于主从复制、时间点恢复、数据备份与审计；2. 存储位置：默认在MySQL数据目录下，文件名为binlog.000001等，附带索引文件binlog.index；3. 写入者：MySQL服务器的binlog线程，在事务提交后写入；4. 配置：在my.cnf/my.ini中添加log_bin=ON，可通过log_bin_basename指定日志路径，还可配置binlog_format等参数。",
+    "tags": [
+      "MySQL",
+      "Binlog",
+      "配置",
+      "主从复制"
+    ]
+  },
+  {
+    "question": "bin log有哪些格式？有啥区别？优缺点？线上用哪种格式？",
+    "standard_answer": "1. 格式类型：STATEMENT、ROW、MIXED；2. 区别与优缺点：①STATEMENT：记录原始SQL语句，存储开销小，但存在非确定性函数（如NOW()）、存储过程等场景的兼容性问题；②ROW：记录每一行数据的最终修改结果，准确性高但存储开销更大，规避了STATEMENT格式的边界问题；③MIXED：根据SQL类型自动在STATEMENT和ROW格式间切换；3. 线上推荐：生产环境优先使用ROW格式，部分兼容场景可使用MIXED格式，ROW是当前主流选型。",
+    "tags": [
+      "MySQL",
+      "Binlog格式",
+      "性能优化",
+      "生产环境"
+    ]
+  },
+  {
+    "question": "Redis能存储哪些数据类型？",
+    "standard_answer": "Redis支持多种数据类型，核心基础类型包括：1. 字符串（String）：适用于简单键值存储、计数器等场景；2. 哈希（Hash）：适合存储对象属性信息；3. 列表（List）：支持头尾插入删除、范围查询，可用于队列场景；4. 集合（Set）：无序集合，支持交并差集操作，适用于标签、推荐等场景；5. 有序集合（ZSet/Sorted Set）：基于分数排序，适用于排行榜等场景。此外还扩展支持Stream、地理空间索引、HyperLogLog、Bitmap等类型。",
+    "tags": [
+      "Redis",
+      "数据类型",
+      "缓存存储"
+    ]
+  },
+  {
+    "question": "Redis为什么性能高？高并发场景下如何处理请求？",
+    "standard_answer": "Redis性能高且支持高并发的核心原因如下：1. 基于内存存储：读写操作直接在内存中进行，速度远高于磁盘IO；2. 采用单线程模型：避免了多线程上下文切换的开销，同时无需处理锁竞争、死锁等问题，简化了实现；3. 使用I/O多路复用技术：内部基于epoll实现非阻塞IO，可同时处理大量并发连接，不会在IO等待上浪费资源。若CPU成为瓶颈，可通过启动多个Redis实例分摊负载。",
+    "tags": [
+      "Redis",
+      "性能优化",
+      "高并发",
+      "单线程模型"
+    ]
+  },
+  {
+    "question": "Redis的过期键删除策略有哪些？Redis实际采用了哪种组合策略？",
+    "standard_answer": "Redis常见的过期键删除策略有三种：1. 定时过期：为每个设置过期时间的键创建定时器，到期立即清除，对内存友好但会消耗大量CPU资源；2. 惰性过期：仅当访问该键时才判断是否过期并清除，节省CPU但可能导致大量过期键占用内存；3. 定期过期：固定间隔扫描过期键字典，清除部分过期键，平衡CPU和内存占用。Redis实际同时使用惰性过期和定期过期两种策略。",
+    "tags": [
+      "Redis",
+      "过期键处理",
+      "缓存策略"
+    ]
+  },
+  {
+    "question": "Redis的内存淘汰策略有哪些？",
+    "standard_answer": "Redis的内存淘汰策略分为全局键空间和带过期时间的键空间两类，具体包括：1. noeviction：内存不足时新写入操作直接报错；2. allkeys-lru：从所有键中移除最近最少使用的键（最常用的策略）；3. allkeys-random：从所有键中随机移除；4. volatile-lru：从设置了过期时间的键中移除最近最少使用的键；5. volatile-random：从设置了过期时间的键中随机移除；6. volatile-ttl：从设置了过期时间的键中优先移除更早过期的键。",
+    "tags": [
+      "Redis",
+      "内存淘汰",
+      "缓存优化"
+    ]
+  },
+  {
+    "question": "什么是RedLock？它具备哪些核心特性？",
+    "standard_answer": "RedLock是Redis官方提出的分布式锁实现方案，相比单节点Redis分布式锁更安全。其核心特性包括：1. 安全互斥：同一时间仅能有一个客户端获取到锁；2. 避免死锁：即使持有锁的客户端崩溃或出现网络分区，最终仍能正常获取锁，不会出现死锁；3. 高容错性：只要大部分Redis节点存活即可正常提供分布式锁服务。",
+    "tags": [
+      "Redis",
+      "分布式锁",
+      "RedLock"
+    ]
+  },
+  {
+    "question": "什么是缓存雪崩？有哪些常用的解决方案？",
+    "standard_answer": "缓存雪崩是指大量缓存数据同一时间大面积失效，导致后续请求全部落到数据库上，造成数据库短时间内承受超大请求量而崩溃。常用解决方案：1. 随机设置缓存的过期时间，避免大量缓存同时失效；2. 加锁排队，控制同时访问数据库的请求数量；3. 为缓存添加失效标记，当缓存失效时主动触发数据更新而非直接放行请求。",
+    "tags": [
+      "Redis",
+      "缓存异常",
+      "缓存雪崩"
+    ]
+  },
+  {
+    "question": "什么是缓存穿透？有哪些常用的解决方案？",
+    "standard_answer": "缓存穿透是指查询缓存和数据库中都不存在的数据，导致所有请求都落到数据库上，造成数据库短时间内压力骤增甚至崩溃。常用解决方案：1. 接口层增加校验：如用户鉴权、参数合法性校验（例如拦截id<=0的请求）；2. 缓存空值：将查询不到的数据的键值对设为key-null，并设置较短的过期时间，防止恶意攻击反复请求不存在的key；3. 使用布隆过滤器：将所有存在的数据哈希到一个足够大的位图中，拦截不存在的数据请求，避免查询底层存储系统。",
+    "tags": [
+      "Redis",
+      "缓存异常",
+      "缓存穿透",
+      "布隆过滤器"
+    ]
+  },
+  {
+    "question": "请解释布隆过滤器（Bloom Filter）算法，包括其优缺点、核心思想和应用场景",
+    "standard_answer": "优点：空间效率和查询时间远优于一般算法；缺点：存在一定的误识别率，且删除元素较为困难。核心思想：通过多个不同的哈希函数解决哈希碰撞问题。若任意一个哈希函数判定元素不在集合中，则该元素必然不存在；仅当所有哈希函数都判定元素存在时，才能确认元素存在（存在一定误判概率）。应用场景：常用于大数据量集合中判定某元素是否存在。",
+    "tags": [
+      "布隆过滤器",
+      "算法",
+      "缓存",
+      "数据结构"
+    ]
+  },
+  {
+    "question": "什么是缓存击穿？有哪些解决方案？",
+    "standard_answer": "定义：缓存击穿指缓存中不存在但数据库中存在的数据（通常因缓存过期），当大量并发用户同时请求该数据时，都会缓存未命中并同时查询数据库，导致数据库压力骤增。与缓存雪崩不同，缓存击穿针对的是单个热点key，而缓存雪崩是多个不同key同时过期导致大量请求访问数据库。解决方案：1. 将热点数据设置为永不过期；2. 使用互斥锁（如分布式锁）控制缓存未命中时的并发数据库访问。",
+    "tags": [
+      "缓存击穿",
+      "Redis",
+      "数据库",
+      "性能优化"
+    ]
+  },
+  {
+    "question": "什么是缓存预热？有哪些常见解决方案？",
+    "standard_answer": "定义：缓存预热指系统上线时，将相关缓存数据直接加载到缓存系统中，避免用户请求时先查询数据库再写入缓存的流程，使用户直接访问预加载的缓存数据。解决方案：1. 编写手动缓存刷新页面，上线时手动执行；2. 数据量较小时，项目启动时自动加载缓存；3. 使用定时任务刷新缓存。",
+    "tags": [
+      "缓存预热",
+      "系统部署",
+      "缓存优化"
+    ]
+  },
+  {
+    "question": "如何保证数据库和缓存双写的一致性？",
+    "standard_answer": "主要有两种方案：1. 将读写请求串行化到内存队列中：可严格保证一致性，但会大幅降低系统吞吐量，需要更多服务器资源支撑流量；2. 先更新数据库，再删除缓存：该方案出现临时不一致的概率极低，适用于大多数无需超高一致性的场景。针对具体异常场景的修复方案：a) 先写缓存再写数据库（错误写法）：应改为先更新数据库再失效旧缓存，读取时缓存未命中则查询数据库并写入缓存；b) 先写数据库再写缓存但缓存写入失败：读取时缓存未命中则查询数据库并回写缓存；c) 分布式场景下的异步缓存刷新：识别适合该场景的数据，根据经验设置合理的不一致时间窗口和刷新间隔。",
+    "tags": [
+      "数据一致性",
+      "数据库",
+      "缓存",
+      "分布式系统"
+    ]
+  },
+  {
+    "question": "如果Redis中有1亿个key，其中10万个key以固定前缀开头，如何找出所有这些key？使用KEYS命令会有什么问题？替代方案是什么？",
+    "standard_answer": "1. 可使用KEYS命令配合匹配模式查找，但该命令在生产环境存在严重问题：Redis是单线程模型，执行KEYS会阻塞主线程，导致线上服务停顿直至命令执行完成。2. 更好的替代方案是SCAN命令：可无阻塞地提取匹配的key，但可能返回重复结果，需在客户端进行去重，整体执行时间比KEYS更长。",
+    "tags": [
+      "Redis",
+      "数据库优化",
+      "性能"
+    ]
+  },
+  {
+    "question": "请解释数据库中的主键、外键、超键、候选键分别是什么？",
+    "standard_answer": "1. 超键：在关系中能唯一标识元组的属性集，单个属性或多个属性组合均可作为超键，超键包含候选键和主键。2. 候选键：是最小超键，即不存在冗余元素的超键。3. 主键：数据库表中用于唯一且完整标识存储数据对象的数据列或属性组合，一个表只能有一个主键，且主键取值不能为空。4. 外键：一个表中指向另一个表的主键的字段，用于建立表与表之间的关联。",
+    "tags": [
+      "数据库",
+      "关系型数据库",
+      "键约束"
+    ]
+  },
+  {
+    "question": "为什么通常使用自增列作为MySQL主键？",
+    "standard_answer": "InnoDB存储引擎会将主键作为聚集索引，数据记录存储在聚集索引B+树的叶子节点，需按主键顺序存放。使用自增主键时，新记录会顺序添加到当前索引节点的后续位置，当一页写满后自动开辟新页，避免随机插入导致的数据移动、页缓存读写开销和索引碎片问题，无需频繁执行OPTIMIZE TABLE优化。若未显式定义主键，InnoDB会选择第一个不含NULL的唯一索引作为主键索引，若无则使用内置隐含的6字节ROWID作为聚集索引。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "主键",
+      "索引优化"
+    ]
+  },
+  {
+    "question": "触发器的作用是什么？",
+    "standard_answer": "触发器是一种特殊的存储过程，通过数据库事件触发执行。其作用包括：强化约束以维护数据完整性和一致性；跟踪数据库内的操作，限制未经许可的数据更新和变更；支持级联运算，例如对一个表的操作触发另一个表的触发器。",
+    "tags": [
+      "数据库触发器",
+      "存储过程",
+      "数据完整性"
+    ]
+  },
+  {
+    "question": "什么是存储过程？如何调用存储过程？",
+    "standard_answer": "存储过程是预编译的SQL语句集合，支持模块化设计：只需创建一次即可多次调用，多次执行时比直接编写SQL语句效率更高。调用方式包括：1. 可通过数据库命令对象调用；2. 可被外部程序（如Java程序）调用。",
+    "tags": [
+      "存储过程",
+      "SQL优化",
+      "数据库开发"
+    ]
+  },
+  {
+    "question": "存储过程的优缺点有哪些？",
+    "standard_answer": "优点：1. 预编译后执行效率高；2. 代码存储在数据库中，通过过程名调用可减少网络通信开销；3. 安全性较高，执行需对应权限；4. 可重复使用，降低开发工作量。缺点：移植性差，不同数据库系统的存储过程语法存在差异。",
+    "tags": [
+      "存储过程",
+      "数据库性能",
+      "可移植性"
+    ]
+  },
+  {
+    "question": "什么是视图？什么是游标？",
+    "standard_answer": "视图：是虚拟表，拥有与物理表类似的操作能力，本质是一个或多个表的行/列子集，对视图的修改会影响底层基本表，可简化复杂多表查询，简化数据库访问。游标：是对查询返回的结果集进行逐行处理的工具，可以定位到结果集中的特定行，进行检索、修改操作，适合需要逐条处理数据的场景，常规场景下较少使用。",
+    "tags": [
+      "数据库视图",
+      "游标",
+      "SQL查询"
+    ]
+  },
+  {
+    "question": "视图的优缺点有哪些？",
+    "standard_answer": "优点：1. 可选择性暴露数据库数据，简化权限控制；2. 简化复杂查询，通过视图快速获取结果；3. 维护数据独立性，可从多表组合检索数据；4. 可针对同一数据集创建多个不同视图。缺点：查询性能存在开销，视图查询需转换为对基本表的查询，复杂视图可能无法执行数据修改操作。",
+    "tags": [
+      "数据库视图",
+      "SQL性能",
+      "数据抽象"
+    ]
+  },
+  {
+    "question": "DROP、TRUNCATE、DELETE三者的区别是什么？",
+    "standard_answer": "1. 核心行为：DROP直接删除整个表（包括表结构、数据、约束、触发器、索引等）；TRUNCATE删除表中所有数据但保留表结构，重置自增种子，释放存储空间；DELETE可删除指定行（支持WHERE子句），仅删除数据保留表结构。2. 事务与日志：DELETE属于DML操作，删除操作会记录到事务日志，可回滚，执行时会触发表上的删除触发器；TRUNCATE和DROP属于DDL操作，立即生效，不记录单行删除日志，无法回滚，不会触发触发器。3. 存储空间：TRUNCATE会将表和索引占用空间恢复到初始大小，DELETE不会减少存储空间，DROP会完全释放表占用空间。4. 应用范围：TRUNCATE仅适用于表；DELETE可用于表和视图。5. 性能：执行速度DROP > TRUNCATE > DELETE，TRUNCATE通过释放数据页批量删除数据，效率远高于逐行删除的DELETE。额外注意：被FOREIGN KEY约束引用的表无法使用TRUNCATE，需使用不带WHERE的DELETE。",
+    "tags": [
+      "SQL操作",
+      "数据库DDL",
+      "数据库DML",
+      "数据删除"
+    ]
+  },
+  {
+    "question": "什么是临时表？临时表何时会被删除？",
+    "standard_answer": "临时表是使用TEMPORARY关键字创建的表，仅在当前数据库连接可见，不同连接可创建同名临时表互不干扰。删除时机包括：1. 手动执行DROP TEMPORARY TABLE语句删除；2. 当前连接关闭时，MySQL会自动删除临时表并释放所有存储空间。",
+    "tags": [
+      "MySQL",
+      "临时表",
+      "数据库存储"
+    ]
+  },
+  {
+    "question": "非关系型数据库和关系型数据库的区别与各自优势是什么？",
+    "standard_answer": "1. 数据模型：关系型数据库采用固定结构的二维表模型，遵循ACID特性；非关系型数据库（NoSQL）采用多种数据模型（键值对、文档、图形、列族等），结构灵活。2. 事务支持：关系型数据库强事务一致性，适合金融、政务等对数据准确性要求高的场景；多数NoSQL最终一致性，牺牲部分一致性换取高并发、高可扩展性。3. 扩展性：关系型数据库以垂直扩展为主，难以支撑超大规模数据；NoSQL天然支持水平扩展，可轻松集群扩容。4. 查询能力：关系型数据库支持复杂SQL查询，适合多表关联、复杂统计；NoSQL查询灵活性较弱，部分支持类SQL查询，适合简单高效的读写操作。5. 适用场景：关系型数据库适合结构化数据、事务密集型场景；NoSQL适合非结构化/半结构化数据、高并发读写、海量数据存储场景。",
+    "tags": [
+      "关系型数据库",
+      "非关系型数据库",
+      "数据库选型"
+    ]
+  },
+  {
+    "question": "非关系型数据库和关系型数据库各自的优势是什么？还有相关补充说明？",
+    "standard_answer": "### 非关系型数据库（NoSQL）优势：\n1. 性能高：基于键值对存储，无需经过SQL层解析，性能优异。\n2. 扩展性好：由于无数据耦合，易于水平扩展。\n### 关系型数据库优势：\n1. 支持复杂查询：可通过SQL语句在单表或多表间实现复杂数据查询。\n2. 支持事务：满足高安全性的数据访问需求。\n### 补充说明：\n1. 二者的优势互为对方的劣势。\n2. 部分NoSQL数据库（如MongoDB）正逐步增加复杂查询功能。\n3. 可通过系统级原子操作（如Redis的SET NX乐观锁）实现类事务的效果。",
+    "tags": [
+      "数据库",
+      "NoSQL",
+      "关系型数据库"
+    ]
+  },
+  {
+    "question": "什么是数据库范式，如何根据场景设计数据表？",
+    "standard_answer": "数据库范式是规范化关系型数据库以减少冗余、提升数据完整性的设计规则，各范式及说明如下：\n1. **第一范式（1NF）**：确保每列字段都是不可拆分的原子值。例如若需频繁查询地址中的城市部分，可将「地址」字段拆分为省份、城市、详细地址等子字段。\n2. **第二范式（2NF）**：基于1NF，所有列都必须完全依赖于主键（针对联合主键而言，不能仅依赖主键的一部分），一个表仅存储一类数据，避免混合多种数据。例如订单详情表可使用订单编号+商品编号作为联合主键。\n3. **第三范式（3NF）**：基于2NF，所有列都直接与主键相关，不存在传递依赖。例如订单表应通过外键关联客户编号，而非直接存储客户姓名、所属公司等客户信息。\n4. **BC范式（BCNF）**：比3NF更严格的范式，所有非平凡函数依赖的左侧都必须包含候选键，同时覆盖主属性和非主属性，满足BCNF的关系必然符合3NF。\n5. **第四范式（4NF）**：删除表内的多值依赖，拆分单一表中的多对多关系。\n6. **第五范式（5NF）**：从最终规范化结构重新构建原始schema，以消除所有连接异常。\n实际数据库设计通常满足3NF或BCNF即可。",
+    "tags": [
+      "数据库范式",
+      "数据库设计",
+      "SQL"
+    ]
+  },
+  {
+    "question": "什么是内连接、外连接、交叉连接、笛卡尔积？",
+    "standard_answer": "1. **内连接**：仅返回两张连接表中匹配的行。\n2. **左外连接**：返回左表的全部行，以及右表中匹配的行，未匹配的右表行以NULL填充。\n3. **右外连接**：返回右表的全部行，以及左表中匹配的行，未匹配的左表行以NULL填充。\n4. **全外连接**：返回两张表的所有行，未匹配的行以NULL填充。\n5. **交叉连接/笛卡尔积**：无匹配条件地将第一张表的每一行与第二张表的每一行组合，返回笛卡尔积结果。\n示例SQL：\n- 左连接：`SELECT a.*,b.* FROM luntan LEFT JOIN usertable as b ON a.username=b.username`\n- 全外连接：`SELECT a.*,b.* FROM city as a FULL OUTER JOIN user as b ON a.username=b.username`\n- 交叉连接：`SELECT type,pub_name FROM titles CROSS JOIN publishers ORDER BY type`",
+    "tags": [
+      "SQL连接",
+      "数据库查询",
+      "笛卡尔积"
+    ]
+  },
+  {
+    "question": "varchar和char的使用场景是什么？",
+    "standard_answer": "1. **长度特性**：CHAR长度固定，VARCHAR长度可变。例如向CHAR(10)存入'csdn'会占用10字节（4个字符+6个尾随空格），需通过TRIM()去除多余空格；VARCHAR(10)仅占用4字节，无需修剪。\n2. **性能与空间**：CHAR因长度固定，存取速度更快，但会浪费存储空间；VARCHAR优化空间使用率，但存取性能略低，是以空间换时间与以时间换空间的区别。\n3. **存储字节数**：CHAR中ASCII英文字符占1字节，汉字占2字节；VARCHAR中英文字符和汉字均占2字节（具体依数据库系统和编码略有差异）。\n4. 二者均用于存储非Unicode字符数据。",
+    "tags": [
+      "SQL数据类型",
+      "CHAR",
+      "VARCHAR"
+    ]
+  },
+  {
+    "question": "SQL语言的分类是什么？",
+    "standard_answer": "标准SQL语言通常分为以下几类：\n1. **数据查询语言（DQL）**：用于查询数据，核心语句为SELECT。\n2. **数据操纵语言（DML）**：用于增删改数据，包括INSERT、UPDATE、DELETE、MERGE等。\n3. **数据定义语言（DDL）**：用于定义或修改数据库schema，包括CREATE、ALTER、DROP、TRUNCATE、RENAME等。\n4. **数据控制语言（DCL）**：用于管理数据库访问权限，包括GRANT、REVOKE等。\n5. **事务控制语言（TCL）**：用于管理数据库事务，包括COMMIT、ROLLBACK、SAVEPOINT、SET TRANSACTION等。",
+    "tags": [
+      "SQL分类",
+      "数据库语言"
+    ]
+  },
+  {
+    "question": "SQL语言的四大主要类别是什么，每一类分别包含什么内容？",
+    "standard_answer": "SQL 分为四大核心类别：1. 数据查询语言（DQL，Data Query Language）：基本查询块由 SELECT、FROM 和 WHERE 子句组成，用于检索数据。2. 数据操纵语言（DML，Data Manipulation Language）：用于修改表数据，包括 INSERT（插入新行）、UPDATE（更新现有行）和 DELETE（删除行）。3. 数据定义语言（DDL，Data Definition Language）：用于创建或修改数据库对象（如表、视图、索引等），可通过 CREATE、ALTER、DROP 等命令实现。DDL 操作会隐式提交，无法回滚。4. 数据控制语言（DCL，Data Control Language）：用于管理数据库权限和事务，包括 GRANT（授予权限）、REVOKE（收回权限）、COMMIT（确认事务更改）、ROLLBACK（撤销未提交的更改）。事务提交分为三种类型：显式提交（直接使用 COMMIT 命令）、隐式提交（由 ALTER、CREATE、GRANT 等命令触发）以及自动提交（通过 SET AUTOCOMMIT ON 启用）。",
+    "tags": [
+      "SQL",
+      "SQL Categories",
+      "DQL",
+      "DML",
+      "DDL",
+      "DCL"
+    ]
+  },
+  {
+    "question": "在SQL中使用LIKE运算符时，%和_通配符之间有什么区别？",
+    "standard_answer": "核心区别：1. %通配符：匹配任意数量（包括0个）的字符序列。2. _通配符：恰好匹配单个字符（无法匹配0个或多个字符）。额外关键注意事项：不使用通配符的LIKE行为与等于=运算符完全一致；MySQL中LIKE查询的大小写敏感性取决于服务器配置；%无法匹配NULL值；搜索模式中的尾部空格会影响匹配结果。性能最佳实践：避免前置通配符（它们会大幅降低查询速度），不要过度使用通配符，并合理放置通配符以减少扫描的数据量。常见使用示例：'yves%' 匹配以“yves”开头的字符串；'%yves%' 匹配任意位置包含“yves”的字符串；'%yves' 匹配以“yves”结尾的字符串；'_yves' 匹配6个字符的字符串，其中第一个字符为任意单个字符，后跟“yves”；'yves__' 匹配以“yves”开头，后跟两个额外单个字符的6个字符的字符串。",
+    "tags": [
+      "SQL",
+      "LIKE Operator",
+      "Wildcards",
+      "%",
+      "_"
+    ]
+  },
+  {
+    "question": "SQL中COUNT(*)、COUNT(1)和COUNT(column)之间有什么区别，以及它们的性能考量因素？",
+    "standard_answer": "核心行为差异：1. COUNT(*)：统计结果集中的所有行，包括任意列包含NULL值的行。2. COUNT(column)：仅统计指定列包含非NULL值的行。3. COUNT(1)：等效于COUNT(*)，会将每一行替换为常量1并对常量进行计数，无需检查各列的值即可统计所有行。性能指南：在大多数场景下，COUNT(*)通常是最优选择；如果表没有主键，COUNT(1)比COUNT(*)更快；如果存在主键，COUNT(主键)比COUNT(*)更快；COUNT(1)和COUNT(主键)仅扫描表的索引，而COUNT(非主键列)会扫描整个表；避免不必要的带过滤条件的COUNT(*)查询，尽可能避免使用带有额外过滤条件的COUNT(column)；对于单列表，COUNT(*)是最快的。",
+    "tags": [
+      "SQL",
+      "Aggregate Functions",
+      "COUNT",
+      "COUNT(*)",
+      "COUNT(1)",
+      "COUNT(column)"
+    ]
+  },
+  {
+    "question": "MySQL中的多列复合索引最左前缀原则是什么？",
+    "standard_answer": "最左前缀原则是MySQL中使用多列复合索引的核心规则：查询只有在过滤条件以索引的最左列（或最左列组）开头时，才能使用该复合索引。例如，创建复合索引(lname, fname, age)，实际上会生成三个可用的索引：1. 单列索引(lname)；2. 复合索引(lname, fname)；3. 完整复合索引(lname, fname, age)。此外，当存在多个单列索引时，MySQL每个查询仅使用一个索引，并会选择最具选择性的索引（即返回行数最少的索引）来执行查询。",
+    "tags": [
+      "MySQL",
+      "Database Indexes",
+      "Multi-column Index",
+      "Leftmost Prefix Principle"
+    ]
+  },
+  {
+    "question": "什么是索引？",
+    "standard_answer": "数据库索引是数据库管理系统中的一种排序数据结构，通常使用B树及其变种B+树实现。数据库系统除存储实际业务数据外，还会维护满足特定查找算法的辅助数据结构，这些结构通过引用（指向）实际数据的方式，支持在其上执行高级查找算法，这类辅助数据结构即为索引。",
+    "tags": [
+      "数据库",
+      "索引",
+      "数据结构"
+    ]
+  },
+  {
+    "question": "索引的作用、优点和缺点分别是什么？",
+    "standard_answer": "作用：协助快速查询、更新数据库表中的数据。\n优点：1. 可通过唯一性索引保证数据库表每行数据的唯一性；2. 大幅加快数据检索速度，这是创建索引的核心目的；3. 加速多表连接操作，对实现数据参考完整性有重要意义；4. 减少使用分组、排序子句的查询的分组和排序耗时；5. 借助数据库优化隐藏器提升整体查询性能。\n缺点：1. 创建和维护索引需要耗费时间，且耗时随数据量增加而增长；2. 索引会占用额外物理存储空间，聚簇索引所需空间更大；3. 对表数据进行增、删、改操作时，索引需要动态维护，降低数据维护效率；4. 增加了数据库的存储空间开销。",
+    "tags": [
+      "数据库",
+      "索引",
+      "SQL性能优化"
+    ]
+  },
+  {
+    "question": "哪些列适合建立索引，哪些不适合建立索引？",
+    "standard_answer": "适合建立索引的列：1. 经常需要搜索的列，可加快搜索速度；2. 作为主键的列，可强制列唯一性并组织表数据的物理排列结构；3. 经常用于多表连接的列（如外键列），可加快连接操作的速度；4. 经常需要范围查询的列，利用索引的排序特性快速定位范围数据；5. 经常需要排序的列，减少查询时的排序耗时；6. 频繁出现在WHERE子句中的列，加快条件判断速度。\n不适合建立索引的列：1. 查询中很少使用或参考的列，会额外增加维护开销和存储空间占用；2. 数据取值极少的列（如性别列），查询时结果集占表总数据的比例较高，无法有效提升检索速度；3. 数据类型为text、image、bit的列，要么数据量过大要么取值场景极少；4. 修改性能远高于检索性能的列，此时创建索引会降低修改效率，得不偿失。",
+    "tags": [
+      "数据库",
+      "索引",
+      "数据库设计"
+    ]
+  },
+  {
+    "question": "什么样的字段适合建索引？",
+    "standard_answer": "适合建立索引的字段包括：1. 经常需要搜索的字段；2. 作为主键的字段；3. 经常用于多表连接的字段（如外键字段）；4. 经常需要范围查询的字段；5. 经常需要排序的字段；6. 频繁出现在WHERE子句中的字段。",
+    "tags": [
+      "数据库",
+      "索引",
+      "数据库设计"
+    ]
+  },
+  {
+    "question": "哪些字段适合创建数据库索引？",
+    "standard_answer": "适合创建索引的字段通常包括：1. 经常被用于查询条件的字段：如WHERE子句、JOIN连接条件、ORDER BY/GROUP BY的排序分组字段，可大幅加快查询速度。2. 高基数字段：即包含大量不同唯一值的字段，如用户ID、订单编号，可快速过滤数据，减少扫描的行数。3. 非空字段：避免NULL值导致索引失效，优化数据库查询计划。4. 主键或唯一约束字段：天然自带索引，既保证数据唯一性，又能加速相关查询。5. 组合索引的前导字段：遵循最左匹配原则，用于联合查询的过滤条件。",
+    "tags": [
+      "数据库索引",
+      "索引优化",
+      "SQL优化"
+    ]
+  },
+  {
+    "question": "MySQL中B+Tree索引和Hash索引的区别是什么？",
+    "standard_answer": "1. 核心效率差异：Hash索引等值查询可一次定位，效率极高；B+树索引需从根节点到叶节点多次磁盘IO，检索效率稍低但更稳定。2. 查询支持范围：Hash索引仅支持=、IN、<=>等值查询，不支持范围查询，因为哈希后的值大小关系不保证与原键值一致；B+树索引天然支持范围、模糊前缀查询（如xxx%）。3. 排序与分组：Hash索引无法支持排序、分组操作，其哈希值与原键值无有序对应关系；B+树索引的叶子节点按关键字有序链接，可直接支持排序和分组。4. 联合索引支持：Hash索引需合并所有联合索引键计算哈希值，无法利用部分联合索引键查询，不支持最左匹配规则；B+树索引严格遵循最左匹配原则，可利用联合索引的前导字段查询。5. 回表与扫描：Hash索引在键值不唯一时需通过链表扫描匹配项，且任何场景都无法避免表扫描；B+树索引通过叶子节点链表可高效获取范围数据，仅必要时回表。6. 哈希碰撞性能：Hash索引遇到大量哈希碰撞时性能骤降；B+树索引在重复键多的场景下性能更稳定。7. 引擎支持：MySQL仅MEMORY/HEAP引擎原生支持Hash索引；InnoDB默认使用B+树索引，且可开启自适应哈希索引优化等值查询。8. 等值查询细节：当键值唯一时，Hash索引等值查询效率优于B+树，但非唯一时需额外扫描链表。",
+    "tags": [
+      "MySQL",
+      "B+Tree索引",
+      "Hash索引",
+      "数据库索引",
+      "SQL优化"
+    ]
+  },
+  {
+    "question": "B树和B+树的区别是什么？",
+    "standard_answer": "1. 节点存储内容：B树的每个节点同时存储关键字(key)和数据(data)；B+树的非终端节点仅存储关键字作为索引，所有关键字和数据指针都仅存在于叶子节点。2. 叶子节点特性：B树的叶子节点不包含全部关键字，且叶子节点间无指针链接；B+树的叶子节点包含全部关键字，且按关键字大小自小到大顺序链接，便于快速实现范围查询。3. 查询路径稳定性：B树的查询路径长度不固定，可能直接命中非叶子节点；B+树的所有查询都必须从根节点遍历到叶子节点，路径长度一致，查询效率更平均稳定。4. 磁盘IO效率：B+树的非终端节点更小，同一磁盘块可容纳更多关键字，一次性读入内存的关键字数量更多，磁盘IO次数更少。",
+    "tags": [
+      "B树",
+      "B+树",
+      "数据结构",
+      "数据库索引"
+    ]
+  },
+  {
+    "question": "为什么说B+树比B树更适合实际应用中操作系统的文件索引和数据库索引？",
+    "standard_answer": "1. 磁盘读写代价更低：B+树的非终端节点不存储具体数据指针，仅存储索引关键字，因此单个磁盘块可容纳更多关键字，一次性读入内存的关键字数量更多，减少了磁盘IO次数。2. 查询效率更加稳定：B+树的所有查询都需要从根节点遍历到叶子节点，每条查询的路径长度相同，不会出现B树中直接命中非叶子节点的情况，因此各查询的效率差异小，更稳定。3. 更高效支持范围查询：B+树的叶子节点通过指针链接成有序链表，可快速遍历所有符合范围的关键字；B树的范围查询需要多次遍历子树，效率更低。4. 更适合批量读取：B+树的叶子节点按顺序链接，可一次性读取连续的关键字数据，适合操作系统文件索引的批量读取场景。",
+    "tags": [
+      "B+树",
+      "B树",
+      "文件索引",
+      "数据库索引"
+    ]
+  },
+  {
+    "question": "聚集索引和非聚集索引的区别是什么？",
+    "standard_answer": "1. 核心根本区别：表记录的物理存储顺序与索引的逻辑排列顺序是否一致。2. 聚集索引：表记录的物理存储顺序与索引排列顺序完全一致，查询效率高，找到第一条匹配记录后可连续读取后续物理相邻的记录；一个表只能有一个聚集索引（通常为主键索引），修改数据时需要重新排序数据页，插入/更新开销较大；适用场景：适合范围查询、排序、分组等操作，以及主键高频查询。3. 非聚集索引：索引的逻辑顺序与表记录的物理存储顺序不一致，叶子节点存储的是关键字和指向实际数据行的指针（或书签），而非直接数据；支持创建多个非聚集索引，不会导致数据重排；查询时需要先通过索引找到指针，再回表读取实际数据；适用场景：适合频繁更新的列、高基数列，以及分组、排序但不适合作为主键的场景。",
+    "tags": [
+      "聚集索引",
+      "非聚集索引",
+      "MySQL索引",
+      "数据库索引"
+    ]
+  },
+  {
+    "question": "什么是事务？",
+    "standard_answer": "事务是对数据库中一系列操作进行统一的回滚或者提交的操作，主要用来保证数据的完整性和一致性。",
+    "tags": [
+      "数据库",
+      "事务",
+      "数据完整性"
+    ]
+  },
+  {
+    "question": "事务的四大特性（ACID）分别是什么？请解释每个特性。",
+    "standard_answer": "事务的四大ACID特性如下：1. 原子性（Atomicity）：事务包含的所有操作要么全部成功，要么全部失败回滚，成功则完全应用到数据库，失败则不会对数据库产生任何影响。2. 一致性（Consistency）：事务开始前和结束后，数据库的完整性约束不会被破坏，例如A向B转账，不可能出现A扣钱但B未收到款的情况。3. 隔离性（Isolation）：多个并发访问数据库的事务之间相互隔离、互不干扰，同一时间仅允许一个事务操作同一数据。4. 持久性（Durability）：事务一旦提交，对数据库数据的改变就是永久性的，即使数据库发生故障也不会丢失已提交的事务操作。",
+    "tags": [
+      "ACID",
+      "事务特性",
+      "数据库"
+    ]
+  },
+  {
+    "question": "事务的并发问题有哪些？事务隔离级别分别是什么，每个级别会引发什么问题？MySQL默认的事务隔离级别是哪个？",
+    "standard_answer": "1. 常见事务并发问题：\n- 脏读：事务A读取了事务B未提交的更新数据，若事务B回滚，则A读取到的是无效的脏数据。\n- 不可重复读：事务A多次读取同一数据时，事务B在期间更新并提交该数据，导致A两次读取的结果不一致。\n- 幻读：事务T1修改表中所有行的某字段值，事务T2插入了一条符合该字段条件的新数据并提交，T1再次查询时会发现存在未修改的行，仿佛产生幻觉。\n小结：不可重复读侧重于修改操作，幻读侧重于新增或删除操作。\n2. 事务隔离级别及对应问题：\n- 读未提交（READ UNCOMMITTED）：允许读取未提交的数据，会引发脏读问题，写操作仅锁住对应行。\n- 读已提交（READ COMMITTED）：仅允许读取已提交的数据，可避免脏读，但会出现不可重复读问题。\n- 可重复读（REPEATABLE READ）：同一事务内的查询结果与事务开始时的状态一致，可避免不可重复读，MySQL在此级别下通过next-key锁解决了幻读问题；默认情况下不会锁住读取到的行，写操作会锁住整张表。\n- 串行化（SERIALIZABLE）：最高隔离级别，所有事务串行执行，无并发问题，但并发性能最差，读写操作都会锁住整张表。\n3. MySQL默认的事务隔离级别为可重复读（REPEATABLE READ）。\n补充说明：隔离级别越高，数据完整性和一致性越好，但并发性能越差。多数应用可优先选择读已提交级别，可避免脏读且并发性能较好，若出现不可重复读或幻读问题，可通过应用层的悲观锁或乐观锁解决。Oracle仅支持读已提交和串行化两种事务隔离级别。",
+    "tags": [
+      "事务并发",
+      "事务隔离级别",
+      "MySQL",
+      "脏读",
+      "不可重复读",
+      "幻读",
+      "数据库"
+    ]
+  },
+  {
+    "question": "常见的事务传播行为有哪些？请分别解释每个行为的含义。",
+    "standard_answer": "事务传播行为是指当一个事务方法被另一个事务方法调用时，事务的传递管理规则，常见的7种事务传播行为如下：\n1. PROPAGATION_REQUIRED：若当前不存在事务则创建新事务，若存在则加入该事务，是最常用的设置。\n2. PROPAGATION_SUPPORTS：支持当前事务，若存在则加入，若不存在则以非事务方式执行。\n3. PROPAGATION_MANDATORY：支持当前事务，若存在则加入，若不存在则抛出异常。\n4. PROPAGATION_REQUIRES_NEW：无论当前是否存在事务，都创建新的独立事务。\n5. PROPAGATION_NOT_SUPPORTED：以非事务方式执行操作，若存在当前事务则将其挂起。\n6. PROPAGATION_NEVER：以非事务方式执行，若存在当前事务则抛出异常。\n7. PROPAGATION_NESTED：若当前存在事务则在嵌套事务内执行，若不存在则类似PROPAGATION_REQUIRED创建新事务。",
+    "tags": [
+      "事务传播行为",
+      "Spring事务",
+      "数据库事务"
+    ]
+  },
+  {
+    "question": "什么是嵌套事务？嵌套事务的回滚和提交规则是什么？",
+    "standard_answer": "嵌套事务是子事务嵌套在父事务中执行的事务模式，进入子事务前，父事务会创建一个回滚点（save point）。\n1. 回滚规则：若子事务回滚，父事务仅回滚到进入子事务前的回滚点，父事务之前的操作不受影响，可继续执行其他逻辑；若父事务回滚，所有子事务都会跟随回滚，因为子事务是父事务的一部分。\n2. 提交规则：子事务无法独立提交，必须由父事务统一提交，即父事务提交后，子事务才会正式生效。",
+    "tags": [
+      "嵌套事务",
+      "事务回滚",
+      "事务提交",
+      "数据库"
+    ]
+  },
+  {
+    "question": "MySQL常见的三种存储引擎InnoDB、MyISAM、MEMORY的核心区别是什么？",
+    "standard_answer": "1. 事务支持：InnoDB支持事务、回滚、崩溃恢复，符合ACID特性；MyISAM和MEMORY均不支持事务。2. 外键约束：仅InnoDB支持外键，MyISAM和MEMORY不支持。3. 锁级别：InnoDB支持行级锁（仅当WHERE条件使用有效索引时生效，无索引条件会锁全表）；MyISAM和MEMORY仅支持表级锁。4. 行数统计：MyISAM会缓存表的总行数，无WHERE条件的SELECT COUNT(*)可直接读取缓存；InnoDB和MEMORY无缓存，需全表扫描计算行数，带WHERE条件时MyISAM也需全表扫描。5. 索引类型：InnoDB不支持FULLTEXT全文索引；MyISAM支持FULLTEXT索引；MEMORY默认使用哈希索引，也可在创建时指定B树索引。6. 自增字段：InnoDB中自增列必须单独创建索引；MyISAM可将自增列与其他字段创建联合索引。7. DELETE行为：InnoDB逐行删除数据，不会重建整张表；MyISAM执行DELETE FROM table后会重建整张表；MEMORY基于内存存储，删除操作直接释放内存空间。8. 默认引擎：MySQL 5.5.5及以后版本默认存储引擎为InnoDB。9. 存储特性：MEMORY存储引擎的数据全部存放在内存中，仅表结构存储在磁盘.frm文件，数据生命周期短，重启或关机后数据丢失，适合临时快速访问场景。",
+    "tags": [
+      "MySQL",
+      "存储引擎",
+      "InnoDB",
+      "MyISAM",
+      "MEMORY"
+    ]
+  },
+  {
+    "question": "如何选择MySQL的MyISAM与InnoDB存储引擎？",
+    "standard_answer": "1. 优先选择InnoDB的场景：应用需要事务支持、频繁的数据修改操作、对数据安全性要求高、存在外键约束的场景。需注意InnoDB的行级锁仅在WHERE条件使用有效索引时生效，无索引条件会触发全表锁。2. 优先选择MyISAM的场景：应用以查询和插入为主、需要FULLTEXT全文索引、对读写并发要求较低的场景，MyISAM的查询性能更优，存储空间占用更少。3. 注意事项：MyISAM存在全表锁问题，读写并发效率较低，不适合读写密集型应用；MEMORY存储引擎仅适合存储临时非持久化数据，因内存异常或服务器重启会丢失所有数据。",
+    "tags": [
+      "MySQL",
+      "存储引擎选型",
+      "InnoDB",
+      "MyISAM"
+    ]
+  },
+  {
+    "question": "MySQL的MyISAM与InnoDB存储引擎在事务支持、锁级别以及适用场景上有哪些差异？",
+    "standard_answer": "1. 事务支持：MyISAM不支持事务，强调查询性能，执行速度比InnoDB更快；InnoDB提供完整的事务支持，包括commit、rollback和崩溃恢复能力，符合ACID标准。2. 锁级别：MyISAM仅支持表级锁，所有DML操作会自动为表加锁；InnoDB支持行级锁，大幅提升多用户并发操作性能，仅在WHERE条件使用有效索引时生效，无索引条件会锁全表。3. 适用场景：InnoDB适合频繁修改、高数据安全性、依赖事务的业务；MyISAM适合读多写少、需要全文检索的轻量业务。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "MyISAM",
+      "事务",
+      "锁级别"
+    ]
+  },
+  {
+    "question": "包含WHERE、JOIN、GROUP BY、HAVING等的SQL查询子句的执行顺序是什么？",
+    "standard_answer": "SQL的必选子句为SELECT和FROM，其余子句均为可选。实际执行顺序与编写顺序不同：FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY。FROM子句中的表连接会从右向左解析，WHERE条件会从下向上解析。为获得最佳性能，请将小表放在连接的右侧（以便将小表与大表进行匹配），并将高选择性的过滤条件放在WHERE子句的靠前位置，以减少需要处理的数据量。",
+    "tags": [
+      "SQL",
+      "MySQL",
+      "Query Execution Order",
+      "SQL Optimization"
+    ]
+  },
+  {
+    "question": "如何使用EXPLAIN优化SQL和索引？",
+    "standard_answer": "在目标SQL语句前使用EXPLAIN关键字，可分析其执行计划以排查性能瓶颈。EXPLAIN的关键指标包括：1. type（连接访问类型，按性能从优到劣排序）：const/system > eq_ref > ref > range > index > ALL。其中const/system指MySQL将查询优化为常量（例如WHERE子句中的主键）；eq_ref为唯一索引扫描；ref为非唯一索引扫描；range为索引范围扫描；index为全索引扫描；ALL为全表扫描。2. key：实际使用的索引（NULL表示未使用任何索引）。3. possible_keys：潜在可用的索引。4. Extra：Using temporary和Using filesort等不良信号表明未使用索引，会导致查询变慢。你还可以根据需要使用USE INDEX()或IGNORE INDEX()调整索引的使用。",
+    "tags": [
+      "SQL Optimization",
+      "MySQL",
+      "EXPLAIN",
+      "Index Tuning"
+    ]
+  },
+  {
+    "question": "如何解决MySQL慢查询问题？",
+    "standard_answer": "首先配置并启用MySQL慢查询日志：1. 开启slow_query_log系统变量。2. 将slow_query_log_file设置为日志存储路径，确保该目录对MySQL运行用户（通常为MySQL数据目录）拥有写入权限。3. 配置long_query_time以设置查询被视为慢查询的阈值时长。捕获到慢查询后，可使用EXPLAIN分析它们，并通过索引调优和SQL重写进行优化。",
+    "tags": [
+      "MySQL",
+      "Slow Query Log",
+      "Performance Tuning",
+      "SQL Optimization"
+    ]
+  },
+  {
+    "question": "MySQL都有什么锁，死锁判定原理和具体场景，死锁怎么解决？",
+    "standard_answer": "1. MySQL锁级别：\n - 表级锁：开销低，获取速度快，不会发生死锁，锁粒度大，锁冲突概率高，并发性能最低。\n - 行级锁：开销高，获取速度慢，易发生死锁，锁粒度最小，锁冲突概率最低，并发性能最高（InnoDB支持）。\n - 页级锁：开销和锁获取时间介于表锁和行锁之间，易发生死锁，并发性能中等。\n2. 死锁定义：两个或多个事务/进程相互等待对方持有的资源，若无外部干预则无法继续执行的状态。仅使用行锁的InnoDB会发生死锁，表级锁不会。\n3. 核心原因：不同会话获取锁的顺序不一致，导致循环等待资源。常见场景：两个事务以相反顺序更新同一两张表，或以不同顺序更新行。\n4. 解决方案：\n - 终止被阻塞的事务线程：执行`SELECT trx_mysql_thread_id FROM information_schema.INNODB_TRX;`查询获取目标线程ID，然后执行`KILL <thread_id>;`\n - 调整锁等待超时时间：RDS实例的InnoDB行锁默认等待超时为50秒。可通过会话级执行`SET innodb_lock_wait_timeout = <seconds>;`修改，或通过配置全局修改。生产环境请避免设置过大的超时值。\n - 强制所有会话采用一致的锁获取顺序，以消除循环等待条件。",
+    "tags": [
+      "MySQL",
+      "Database Locking",
+      "Deadlock",
+      "InnoDB"
+    ]
+  },
+  {
+    "question": "有哪些锁（乐观锁悲观锁），select 时怎么加排它锁？",
+    "standard_answer": "1. 两种常见的并发控制锁：\n - 悲观锁（Pessimistic Lock）：假设并发操作会频繁发生冲突，在执行业务逻辑前先获取锁（即“先加锁，后操作”模式）。在MySQL中可通过活动事务内的`SELECT ... FOR UPDATE`实现：这会为所有匹配的行获取排他行锁，且锁会在事务提交或回滚时自动释放。注意：即使没有索引，MySQL也会锁定所有扫描到的行，因此请确保查询使用了索引，以避免意外的大范围锁定。Oracle支持`SELECT ... FOR UPDATE NOWAIT`，若获取锁失败会立即返回错误，但MySQL原生不支持该特性。\n - 乐观锁（Optimistic Lock）：假设冲突很少发生，仅在提交更新时检查数据冲突。通常通过在表中添加版本号或时间戳字段实现：\n  1. 先查询目标数据及其当前版本/时间戳\n  2. 对获取到的数据执行业务操作\n  3. 以版本/时间戳与原值匹配为条件更新数据：`UPDATE table SET data = ?, version = ? WHERE id = ? AND version = ?`\n  4. 如果更新行数大于0，则更新成功；否则更新失败（因并发修改导致），可重试或回滚。\n乐观锁在无冲突时开销更低，但冲突频繁时重试成本更高。\n2. 通用选择原则：\n - 对响应速度要求高的场景，使用乐观锁，因为它无需等待锁释放。\n - 冲突频率高的场景，使用悲观锁以确保成功，因为乐观锁需要频繁重试。\n - 如果重试成本高，选择悲观锁以避免重复的重试开销。\n3. SELECT时添加排他锁的方法：在活动事务内使用`SELECT ... FOR UPDATE`语句，为匹配的行添加排他行锁。",
+    "tags": [
+      "MySQL",
+      "Pessimistic Lock",
+      "Optimistic Lock",
+      "Exclusive Lock",
+      "Concurrency Control"
+    ]
+  },
+  {
+    "question": "MySQL主从复制的三种常见复制模式是什么？",
+    "standard_answer": "1. 同步复制：主库需要等待所有从库完成复制后才会返回响应，并非默认设置，会导致写操作延迟较高。2. 异步复制：主库仅完成自身的写操作，无需等待从库完成复制，这是MySQL默认的复制模式。3. 半同步复制：主库在至少一个从库成功完成复制后返回响应，由谷歌推出。",
+    "tags": [
+      "MySQL",
+      "master-slave replication",
+      "synchronous replication",
+      "asynchronous replication",
+      "semi-synchronous replication"
+    ]
+  },
+  {
+    "question": "在MySQL主从复制架构中，从节点可以执行主动写操作吗？",
+    "standard_answer": "不可以。如果从节点执行写操作且无法将这些变更同步回主库，会导致主从库之间的数据不一致。至少，复制拓扑中的从节点数据库不应允许写操作，这也引出了读写分离的概念。",
+    "tags": [
+      "MySQL master-slave replication",
+      "data consistency",
+      "read-write separation"
+    ]
+  },
+  {
+    "question": "既然MySQL主从复制中的从节点无法执行写操作，那么配置多个从节点的用途是什么？",
+    "standard_answer": "1. 数据备份与高可用：当原主库故障时，可将从库提升为主库，以保障服务连续性。2. 跨区域灾难恢复：例如，北京的主库宕机后，上海的从库可以继续提供服务。3. 扩展读负载：大多数系统的读操作远多于写操作，因此可以将所有读查询路由到从库，写查询路由到主库，以分担主库的负载。",
+    "tags": [
+      "MySQL master-slave replication",
+      "high availability",
+      "disaster recovery",
+      "scale out",
+      "read-write separation"
+    ]
+  },
+  {
+    "question": "在MySQL主从复制架构中，Java Web应用应如何连接数据库？",
+    "standard_answer": "常见的实现方式有两种：1. 在应用中直接实现：将写操作（INSERT/DELETE/UPDATE）使用主库连接，读查询（SELECT）使用从库连接，可通过轮询（round-robin）等负载均衡算法选择从库。但这种方式会将应用与复制拓扑紧密耦合。2. 使用专用组件：使用MySQL Proxy进行SQL路由，结合HAProxy等工具处理从库选择，在实现读写分离的同时，将应用与底层复制架构解耦。",
+    "tags": [
+      "MySQL master-slave replication",
+      "read-write separation",
+      "MySQL Proxy",
+      "HAProxy",
+      "SQL routing",
+      "Java web application"
+    ]
+  },
+  {
+    "question": "在主从架构中，若MySQL Proxy、直连数据库连接或主节点这类关键组件发生故障，应如何处理？",
+    "standard_answer": "针对这类关键节点设置冗余备份实例，如同其他基础设施组件的标准高可用性解决方案那样，以防止单点故障。",
+    "tags": [
+      "high availability",
+      "system redundancy",
+      "MySQL master-slave replication"
+    ]
+  },
+  {
+    "question": "主节点向多个从节点发送二进制日志的次数是多少，以及如何优化复制负载？",
+    "standard_answer": "主节点需要为每个从节点分别发送一次二进制日志，总计需发送N次，同时维护N个独立线程来处理该任务，这会给主节点带来显著负载。优化方案是采用多级复制：指定一个从节点（例如slave1）作为中转节点，该节点从主节点复制数据后，再作为其他从节点的主节点，将复制线程的负载从原主节点转移到这个无需处理读查询的中间从节点上。",
+    "tags": [
+      "MySQL binary log",
+      "master-slave replication optimization",
+      "multi-level replication"
+    ]
+  },
+  {
+    "question": "当读查询被路由至不同的从节点时，无法使用查询缓存，该如何解决？",
+    "standard_answer": "使用Memcached这类共享分布式缓存来缓存所有从节点的查询结果，这样重复查询可直接命中共享缓存，而非每次都被发送至不同的从节点。",
+    "tags": [
+      "query cache",
+      "Memcached",
+      "shared cache",
+      "MySQL master-slave replication"
+    ]
+  },
+  {
+    "question": "MySQL在高并发环境中有哪些解决方案？",
+    "standard_answer": "1. 进行数据库水平分库分表，将负载从单个数据库节点分散至多个节点。2. 部署数据库集群以消除单点故障。3. 实现读写分离以提升读取速度和并发读性能，但该方案无法解决高写入压力问题。4. 添加二级缓存层（例如Memcached）以减少直接访问数据库的读请求。",
+    "tags": [
+      "MySQL high concurrency",
+      "database sharding",
+      "read-write separation",
+      "secondary cache",
+      "high availability"
+    ]
+  },
+  {
+    "question": "请解释基于回滚日志（UNDO log）与重做日志（REDO log）的MySQL崩溃恢复机制，涵盖其用途、原理与差异。",
+    "standard_answer": "1. 回滚日志（UNDO log）：\n- 用途：实现事务原子性（在故障或显式回滚时可回滚至事务前状态）以及多版本并发控制（MVCC）。\n- 原理：在修改数据前备份原始数据，执行数据变更，若有需要则使用回滚日志将数据恢复至事务前状态。\n- 关键要求：回滚日志（UNDO log）必须在实际修改的数据写入磁盘之前持久化到磁盘，以确保即使事务执行过程中系统崩溃也能完成回滚。\n- 缺陷：由于事务提交前需同时写入数据和回滚日志，磁盘I/O开销较高，性能较差。\n2. 重做日志（REDO log）：\n- 原理：记录新修改数据的备份。事务提交前仅需将重做日志持久化到磁盘，无需写入实际数据。\n- 恢复流程：系统崩溃后，可通过持久化的重做日志将所有数据恢复至最新的已提交状态，既解决了回滚日志的性能瓶颈，又保障了事务的持久性。",
+    "tags": [
+      "MySQL transaction",
+      "UNDO log",
+      "REDO log",
+      "crash recovery",
+      "MVCC",
+      "transaction atomicity",
+      "transaction durability"
+    ]
+  },
+  {
+    "question": "事务四大特性",
+    "standard_answer": "事务四大特性即ACID：1. Atomicity（原子性）：事务是不可分割的最小操作单元，要么全部成功，要么全部失败回滚。2. Consistency（一致性）：事务执行前后，数据库的完整性约束始终保持一致。3. Isolation（隔离性）：多个并发事务之间相互隔离，各自的执行结果互不干扰。4. Durability（持久性）：事务提交后，对数据库的修改会永久保存，即使系统故障也不会丢失。",
+    "tags": [
+      "database",
+      "transaction",
+      "ACID"
+    ]
+  },
+  {
+    "question": "数据库隔离级别",
+    "standard_answer": "数据库标准隔离级别从低到高依次为：1. Read Uncommitted（读未提交）：允许读取未提交的修改，会出现脏读、不可重复读、幻读。2. Read Committed（读已提交）：只能读取已提交的数据，解决脏读，存在不可重复读、幻读（如Oracle默认级别）。3. Repeatable Read（可重复读）：同一事务内多次读取同一数据结果一致，解决脏读、不可重复读，存在幻读（MySQL InnoDB默认级别，通过MVCC解决幻读）。4. Serializable（串行化）：最高级别，强制事务串行执行，避免所有并发问题，但性能极低。",
+    "tags": [
+      "database",
+      "isolation-level",
+      "transaction"
+    ]
+  },
+  {
+    "question": "MYSQL的两种存储引擎区别（事务、锁级别等等），各自的适用场景",
+    "standard_answer": "以MyISAM和InnoDB为例：1. 事务支持：InnoDB支持事务，MyISAM不支持。2. 锁机制：InnoDB支持行级锁、表级锁，默认行锁；MyISAM仅支持表级锁。3. 索引实现：InnoDB是聚集索引，MyISAM是非聚集索引。4. 外键支持：InnoDB支持外键，MyISAM不支持。5. 全文索引：MyISAM支持全文索引，InnoDB在MySQL5.6+支持。适用场景：InnoDB适合高并发、需要事务支持、数据一致性要求高的业务；MyISAM适合读多写少、不需要事务、对查询性能要求高的静态业务。",
+    "tags": [
+      "mysql",
+      "storage-engine",
+      "myisam",
+      "innodb"
+    ]
+  },
+  {
+    "question": "索引有B+索引和hash索引",
+    "standard_answer": "常见MySQL索引类型：1. B+树索引：基于B+树数据结构实现，支持范围查询、排序查询，适合前缀匹配、范围查询场景，是MySQL默认索引类型。2. Hash索引：基于哈希表实现，仅能匹配精确查询，无法支持范围查询、排序，适合等值查询场景，Memory引擎默认使用Hash索引。",
+    "tags": [
+      "mysql",
+      "index",
+      "b+tree",
+      "hash-index"
+    ]
+  },
+  {
+    "question": "聚集索引和非聚集索引",
+    "standard_answer": "1. 聚集索引：表数据和索引叶子节点绑定存储，叶子节点存放完整的行数据，一个表只能有一个聚集索引（通常为主键索引）。MySQL InnoDB使用聚集索引。2. 非聚集索引：索引和数据分离存储，叶子节点存储索引键值和指向行数据的指针/主键值。MyISAM、InnoDB的二级索引都是非聚集索引。",
+    "tags": [
+      "database-index",
+      "clustered-index",
+      "non-clustered-index"
+    ]
+  },
+  {
+    "question": "索引的优缺点，什么时候使用索引，什么时候不能使用索引",
+    "standard_answer": "优点：1. 大幅加快数据查询速度，减少IO开销。2. 加速排序和分组操作。缺点：1. 占用额外磁盘空间。2. 降低增删改操作的性能，因为需要维护索引结构。使用场景：1. 作为WHERE条件、JOIN连接键、ORDER BY/GROUP BY的字段。2. 区分度高的字段（如主键、唯一键）。不使用场景：1. 数据量很小的表。2. 频繁更新的字段。3. 查询中很少使用的字段。4. 区分度极低的字段（如性别字段仅男女两种值）。",
+    "tags": [
+      "database-index",
+      "index-optimization"
+    ]
+  },
+  {
+    "question": "InnoDB索引和MyISAM索引的区别",
+    "standard_answer": "1. 索引结构：InnoDB是聚集索引，主键索引叶子节点存完整行数据；MyISAM是非聚集索引，叶子节点存数据指针。2. 主键索引：InnoDB必须有主键索引（无主键会自动生成隐藏主键），MyISAM可以没有主键。3. 二级索引：InnoDB二级索引叶子节点存储主键值，需要回表查询；MyISAM二级索引叶子节点存储数据指针，无需回表。",
+    "tags": [
+      "mysql",
+      "innodb",
+      "myisam",
+      "index"
+    ]
+  },
+  {
+    "question": "索引的底层实现（B+树，为何不采用红黑树，B树）重点",
+    "standard_answer": "索引底层常用B+树实现原因：1. B+树是多路平衡树，层高更低，减少磁盘IO次数（磁盘读写按块，B+树每个节点存储更多键值，单次IO加载更多数据）。2. B+树所有数据都存在叶子节点，且叶子节点通过链表连接，适合范围查询。不选红黑树：红黑树是二叉树，层高较高，频繁磁盘IO，且不支持高效范围查询。不选B树：B树的非叶子节点也存储数据，会导致单次IO加载的有效键值更少，且范围查询需要多次遍历节点。",
+    "tags": [
+      "database-index",
+      "b+tree",
+      "b-tree",
+      "red-black-tree",
+      "storage"
+    ]
+  },
+  {
+    "question": "B+树的实现",
+    "standard_answer": "B+树是平衡多路查找树，实现要点：1. 每个节点存储多个键值，子节点个数比键值多1。2. 所有数据都存储在叶子节点，叶子节点按键值顺序排序，且通过双向链表连接。3. 非叶子节点仅存储索引键值，不存储实际数据，指向子节点。4. 根节点始终存在，插入删除时通过分裂、合并节点保持树的平衡。",
+    "tags": [
+      "data-structure",
+      "b+tree",
+      "database-storage"
+    ]
+  },
+  {
+    "question": "为什么使用B+Tree",
+    "standard_answer": "1. 降低磁盘IO次数：B+树的非叶子节点仅存储索引键，每个节点可容纳更多键值，树的层高更低，减少磁盘IO次数（磁盘IO次数和树高正相关）。2. 支持高效范围查询：所有数据都在叶子节点，且叶子节点通过链表串联，可快速遍历范围数据。3. 查询性能稳定：所有查询都需要从根节点到叶子节点，单次查询的IO次数一致，性能稳定。4. 适合磁盘存储：遵循局部性原理，节点一次性加载到内存，命中率更高。",
+    "tags": [
+      "database-index",
+      "b+tree",
+      "storage-optimization"
+    ]
+  },
+  {
+    "question": "Sql的优化",
+    "standard_answer": "SQL优化方向：1. 索引优化：为查询条件、连接键添加合适索引，避免索引失效。2. 语句优化：避免SELECT *，减少不必要的字段查询；避免使用OR、NOT IN、!=等导致索引失效的操作；使用EXPLAIN分析执行计划。3. 表结构优化：合理拆分大表，使用合适的数据类型。4. 数据库配置优化：调整缓存参数、连接池参数。5. 读写分离、分库分表：应对高并发大数据量场景。",
+    "tags": [
+      "sql-optimization",
+      "database-performance"
+    ]
+  },
+  {
+    "question": "索引最左前缀问题",
+    "standard_answer": "最左前缀匹配原则是指联合索引的查询会从最左侧的字段开始匹配，且一旦遇到范围查询（>、<、BETWEEN、LIKE '%xxx'）就会停止匹配后续字段。例如联合索引(a,b,c)，查询WHERE a=1 AND b=2会命中索引，WHERE a=1 AND b>5 AND c=3只会命中a和b字段的索引，c不会被用到。",
+    "tags": [
+      "database-index",
+      "joint-index",
+      "most-left-prefix"
+    ]
+  },
+  {
+    "question": "索引分类，索引失效条件",
+    "standard_answer": "索引分类：1. 按数据结构：B+树索引、Hash索引、全文索引。2. 按物理存储：聚集索引、非聚集索引。3. 按字段特性：主键索引、唯一索引、普通索引、联合索引、前缀索引。索引失效常见场景：1. 对索引字段使用函数、运算操作。2. 索引字段隐式类型转换。3. 使用OR连接条件且其中一个字段无索引。4. 联合索引未使用最左前缀。5. 使用LIKE '%xxx'（前置通配符）。6. 索引字段存在NULL判断（除非是唯一索引且允许NULL）。",
+    "tags": [
+      "database-index",
+      "index-failure",
+      "sql-optimization"
+    ]
+  },
+  {
+    "question": "数据库的主从复制",
+    "standard_answer": "数据库主从复制是指将主数据库的DDL、DML操作通过二进制日志（binlog）同步到从数据库，使从数据库的数据和主数据库保持一致的机制。流程：1. 主库将数据变更写入binlog。2. 从库的IO线程读取主库的binlog，写入本地的relay log（中继日志）。3. 从库的SQL线程读取relay log，解析成可执行的SQL语句并执行，完成数据同步。作用：读写分离、数据备份、故障转移。",
+    "tags": [
+      "database-replication",
+      "master-slave",
+      "high-availability"
+    ]
+  },
+  {
+    "question": "long_query怎么解决",
+    "standard_answer": "long_query即慢查询，解决步骤：1. 开启慢查询日志，定位慢查询SQL。2. 使用EXPLAIN分析慢查询的执行计划，找出瓶颈（如全表扫描、未使用索引）。3. 优化SQL语句或添加合适索引。4. 优化表结构，拆分大表。5. 调整数据库配置参数（如增大缓存池大小）。6. 对于高频慢查询，考虑读写分离、分库分表。",
+    "tags": [
+      "slow-query",
+      "sql-optimization",
+      "database-performance"
+    ]
+  },
+  {
+    "question": "varchar和char的使用场景",
+    "standard_answer": "1. CHAR：固定长度字符串，存储时会自动填充空格到指定长度，适合存储长度固定的字段（如手机号、身份证号），查询效率略高于VARCHAR。2. VARCHAR：可变长度字符串，仅存储实际长度的字符，适合存储长度不固定的字段（如用户名、简介），节省存储空间。注意：MySQL中VARCHAR(n)指最多存储n个字符。",
+    "tags": [
+      "mysql",
+      "data-type",
+      "char",
+      "varchar"
+    ]
+  },
+  {
+    "question": "数据库连接池的作用",
+    "standard_answer": "数据库连接池的作用：1. 复用数据库连接，避免频繁创建和销毁连接的开销（创建连接需要消耗大量CPU和网络资源）。2. 控制并发连接数，避免数据库被过多连接压垮。3. 统一管理连接，提供连接超时、空闲回收等机制，提升系统稳定性和性能。",
+    "tags": [
+      "database-connection-pool",
+      "performance-optimization"
+    ]
+  },
+  {
+    "question": "分库分表，主从复制，读写分离",
+    "standard_answer": "1. 主从复制：实现主从数据库数据同步，支撑读写分离。2. 读写分离：将读请求分发到从库，写请求发送到主库，分摊主库压力，提升并发能力。3. 分库分表：当单库单表数据量过大时，将数据拆分到多个数据库/表中，包括垂直分库/分表（按业务拆分）和水平分库/分表（按数据范围/哈希拆分），解决单库性能瓶颈。",
+    "tags": [
+      "database-architecture",
+      "sharding",
+      "read-write-split",
+      "master-slave"
+    ]
+  },
+  {
+    "question": "数据库三范式",
+    "standard_answer": "数据库三范式是数据库设计的规范化规则：1. 第一范式（1NF）：每一列都是不可分割的原子数据项，确保列的原子性。2. 第二范式（2NF）：在1NF基础上，消除非主属性对主键的部分依赖，即每个表只描述一件事情。3. 第三范式（3NF）：在2NF基础上，消除非主属性对主键的传递依赖，即所有非主属性都直接依赖于主键，而非间接依赖。通常设计到3NF即可满足大多数业务需求。",
+    "tags": [
+      "database-design",
+      "normal-form",
+      "3nf"
+    ]
+  },
+  {
+    "question": "关系型数据库和非关系型数据库区别",
+    "standard_answer": "1. 数据模型：关系型数据库使用表格模型，结构化数据，支持SQL查询；非关系型数据库使用键值对、文档、图形等非结构化/半结构化模型。2. 事务支持：关系型数据库支持ACID事务，数据一致性强；非关系型数据库通常仅支持最终一致性，部分支持强事务。3. 扩展性：关系型数据库以纵向扩展为主，难以横向扩展；非关系型数据库天生支持横向扩展，适合大数据场景。4. 适用场景：关系型数据库适合需要强一致性、复杂查询的业务；非关系型数据库适合高并发、大数据量、灵活数据模型的业务。",
+    "tags": [
+      "relational-database",
+      "nosql",
+      "database-comparison"
+    ]
+  },
+  {
+    "question": "数据库中join的left join , inner join, cross join",
+    "standard_answer": "1. INNER JOIN（内连接）：返回两张表中匹配连接条件的行，即交集部分。2. LEFT JOIN（左连接）：返回左表的所有行，以及右表中匹配连接条件的行，右表无匹配的行用NULL填充。3. CROSS JOIN（交叉连接）：返回两张表的笛卡尔积，即左表每一行和右表每一行组合，无连接条件。",
+    "tags": [
+      "sql",
+      "join",
+      "inner-join",
+      "left-join"
+    ]
+  },
+  {
+    "question": "有哪些锁,select时怎么加排它锁",
+    "standard_answer": "数据库锁分类：1. 按粒度：行级锁、表级锁、页级锁。2. 按类型：共享锁（S锁，读锁）、排他锁（X锁，写锁）。3. 按意向：意向共享锁、意向排他锁。SELECT加排他锁的方法：使用SELECT ... FOR UPDATE语句，会对查询到的行添加排他锁，阻止其他事务读取或修改这些行，直到当前事务提交。",
+    "tags": [
+      "database-lock",
+      "exclusive-lock",
+      "mysql"
+    ]
+  },
+  {
+    "question": "死锁怎么解决",
+    "standard_answer": "死锁是指两个或多个事务互相持有对方需要的锁，导致无限等待的情况。解决方法：1. 预防死锁：固定事务获取锁的顺序，避免循环等待；减少事务持有锁的时间；一次获取所有需要的锁。2. 检测死锁：数据库通过等待图检测死锁，如MySQL的InnoDB自动检测死锁并回滚代价小的事务。3. 解除死锁：手动杀死死锁事务，或重启数据库服务。",
+    "tags": [
+      "database-lock",
+      "deadlock",
+      "mysql"
+    ]
+  },
+  {
+    "question": "最左匹配原则",
+    "standard_answer": "最左匹配原则是联合索引的核心匹配规则，指查询会从联合索引的最左侧字段开始依次匹配，且一旦遇到范围查询就会停止匹配后续索引字段。例如联合索引(a,b,c)，仅a、a+b、a+b+c的查询条件可完整命中该联合索引，单独使用b或c则无法命中。",
+    "tags": [
+      "database-index",
+      "most-left-prefix",
+      "joint-index"
+    ]
+  },
+  {
+    "question": "请简述数据库事务的四大特性及其各自的含义",
+    "standard_answer": "数据库事务的四大特性又称ACID特性，具体如下：1. 原子性：事务中的所有操作要么全部完整执行，要么全部不执行，不会存在部分执行的情况；2. 一致性：事务执行前后，数据需保持业务逻辑上的一致性，例如数据总额等关键指标保持正确；3. 隔离性：在一个事务的全部操作完成前，其他会话无法查看该事务的中间执行状态，多个并发事务之间相互隔离；4. 持久性：事务一旦提交成功，对数据所做的修改将永久保存，即使出现系统故障也不会丢失。",
+    "tags": [
+      "数据库事务",
+      "ACID特性",
+      "数据库基础知识"
+    ]
+  },
+  {
+    "question": "请解释数据库事务并发中常见的读异常、各异常的核心区别，以及标准事务隔离级别及其对应的异常防护能力",
+    "standard_answer": "数据库事务并发中常见的三类读异常如下：1. 脏读：事务B读取了事务A尚未提交的数据，若事务A回滚，则事务B读取的数据是无效的。2. 不可重复读：同一个事务内两次查询同一行数据，两次结果的值不一致，通常是因为两次查询之间有其他事务修改并提交了该行数据。3. 幻读：同一个事务内执行两次相同的查询，第二次查询返回的行集合与第一次不同，通常是因为两次查询之间有其他事务插入或删除了符合查询过滤条件的行。核心区别：不可重复读聚焦于单行数据的变更，幻读聚焦于查询返回的行集合的整体变化。标准ANSI SQL事务隔离级别及防护能力：1. 读未提交（Read Uncommitted）：允许所有三类读异常，仅保证不会读取物理上不存在的数据。2. 读已提交（Read Committed）：阻止脏读，但允许不可重复读和幻读，是多数数据库的默认隔离级别。3. 可重复读（Repeatable Read）：阻止脏读和不可重复读，默认允许幻读，部分数据库如MySQL InnoDB通过临键锁实际消除了幻读问题。4. 串行化（Serializable）：将事务完全串行执行，阻止所有三类读异常，但并发性能最低。",
+    "tags": [
+      "数据库",
+      "事务隔离级别",
+      "并发控制",
+      "脏读",
+      "不可重复读",
+      "幻读"
+    ]
+  },
+  {
+    "question": "MySQL的MyISAM与InnoDB存储引擎有哪些区别？涵盖事务支持、锁粒度、外键约束、行数查询行为以及适用场景。",
+    "standard_answer": "1. 事务支持：InnoDB支持符合ACID原则的事务，而MyISAM不支持事务。\n2. 锁粒度：MyISAM使用表级锁，在执行INSERT等写操作时会锁定整张表；InnoDB使用行级锁，允许对不同行进行并发写入，提升了并发性能。\n3. 外键支持：InnoDB支持外键约束以维护引用完整性，而MyISAM不支持。\n4. 行数查询行为：MyISAM会预先存储表的总行数，因此执行SELECT COUNT(*) FROM table_name时无需全表扫描，速度较快；InnoDB不会存储该预计算值，因此需要执行全表扫描来统计总行数。\n5. 适用场景：MyISAM适用于读多写少的应用，比如静态内容展示系统；InnoDB适用于写密集、对事务有要求且需要外键或高并发的应用，比如电商平台和订单管理系统。",
+    "tags": [
+      "MySQL",
+      "Storage Engines",
+      "MyISAM",
+      "InnoDB",
+      "Database Administration"
+    ]
+  },
+  {
+    "question": "请解释数据库中聚集索引和非聚集索引的特点与核心区别？",
+    "standard_answer": "1. 聚集索引：表数据按照索引键的顺序进行物理存储，其叶子节点直接存储表的真实物理数据行，一个数据表仅能拥有一个聚集索引。2. 非聚集索引：索引结构与数据表的物理存储顺序相互独立，其叶子节点存储指向对应真实数据行的指针，一个数据表可以支持多个非聚集索引。",
+    "tags": [
+      "数据库",
+      "索引技术",
+      "聚集索引",
+      "非聚集索引"
+    ]
+  },
+  {
+    "question": "索引的优缺点有哪些？什么时候应该使用索引，什么时候不应该使用索引？",
+    "standard_answer": "索引的核心优势是可以大幅提升数据查询的速度；其主要缺点是会降低数据更新的效率，因为在更新表数据时，数据库还需要同步维护对应的索引。对于频繁被查询的数据，建议创建索引；而对于频繁执行更新操作的数据，则不建议使用索引。",
+    "tags": [
+      "database",
+      "index",
+      "sql-optimization",
+      "data-performance"
+    ]
+  },
+  {
+    "question": "InnoDB索引和MyISAM索引有哪些区别？",
+    "standard_answer": "主要区别包括：1. 主索引结构：InnoDB采用聚集索引，数据文件本身就是索引文件，叶子节点存储完整行数据，必须依赖主键构建索引；MyISAM的索引与数据文件分离，索引文件存储数据行的物理指针，无需强制设置主键。2. 辅助索引：InnoDB的辅助索引叶子节点存储对应记录的主键值；MyISAM的辅助索引叶子节点存储数据行的物理指针。3. 全文索引支持：MyISAM原生支持全文索引，InnoDB仅在MySQL 5.6及以上版本开始支持全文索引。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "MyISAM",
+      "数据库索引",
+      "存储引擎"
+    ]
+  },
+  {
+    "question": "请解释数据库索引的底层实现，并分析为什么数据库索引通常选用B+树而非红黑树和B树？",
+    "standard_answer": "1. 红黑树：在插入、删除操作时需要频繁调整以维持红黑树的性质，会产生较高的时间开销。2. B树（B-树）：查询性能不稳定，查询结果的树高度不一致；每个节点存储指向真实数据的指针，每层存储的元素数量少于B+树，导致树结构更高，增加磁盘IO操作次数。3. B+树：相比红黑树和B树更矮更宽，查询层级更浅，减少磁盘IO操作；所有查询结果都位于叶子节点，性能更稳定，且叶子节点按顺序链接，支持高效的范围查询。",
+    "tags": [
+      "数据库索引",
+      "B+树",
+      "红黑树",
+      "B树",
+      "数据结构"
+    ]
+  },
+  {
+    "question": "m阶B+树的核心特征有哪些？",
+    "standard_answer": "1. 包含k个子树的m阶B+树内部节点会持有k个索引元素（与标准B树不同，标准B树的内部节点持有k-1个元素），每个元素仅作为索引，不存储实际数据，所有真实数据都存储在叶子节点中。\n2. 所有叶子节点包含所有元素的信息以及指向对应记录的指针，且叶子节点按照键值的升序进行链接。\n3. 内部节点中的所有元素也会出现在其子节点中，并作为对应子树中的最大（或最小）元素。",
+    "tags": [
+      "data structures",
+      "B+ tree",
+      "database indexing",
+      "algorithms"
+    ]
+  },
+  {
+    "question": "为什么使用B+Tree？",
+    "standard_answer": "数据库索引查找会产生磁盘I/O消耗，其性能主要取决于磁盘I/O次数，与磁盘存取原理相关。根据B-Tree的检索特性，单次查询最多需要访问树高h个节点。数据库系统利用磁盘预读原理和局部性原理，将B+Tree的每个节点大小设置为等于一个磁盘页，使得每个节点仅需一次I/O即可完全载入，大幅减少了索引查找过程中的磁盘I/O次数。",
+    "tags": [
+      "数据库",
+      "B+Tree",
+      "索引",
+      "磁盘I/O"
+    ]
+  },
+  {
+    "question": "优化SQL查询的推荐最佳实践有哪些？",
+    "standard_answer": "1. 使用合适的索引，并确保数据库查询能够利用现有索引。2. 将子查询重写为LEFT JOIN以提升性能。3. 优化LIMIT分页：在应用分页前先通过ID过滤缩小目标数据集范围。4. 优化OR条件：使用UNION ALL替换多个OR条件（注意UNION ALL可能返回重复行）。5. 消除不必要的排序操作。6. 使用WHERE子句而非HAVING进行过滤，因为HAVING会在检索完所有记录后才对结果进行过滤。7. 避免嵌套查询。8. 对多字段进行等值查询时使用组合索引。",
+    "tags": [
+      "SQL",
+      "query optimization",
+      "database performance",
+      "index tuning",
+      "pagination optimization"
+    ]
+  },
+  {
+    "question": "使用三列组合索引进行查询时，如果未包含第二索引列，会发生什么？",
+    "standard_answer": "根据组合索引的最左前缀匹配规则，查询只能利用从最左列开始的组合索引。如果三列组合索引的第二列未在查询中被引用，即使使用了第一列，第三列也无法利用该组合索引，因为跳过第二索引列后，最左前缀匹配链会被打破。",
+    "tags": [
+      "database",
+      "mysql",
+      "composite-index",
+      "leftmost-prefix-rule",
+      "index-optimization"
+    ]
+  },
+  {
+    "question": "MySQL索引的常见分类及其各自特性是什么？",
+    "standard_answer": "1. 普通索引: The most basic index with no restrictions; 2. 唯一索引: Similar to regular indexes, but index column values must be unique and allows null values; 3. 主键索引: A special type of unique index that does not allow null values; 4. 全文索引: Extremely time and space consuming to create for large datasets; 5. 组合索引: Designed to improve MySQL query efficiency, follows the leftmost prefix principle.",
+    "tags": [
+      "MySQL",
+      "Database Indexing",
+      "Database Optimization"
+    ]
+  },
+  {
+    "question": "导致MySQL索引失效的常见情况有哪些？",
+    "standard_answer": "1. 查询条件中使用OR：除非OR子句中的每个字段都拥有单独的索引，否则不会使用索引；2. 以%开头的LIKE查询（前置通配符）；3. 对索引列进行计算或使用内置函数；4. IS NULL可能无法利用索引，而IS NOT NULL通常会使用索引。",
+    "tags": [
+      "MySQL",
+      "Database Indexing",
+      "Query Performance"
+    ]
+  },
+  {
+    "question": "数据库主从复制中的异步复制是什么？",
+    "standard_answer": "异步复制是默认的主从复制模式。它部署一个主数据库和一个从数据库，使用Binlog日志进行数据同步。从库有两个线程：一个读取主库的Binlog并将其写入自身的relay log（中继日志），另一个解析relay log并执行对应的SQL语句。主库会启动一个专用线程将Binlog日志传输到从库。其关键缺点是很容易导致主从数据库之间出现数据不一致的情况。",
+    "tags": [
+      "database",
+      "master-slave replication",
+      "asynchronous replication",
+      "binlog"
+    ]
+  },
+  {
+    "question": "数据库主从复制中的半同步复制是什么？",
+    "standard_answer": "在半同步复制中，主数据库只有在发送给从库的Binlog日志已被写入从库的relay log后，才会返回操作完成的反馈。与异步复制相比，这种模式会带来一定程度的性能下降。",
+    "tags": [
+      "database",
+      "master-slave replication",
+      "semi-synchronous replication",
+      "binlog"
+    ]
+  },
+  {
+    "question": "数据库主从复制中的并行复制是什么？",
+    "standard_answer": "并行复制是指从数据库使用多个线程处理Binlog日志，以提升数据同步的效率。",
+    "tags": [
+      "database",
+      "master-slave replication",
+      "parallel replication",
+      "binlog"
+    ]
+  },
+  {
+    "question": "如何解决慢查询（long query）问题？",
+    "standard_answer": "1. 配置数据库对应参数开启慢查询日志功能，捕获执行时长超过预设阈值的SQL语句；2. 使用EXPLAIN等工具分析捕获到的慢SQL的执行计划，排查全表扫描、缺失索引等性能瓶颈；3. 优化SQL查询逻辑、添加合适的索引或调整数据表结构；4. 针对高负载场景，可采用读写分离、数据库分库分表等方案进一步提升整体性能。",
+    "tags": [
+      "数据库优化",
+      "慢查询",
+      "SQL性能调优",
+      "数据库性能"
+    ]
+  },
+  {
+    "question": "数据库CHAR和VARCHAR数据类型的适用场景分别是什么？",
+    "standard_answer": "CHAR适用于存储的字符串长度固定或变化极小的场景。VARCHAR适用于存储的字符串长度频繁变化的场景。",
+    "tags": [
+      "database",
+      "sql",
+      "data-type",
+      "char",
+      "varchar"
+    ]
+  },
+  {
+    "question": "数据库连接池的作用是什么？",
+    "standard_answer": "1. 维护一定数量的数据库连接，减少频繁创建和销毁连接带来的系统开销；2. 缩短应用请求的响应时间，提升整体性能；3. 实现数据库连接的统一管理，包括连接监控、配置优化与资源调控。",
+    "tags": [
+      "数据库",
+      "连接池",
+      "后端开发"
+    ]
+  },
+  {
+    "question": "如何基于Spring框架实现读写分离？读写分离的核心原理是什么？",
+    "standard_answer": "读写分离的核心原理是将写操作路由到主数据库，读操作路由到从库副本。在Spring中，可以配置主库和从库两个数据源，通过面向切面编程（AOP）在执行读写方法前动态切换当前激活的数据源，从而实现数据库操作的自动正确路由。",
+    "tags": [
+      "读写分离",
+      "主从复制",
+      "分库分表",
+      "Spring框架",
+      "AOP",
+      "动态数据源切换"
+    ]
+  },
+  {
+    "question": "请解释数据库的三大范式（1NF、2NF、3NF）及其各自的核心要求",
+    "standard_answer": "1. 第一范式（1NF）：要求所有属性都是不可再拆分的原子值，不允许存在多值或重复组属性。2. 第二范式（2NF）：在满足1NF的基础上，所有非主键属性必须完全依赖于主键属性，消除对主键的部分依赖。3. 第三范式（3NF）：在满足2NF的基础上，所有非主键属性之间不存在传递依赖，即非主键属性需直接依赖于主键，而非间接通过其他非主键属性依赖主键。",
+    "tags": [
+      "数据库",
+      "数据库范式",
+      "1NF",
+      "2NF",
+      "3NF"
+    ]
+  },
+  {
+    "question": "请简述关系型数据库和非关系型数据库的区别，包括各自的核心结构、优缺点",
+    "standard_answer": "### 关系型数据库\n1. 核心结构：采用二维表结构的关系模型，相比网状、层次数据模型更直观易懂。\n2. 优点：支持标准SQL语言，操作便捷且可实现复杂查询；具备丰富的完整性约束（实体完整性、参照完整性、用户自定义完整性），可有效降低数据冗余和不一致概率；支持事务处理。\n3. 缺点：为维护数据一致性需付出较高性能开销，读写性能较差；表结构固定；不适用于高并发读写场景或海量数据的高效读写。\n\n### 非关系型数据库（NoSQL）\n1. 核心结构：以键值对形式存储数据，存储格式灵活。\n2. 优点：采用分布式架构；无需经过SQL解析层，读写性能较高；数据耦合性低，易于横向扩展。\n3. 缺点：不提供原生SQL支持。",
+    "tags": [
+      "关系型数据库",
+      "非关系型数据库",
+      "数据库对比"
+    ]
+  },
+  {
+    "question": "请以两张示例表A和B为例，解释SQL数据库中的LEFT JOIN、INNER JOIN和CROSS JOIN。",
+    "standard_answer": "1. LEFT JOIN（LEFT OUTER JOIN）：返回左表A的所有记录，以及右表B中匹配的记录。右表B中与左表A无匹配的列将被填充为NULL值。RIGHT JOIN遵循相反的逻辑，返回表B的所有记录。2. INNER JOIN：仅返回表A和表B之间存在匹配连接键的记录，即两个数据集的交集。3. CROSS JOIN：计算两张表的笛卡尔积，将表A的每一行与表B的每一行进行组合。如果表A有4行，表B有4行，最终结果将包含总计16行数据。",
+    "tags": [
+      "sql",
+      "database",
+      "join-operations"
+    ]
+  },
+  {
+    "question": "有哪些数据库锁，SELECT语句如何添加排他锁？",
+    "standard_answer": "常见的数据库锁包括：1. 乐观锁：通过版本号机制手动实现；2. 悲观锁：包含共享锁（允许多个事务读取但无法写入，通过LOCK IN SHARE MODE实现）和排他锁；3. 排他锁：仅一个事务可持有该锁，持有者可对锁定数据进行读写操作；4. 行锁：作用于具体的数据行；5. 表锁：作用于整个数据库表。在SELECT语句中添加排他锁需使用FOR UPDATE子句。",
+    "tags": [
+      "数据库锁",
+      "乐观锁",
+      "悲观锁",
+      "排他锁",
+      "行锁",
+      "表锁",
+      "MySQL语法"
+    ]
+  },
+  {
+    "question": "死锁怎么解决",
+    "standard_answer": "解决死锁可以通过以下几种专业方式：1. 破坏死锁的四个必要条件（根本解法）：破坏请求与保持条件，要求进程一次性申请全部所需资源；破坏不可剥夺条件，允许系统强制抢占已分配的资源；破坏循环等待条件，对资源排序并要求进程按递增顺序申请资源。2. 死锁检测与恢复：通过资源分配图等方式检测死锁，恢复手段包括终止死锁进程、抢占死锁进程占有的资源。3. 避免死锁：例如使用银行家算法，在资源分配前预判系统是否处于安全状态。4. 也可直接终止发生死锁的进程或抢占其资源来解除死锁，比如通过kill命令终止异常进程。",
+    "tags": [
+      "操作系统",
+      "并发编程",
+      "死锁处理"
+    ]
+  },
+  {
+    "question": "请解释数据库联合索引的最左匹配原则，包括适用场景、不适用场景以及相关的查询优化器优化措施。",
+    "standard_answer": "数据库联合索引的最左匹配原则是使用联合索引的基本规则：1. 对于在(name, age)列上创建的联合索引，该索引首先会按照`name`列排序，然后在匹配的`name`值内按照`age`列排序。2. 未以最左索引列作为开头的查询无法使用该联合索引：例如`WHERE age = 12`将无法使用(name, age)联合索引。3. 遵循最左顺序的查询可以使用该索引：例如`WHERE name = 'xxx' AND age = 12`可以使用该索引。4. 对于像`WHERE age = 12 AND name = 'xxx'`这种非最左顺序的条件查询，数据库查询优化器会自动重新排序条件以匹配最左匹配原则，因此仍可以使用该索引。",
+    "tags": [
+      "database indexing",
+      "joint index",
+      "leftmost matching principle",
+      "query optimizer optimization"
+    ]
+  },
+  {
+    "question": "关系型和非关系型数据库的区别是什么？",
+    "standard_answer": "### 关系型数据库优势：\n1. 采用关系模型组织数据，易于理解\n2. 可保障数据一致性\n3. 数据更新开销较小\n4. 支持带WHERE子句等复杂查询\n\n### 非关系型（NoSQL）数据库优势：\n1. 无需经过SQL层解析，读写效率更高\n2. 基于键值对结构，读写性能优异且易于扩展\n3. 支持多种类型数据存储，例如图片、文档等\n4. 包含多种细分类型，如内存型数据库、文档型数据库（代表如Redis、MongoDB、HBase等），适用于大数据量高可用的日志系统、地理位置存储系统等场景",
+    "tags": [
+      "关系型数据库",
+      "非关系型数据库",
+      "数据库对比",
+      "技术面试"
+    ]
+  },
+  {
+    "question": "详细说一下一条 MySQL 语句执行的步骤",
+    "standard_answer": "完整的MySQL语句执行流程如下：1. 客户端发起请求，连接器先验证用户身份与执行权限；2. 查询缓存阶段：若存在匹配的缓存结果则直接返回，否则进入后续流程；3. 分析器：进行词法分析识别SQL组件、语法分析校验语法合法性并生成解析树；4. 优化器：基于解析树生成最优执行计划，例如选择合适的索引；5. 执行器：再次校验用户对目标表的执行权限，随后调用对应存储引擎的接口获取底层存储数据；6. 若开启查询缓存，最终会将查询结果缓存后返回给客户端。",
+    "tags": [
+      "MySQL",
+      "SQL执行流程",
+      "数据库内核"
+    ]
+  },
+  {
+    "question": "在MySQL中使用索引的原因有哪些？",
+    "standard_answer": "在MySQL中使用索引的根本目的是提升数据查询效率，索引就如同数据库表的书籍目录。额外的优势包括：1. 创建唯一索引可以确保数据库表中每一行数据的唯一性；2. 帮助数据库引擎避免排序和临时表的生成；3. 将随机I/O转换为顺序I/O，以加快表之间的连接操作。",
+    "tags": [
+      "MySQL",
+      "Database Indexes",
+      "Database Performance Optimization"
+    ]
+  },
+  {
+    "question": "数据库索引常见的三种底层数据结构分别是什么，各自的优缺点有哪些？",
+    "standard_answer": "数据库索引常见的三种底层数据结构为哈希表、有序数组和N叉搜索树：\n1. 哈希表：适用于等值查询场景，比如Memcached及其他一些NoSQL引擎，不适合范围查询。\n2. 有序数组索引：仅适用于静态存储引擎，等值和范围查询性能较好，但更新数据的成本较高。\n3. N叉搜索树：在读写性能上有优势，且适配磁盘访问模式，因此被广泛应用在数据库引擎中。以InnoDB的整数字段索引为例，N值约为1200，高度为4的树即可存储1200的3次方约17亿个值。对于拥有10亿行的表，查找某个值最多仅需3次磁盘访问。由于树根的数据块始终在内存中，且树的第二层也大概率在内存中，因此平均磁盘访问次数更少。",
+    "tags": [
+      "数据库索引",
+      "底层数据结构",
+      "InnoDB",
+      "磁盘IO优化"
+    ]
+  },
+  {
+    "question": "索引的常见类型以及它是如何发挥作用的？",
+    "standard_answer": "根据叶子节点的存储内容，数据库索引常见类型分为主键索引和非主键索引：1. 主键索引（在InnoDB中也被称为聚簇索引），其叶子节点存储整行数据；2. 非主键索引（在InnoDB中也被称为二级索引），其叶子节点存储主键的值。",
+    "tags": [
+      "数据库",
+      "MySQL",
+      "InnoDB",
+      "索引类型",
+      "聚簇索引",
+      "二级索引"
+    ]
+  },
+  {
+    "question": "MyISAM 和 InnoDB 实现 B 树索引方式的区别是什么？",
+    "standard_answer": "1. InnoDB存储引擎：其B+树索引的叶子节点存储实际的行数据，数据文件本身就是索引文件，属于聚集索引结构。2. MyISAM存储引擎：其B+树索引的叶子节点存储数据记录的物理地址，索引文件和数据文件是分离的，属于非聚集索引结构。",
+    "tags": [
+      "mysql",
+      "存储引擎",
+      "B+树索引",
+      "MyISAM",
+      "InnoDB",
+      "数据库索引"
+    ]
+  },
+  {
+    "question": "为什么InnoDB设计使用B+树作为索引结构？",
+    "standard_answer": "InnoDB选择B+树作为索引结构主要基于两点核心考量：一是InnoDB的业务场景需要在特定查询上具备较强性能；二是磁盘数据加载到内存的开销较大，需尽可能减少磁盘IO。对比其他索引类型：哈希索引虽能提供O(1)复杂度的点查询，但无法很好支持范围查询和排序，这类操作会触发全表扫描；B树会在非叶子节点存储数据，查询连续数据时会产生更多随机IO；而B+树的所有叶节点通过指针相互连接，可减少顺序遍历带来的随机IO。此外，唯一索引无法使用change buffer优化机制，若业务可接受，优先选择非唯一索引可获得更好性能。",
+    "tags": [
+      "InnoDB",
+      "B+树索引",
+      "数据库索引",
+      "MySQL优化"
+    ]
+  },
+  {
+    "question": "什么是覆盖索引和索引下推？",
+    "standard_answer": "1. 覆盖索引：指在查询中某个索引已经包含了查询所需的全部字段，该索引即被称为覆盖索引。它可以减少树的搜索次数，是常用的数据库性能优化手段之一。2. 索引下推：是MySQL 5.6引入的优化特性，全称为索引条件下推（index condition pushdown），在索引遍历过程中，可以先利用索引包含的字段对记录进行过滤，直接筛选掉不满足条件的记录，从而减少回表查询的次数。",
+    "tags": [
+      "MySQL",
+      "数据库索引",
+      "性能优化",
+      "覆盖索引",
+      "索引下推"
+    ]
+  },
+  {
+    "question": "哪些操作会导致索引失效？",
+    "standard_answer": "常见导致索引失效的操作如下：1. 对索引字段使用左或左右模糊匹配（即`like %xx`或`like %xx%`）：由于查询结果可能包含多个匹配项，无法从某个索引值开始比较，只能通过全表扫描查询。2. 对索引字段进行函数运算或表达式计算：索引存储的是索引字段的原始值，而非经过函数/表达式计算后的值，因此无法使用索引。3. 对索引字段进行隐式类型转换：这等价于对索引字段使用了函数，会导致索引失效。4. WHERE子句中使用OR语句：只要OR连接的条件中有一列不是索引列，就会进行全表扫描。",
+    "tags": [
+      "数据库索引",
+      "SQL优化",
+      "索引失效"
+    ]
+  },
+  {
+    "question": "关系型数据库中为字符串列创建索引的常见策略有哪些，各自的优缺点是什么？",
+    "standard_answer": "1. 全字符串索引：在整个字符串列上创建完整索引。这种方式拥有最优的查询性能，支持包括范围扫描和覆盖索引在内的所有查询类型，但存储开销较高，尤其是对于长字符串值。2. 前缀索引：在字符串列的固定长度前缀上创建索引。相较于全索引，这种方式可以减少存储空间，但会增加查询过程中扫描的行数，无法使用覆盖索引，并且如果字符串前缀的基数较低时性能可能较差。3. 反转字符串+前缀索引：先反转字符串值，然后在反转后的字符串上创建前缀索引。这种方式解决了标准前缀索引对于前导字符相似的字符串选择性较低的问题，但保留了常规前缀索引的相同权衡，包括不支持范围扫描，并且需要在读写操作时对字符串进行反转。4. 哈希字段索引：在字符串列生成的哈希值上创建索引。这种方式提供稳定的查询性能和紧凑的索引存储，但会为哈希计算增加额外的存储和计算开销，不支持范围查询，也无法用于通配符前缀搜索。",
+    "tags": [
+      "database optimization",
+      "string indexing",
+      "relational databases",
+      "indexing strategies"
+    ]
+  },
+  {
+    "question": "MySQL 的 change buffer 是什么？",
+    "standard_answer": "MySQL InnoDB的change buffer是一种用于优化磁盘IO性能的缓存机制，核心逻辑如下：1. 当执行数据页更新操作时，若目标数据页已在内存中，则直接完成更新；若数据页未加载到内存，InnoDB会先将更新操作暂存至change buffer，无需立即从磁盘读取数据页，避免高成本的随机磁盘IO。2. 当后续该数据页被访问（如查询操作）时，系统会先将数据页从磁盘加载到内存，再执行change buffer中针对该页的所有缓存操作（即merge过程），最终保证数据逻辑一致性。使用限制：仅普通二级索引支持change buffer，唯一索引更新无法使用该机制，因为唯一约束校验需要完整的数据页信息。适用场景：适合写多读少且更新后的数据页不会被立即访问的业务，例如账单、日志类系统。若业务在写入后立即访问对应数据页，则会立刻触发merge过程，无法减少IO开销，反而增加change buffer的维护成本。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Change Buffer",
+      "数据库性能优化",
+      "索引优化"
+    ]
+  },
+  {
+    "question": "MySQL 是如何判断一行扫描数的？",
+    "standard_answer": "在正式执行SQL语句前，MySQL无法精确获知满足查询条件的记录总数，只能基于统计信息估算扫描行数，该统计信息主要指索引的区分度（索引选择性）。",
+    "tags": [
+      "MySQL",
+      "SQL查询优化",
+      "索引选择性",
+      "执行计划估算"
+    ]
+  },
+  {
+    "question": "MySQL 的 redo log 和 binlog 有什么区别？",
+    "standard_answer": "1. **用途差异**：Redo Log是InnoDB专属的物理日志，用于崩溃恢复，保障数据页持久化；Binlog是MySQL服务器级别的逻辑日志，用于主从复制、时间点恢复等场景。\n2. **作用范围**：Redo Log仅针对InnoDB存储引擎；Binlog支持所有存储引擎。\n3. **写入时机**：Redo Log遵循WAL预写日志规则，在事务执行中写入，且先于数据页更新落盘；Binlog仅在事务提交前写入。\n4. **内容格式**：Redo Log记录物理页修改；Binlog支持STATEMENT、ROW、MIXED三种逻辑格式。\n5. **存储方式**：Redo Log是固定大小的循环写入空间，满了覆盖旧日志；Binlog是顺序追加写入，可自动轮转日志文件。\n6. **同步策略**：Redo Log同步由`innodb_flush_log_at_trx_commit`控制；Binlog同步由`sync_binlog`配置决定。",
+    "tags": [
+      "MySQL",
+      "数据库内核",
+      "Redo Log",
+      "Binlog",
+      "InnoDB"
+    ]
+  },
+  {
+    "question": "为什么需要 redo log？",
+    "standard_answer": "Redo log 主要用于 MySQL 异常重启后的数据恢复手段，确保数据一致性。它配合 MySQL 的 WAL（Write-Ahead Logging）机制使用：MySQL 在执行更新操作时，为了快速响应，采用异步写回磁盘的方式，将数据写入内存后就返回，这会存在 crash 后内存数据丢失的隐患，而 redo log 具备 crash safe 的能力来解决该问题。",
+    "tags": [
+      "MySQL",
+      "Redo Log",
+      "WAL机制",
+      "Crash Safety",
+      "数据恢复"
+    ]
+  },
+  {
+    "question": "为什么 redo log 具有 crash-safe 的能力，是 binlog 无法替代的？",
+    "standard_answer": "redo log 具备 binlog 无法替代的 crash-safe 能力主要有两个核心原因：\n1. **区分已刷盘和未刷盘的数据**：redo log 采用循环写模式，仅记录未刷盘的数据，一旦数据写入磁盘，对应的 redo log 条目就会被移除。而 binlog 采用追加写模式，存储全量历史日志，但缺乏让 InnoDB 判断哪些数据已刷盘的机制。数据库崩溃后，InnoDB 可以直接重放剩余的 redo log，将未刷盘的数据恢复到内存中，而 binlog 无法实现这种精准的数据状态判断。\n2. **将事务安全性与 redo log 写入绑定**：每次数据库更新操作完成前都会写入 redo log，如果 redo log 写入失败，对应的事务会直接中止。redo log 记录了数据页的字段变化，崩溃恢复时可以直接重放这些日志变更以恢复数据完整性。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Redo Log",
+      "Binlog",
+      "Crash Safety",
+      "Database Recovery"
+    ]
+  },
+  {
+    "question": "当数据库 crash 后，如何恢复未刷盘的数据到内存中？",
+    "standard_answer": "根据 redo log 和 binlog 的两阶段提交，未持久化的数据分为以下几种情况并对应恢复方式：1. 完成 change buffer 写入，redo log 已执行 fsync 但事务未提交，且 binlog 未 fsync 到磁盘：这部分数据会丢失。2. 完成 change buffer 写入，redo log 已 fsync 但事务未提交，但 binlog 已 fsync 到磁盘：先从 binlog 恢复 redo log，再通过 redo log 恢复 change buffer 中的数据。3. 完成 change buffer 写入，且 redo log 和 binlog 都已 fsync：直接从 redo log 中恢复数据。",
+    "tags": [
+      "数据库崩溃恢复",
+      "redo log",
+      "binlog",
+      "change buffer"
+    ]
+  },
+  {
+    "question": "redo log 写入方式是什么？",
+    "standard_answer": "MySQL的redo log包含内存中的日志缓冲（redo log buffer）和磁盘上的日志文件（redo log file）两部分。执行DML语句时，会先将记录写入用户空间的redo log buffer，再写入内核空间的OS缓冲区，后续会在某个时间点批量将日志刷盘到redo log file，这种先写日志再写磁盘的技术即WAL（Write-Ahead Logging）。redo log从buffer到file会经过OS buffer中转，可通过参数innodb_flush_log_at_trx_commit配置刷盘策略：1. 值为0（延迟写）：事务提交时不会将redo log buffer写入OS buffer，而是每秒将日志写入OS buffer并调用刷盘到redo log file；2. 值为1（实时写实时刷）：事务每次提交都会将redo log buffer的日志写入OS buffer并直接刷盘到redo log file；3. 值为2（实时写延迟刷）：每次事务提交将日志写入OS buffer，每秒再将日志刷盘到redo log file。",
+    "tags": [
+      "MySQL",
+      "redo log",
+      "WAL",
+      "数据库存储",
+      "innodb_flush_log_at_trx_commit"
+    ]
+  },
+  {
+    "question": "简述MySQL redo log的执行流程",
+    "standard_answer": "以SQL语句`update T set a =1 where id =666`为例，MySQL redo log的执行流程如下：1. MySQL客户端将目标SQL语句发送至MySQL Server层；2. Server层对SQL进行解析、优化并生成执行计划，将其下发至InnoDB存储引擎执行；3. InnoDB存储引擎将内存中的对应数据修改为a=1，并记录该修改操作；4. InnoDB将描述「需在哪个数据页上做何种修改」的redo log记录写入内存中的redo log缓冲区；5. 将当前事务状态设置为prepare（预提交阶段）；6. 待MySQL Server层完成事务处理后，将事务状态设置为commit；7. 收到事务提交请求后，redo log将内存中的日志记录刷入磁盘，完成整个日志记录流程。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Redo Log",
+      "数据库存储引擎",
+      "事务日志"
+    ]
+  },
+  {
+    "question": "MySQL binlog 的概念是什么，有什么作用，能否单独保证 crash-safe？",
+    "standard_answer": "Binlog是MySQL Server层的归档日志，主要作用是实现主从复制和数据恢复：进行数据恢复时，可以重放指定时间范围内的binlog。但binlog无法单独保证crash-safe，因为MySQL可能在binlog未完全写入时就发生崩溃，需要配合redo log才能实现crash-safe。",
+    "tags": [
+      "MySQL",
+      "binlog",
+      "redo log",
+      "主从复制",
+      "数据恢复",
+      "崩溃安全"
+    ]
+  },
+  {
+    "question": "什么是两阶段提交？",
+    "standard_answer": "两阶段提交在MySQL场景下指将redo log的写入拆分为prepare和commit两个步骤，并穿插写入binlog的事务机制，核心目的是保证redo log与binlog的数据逻辑一致性。其中redo log用于恢复主机故障时未完成更新的物理数据，binlog用于数据库备份操作，二者作为独立的日志组件需通过该分布式事务方案保持协同一致。若不使用两阶段提交，可能出现两类数据不一致问题：一是先写入redo log后发生crash，导致binlog未同步更新，恢复后数据与实际状态不符；二是先写入binlog后发生crash，因redo log未完成写入导致事务无效，备份恢复时数据异常。数据恢复时，若redo log状态为commit则可直接恢复数据；若redo log处于prepare状态，则需查询对应binlog事务是否执行成功，以此决定回滚该事务还是继续执行提交。",
+    "tags": [
+      "MySQL",
+      "两阶段提交",
+      "redo log",
+      "binlog",
+      "数据库事务恢复"
+    ]
+  },
+  {
+    "question": "MySQL 怎么知道 binlog 是完整的?",
+    "standard_answer": "MySQL可以通过事务的binlog格式来判断binlog是否完整：1. 对于statement格式的binlog，事务结尾会带有COMMIT事件；2. 对于row格式的binlog，事务结尾会带有XID事件。",
+    "tags": [
+      "MySQL",
+      "binlog",
+      "数据库"
+    ]
+  },
+  {
+    "question": "什么是 WAL 技术，有什么优点？",
+    "standard_answer": "WAL即Write-Ahead Logging（预写式日志），核心机制是在执行数据修改操作时，必须先将修改操作记录到日志文件中，再将实际数据写入磁盘。以MySQL为例，其redo日志就是典型的WAL实现。其优点包括：1. 无需每次数据更新都直接将数据同步写入磁盘，降低频繁磁盘IO开销，提升SQL语句响应速度；2. 支持故障恢复，数据库宕机后可通过日志回放未完成的修改操作，恢复数据一致性与完整性。",
+    "tags": [
+      "数据库技术",
+      "WAL",
+      "MySQL",
+      "数据恢复",
+      "磁盘IO优化"
+    ]
+  },
+  {
+    "question": "MySQL binlog 日志的三种格式分别是什么？请分别解释每种格式及其优缺点？",
+    "standard_answer": "MySQL binlog 共有三种格式：1. 语句模式（Statement-Based Replication，SBR，基于语句的复制）：在binlog中记录所有修改类SQL语句。优点：通过避免逐行记录变更来减少日志量，节省I/O开销并提升性能。缺点：需要记录执行上下文信息以确保副本实例上的结果一致，在存储过程、函数或触发器等特定场景下可能出现复制失败。2. 行模式（Row-Based Replication，RBR，基于行的复制）：仅记录每一行受影响数据的最终修改状态，不存储SQL语句上下文。优点：提供清晰详细的行级数据变更日志，可消除由函数、存储过程或触发器引发的复制问题。缺点：可能生成大量日志数据。3. 混合模式（Mixed-Based Replication，MBR，混合模式复制）：结合前两种格式的特点，大部分标准SQL语句使用语句模式，对于无法通过语句模式正确复制的语句则切换为行模式。MySQL会根据执行的具体SQL语句自动选择合适的格式。",
+    "tags": [
+      "MySQL",
+      "binlog",
+      "database replication",
+      "database internals"
+    ]
+  },
+  {
+    "question": "请描述MySQL redo log 的格式，解释write pos和checkpoint的定义与作用、redo log 占满的场景，以及redo log的崩溃安全（crash-safe）能力",
+    "standard_answer": "1. MySQL 的redo log 采用循环日志文件，默认通常命名为ib_logfile_1至ib_logfile_4。2. 关键位置概念：- `write pos`：redo log 记录的当前写入位置，采用循环移动机制——到达第3个文件末尾后，会回绕到第1个文件的起始位置。- `checkpoint`：过时redo log 记录的清除位置；在清除一条日志记录前，必须先将其对应的已修改数据刷新到物理数据文件中。- `write pos`与`checkpoint`之间的空间可用于记录新的数据库操作。3. 当`write pos`追上`checkpoint`时，redo log 空间将被完全占满，此时新的更新操作无法继续，直到推进`checkpoint`以清除旧的日志记录。4. 崩溃安全（crash-safe）能力：在数据库发生崩溃或意外重启后，redo log 可恢复尚未刷新到磁盘的已提交事务数据（`checkpoint`位置之后的记录），确保不会丢失任何已提交的事务记录。",
+    "tags": [
+      "MySQL",
+      "Redo Log",
+      "Database Storage",
+      "Crash Safety",
+      "Database Internals"
+    ]
+  },
+  {
+    "question": "原本可以执行得很快的 SQL 语句，执行速度却比预期的慢很多，原因是什么？如何解决？",
+    "standard_answer": "原因可分为四类：1. MySQL数据库自身被阻塞，例如系统或网络资源不足；2. SQL语句被阻塞，如表锁、行锁等导致存储引擎无法执行对应SQL；3. 索引使用不当，未正确走索引；4. 表数据特性导致即使走了索引，回表次数过多。解决方法如下：1. 使用force index强制选择指定索引；2. 修改SQL语句引导MySQL使用期望的索引，例如将“order by b limit 1”改为“order by b,a limit 1”，语义保持一致；3. 新建更合适的索引供优化器选择，或删除误用的索引；4. 若确认索引无必要，可删除该索引。",
+    "tags": [
+      "SQL优化",
+      "MySQL性能调优",
+      "索引调优",
+      "数据库性能"
+    ]
+  },
+  {
+    "question": "请解释InnoDB数据页的完整结构，包括每个组成部分、其固定/可变大小以及用途",
+    "standard_answer": "InnoDB数据页分为以下七个组成部分：1. 文件头（File Header）：存储数据页的通用信息，占用固定的38字节。2. 页头（Page Header）：存储该数据页的专属信息，占用固定的56字节。3. 最小记录+最大记录（Infimum + Supremum）：两个虚拟伪记录，分别代表该页内的最小和最大记录，总占用固定的26字节。4. 用户记录（User Records）：存储实际插入的业务数据，大小可变。5. 空闲空间（Free Space）：该页内未使用的可用空间，大小可变。6. 页目录（Page Directory）：存储部分记录的相对位置，具体为槽位对应的记录在该页内的地址偏移量。7. 文件尾（File Trailer）：用于验证数据页的完整性，占用固定的8字节。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Database Storage",
+      "Data Page Structure"
+    ]
+  },
+  {
+    "question": "MySQL 是如何保证数据不丢失的？",
+    "standard_answer": "MySQL主要通过重做日志（redo log）和二进制日志（binlog）保障数据不丢失，具体逻辑如下：1. 需确保redo log和binlog都持久化到磁盘后，才能认为事务完成，避免因断电、进程异常退出导致数据丢失。2. 异常重启后的数据恢复流程：- 若redo log中的事务处于commit状态，说明该事务的redo log和binlog均已成功写入磁盘，可直接恢复该事务的数据；- 若redo log中的事务处于prepare状态，则需要校验对应的binlog事务是否完整写入成功，若binlog完整则提交该事务，否则回滚该未完成的事务。",
+    "tags": [
+      "MySQL",
+      "redo log",
+      "binlog",
+      "数据持久化",
+      "崩溃恢复"
+    ]
+  },
+  {
+    "question": "误删数据怎么办？",
+    "standard_answer": "针对误删数据问题，可分为预防和恢复两部分处理：\n一、预防措施：\n1. 严格管控数据库与服务器权限\n2. 制定标准化操作规范\n3. 定期对开发团队开展培训\n4. 搭建延迟备库\n5. 对所有修改线上数据的DML、DDL语句开展SQL审计\n6. 制定备份策略：\n - 大数据量场景：使用xtrabackup等物理备份工具，定期执行全量备份与增量备份\n - 小数据量场景：使用mysqldump或mysqldumper，结合binlog进行恢复或搭建主从复制，同时定期备份binlog文件\n\n二、恢复方案，按误操作类型区分：\n1. DML误操作（delete/insert/update）：\n - 前置条件：需开启binlog_format=row和binlog_row_image=full以记录完整行镜像\n - 可使用flashback、美团myflash等工具，解析binlog事件并反转操作：将delete反转成insert、insert反转成delete，交换update的前后镜像\n - 恢复时务必先恢复至临时实例，再同步至主库\n2. DDL误操作（truncate/drop）：由于DDL在binlog中仅记录语句，不记录行镜像，需通过全量备份+应用binlog的方式恢复，数据量越大恢复耗时越长\n3. rm文件删除：需依赖跨机房甚至跨城市的备份存储进行恢复",
+    "tags": [
+      "数据库运维",
+      "数据恢复",
+      "MySQL",
+      "误删数据处理"
+    ]
+  },
+  {
+    "question": "DROP、TRUNCATE 和 DELETE 这三个SQL语句有哪些区别？",
+    "standard_answer": "以下是这三个SQL操作的核心区别：\n1. **操作类型与执行行为**：\n - `DELETE`：属于DML（数据操作语言）语句，逐行删除表中的数据，会将每行删除操作记录到事务日志以支持回滚，同时会触发表上的删除触发器。支持通过WHERE子句筛选删除部分数据。\n - `TRUNCATE TABLE`：属于DDL（数据定义语言）语句，一次性删除表中所有数据，不会记录单行删除操作，不会触发删除触发器，执行速度远快于DELETE，仅删除数据但保留表结构。\n - `DROP`：属于DDL语句，会彻底删除整个表及其所有数据、索引、约束等对象，并释放表占用的全部磁盘空间。\n2. **执行速度**：通常情况下 `DROP > TRUNCATE > DELETE`，原因是DELETE需要逐行处理并记录事务日志，还可能触发触发器。\n3. **典型使用场景**：\n - 需要删除部分数据、依赖事务回滚机制，或需要触发删除触发器时，使用`DELETE`，注意删除大量数据时需确保回滚段空间足够。\n - 想要快速删除表中所有数据且保留表结构，无需事务支持或触发器时，使用`TRUNCATE`；可搭配`REUSE STORAGE`参数整理表内部碎片。\n - 需要永久删除整个表及其关联数据库对象时，使用`DROP`。",
+    "tags": [
+      "SQL",
+      "数据库管理",
+      "DML",
+      "DDL",
+      "数据删除"
+    ]
+  },
+  {
+    "question": "MySQL中的KILL命令有两种类型及其各自的作用是什么？KILL命令未按预期执行的常见原因有哪些？",
+    "standard_answer": "MySQL中有两种KILL命令：1. `kill query + 线程ID`：终止指定线程上当前正在执行的SQL语句，不会断开该线程的连接。2. `kill connection + 线程ID`（可省略`connection`关键字）：断开与指定线程关联的连接，同时也会终止该线程上正在运行的任何语句。KILL命令未按预期执行的常见原因包括：1. KILL命令被阻塞，尚未生效；2. KILL命令已生效但未立即触发；3. KILL命令已触发但需要时间完成执行。",
+    "tags": [
+      "MySQL",
+      "database-administration",
+      "thread-management"
+    ]
+  },
+  {
+    "question": "如何理解 MySQL 的边读边发",
+    "standard_answer": "MySQL的「边读边发」是一种查询结果传输机制，指服务端在读取、生成结果集的同时，就开始向客户端发送结果数据，而非等待完整组装全部结果集后再发送。相关细节包括：1. 若客户端接收结果的速度较慢，会导致服务端无法及时发送已生成的结果，进而拉长对应事务的执行时长；2. 服务端通过next_buffer来处理数据读取和发送流程，无需在内存中保存完整的结果集；3. 底层数据页的操作均在Buffer Pool中进行，InnoDB使用改进的LRU算法管理Buffer Pool：将LRU链表按5:3的比例划分为young区域和old区域。",
+    "tags": [
+      "MySQL",
+      "数据库内核",
+      "InnoDB",
+      "Buffer Pool",
+      "LRU算法",
+      "查询性能优化"
+    ]
+  },
+  {
+    "question": "MySQL 的大表查询为什么不会爆内存？",
+    "standard_answer": "共有两个核心原因：1. MySQL采用流式结果集处理机制：对于大表查询，服务器不会在本地存储完整的结果集。即使客户端读取结果的速度较慢，这只会阻塞查询进程，但不会因持有完整的结果数据而耗尽内存。2. 针对InnoDB存储引擎：其Buffer Pool（缓冲池）使用了改进的LRU淘汰算法，该算法将LRU链表按照5:3的比例划分为年轻区和老年代区域。这种设计可以有效控制冷数据全表扫描带来的影响，防止此类操作占用过多内存。",
+    "tags": [
+      "MySQL",
+      "InnoDB",
+      "Database Memory Management",
+      "Query Performance"
+    ]
+  },
+  {
+    "question": "请解释MySQL临时表的用途与特性",
+    "standard_answer": "MySQL临时表具有以下关键特性与典型应用场景：1. 可见性：仅对创建它的当前会话可见。2. 命名规则：可以与普通表重名。3. 操作支持：临时表存在期间，可以执行所有标准的CRUD（Create、Read、Update、Delete，即创建、读取、更新、删除）操作。4. 显示规则：不会出现在`SHOW TABLES`命令的结果集中。5. 典型用途：在实际应用场景中，常用于处理复杂的计算逻辑。6. 并发与生命周期：由于临时表专属所属的线程/会话，多个并发执行的线程之间不会出现命名冲突风险。当关联的会话或线程退出时，临时表会被自动删除。",
+    "tags": [
+      "MySQL",
+      "Temporary Tables",
+      "Database Operations"
+    ]
+  },
+  {
+    "question": "请介绍MySQL常见的存储引擎，包括InnoDB、MyISAM和MEMORY，说明它们的特性以及在MySQL中的默认版本设置",
+    "standard_answer": "1. InnoDB：它是事务型数据库的首选存储引擎，支持事务安全表（符合ACID规范）、行级锁和外键，从MySQL 5.5.5版本开始成为MySQL的默认存储引擎。2. MyISAM：基于ISAM扩展而来的存储引擎，是Web、数据存储等应用场景中使用最广泛的存储引擎之一。它的特点是插入和查询速度快，但不支持事务，在MySQL 5.5.5版本之前是默认存储引擎。3. MEMORY：该存储引擎将表数据存储在内存中，为查询和引用其他表的数据提供快速访问能力。",
+    "tags": [
+      "MySQL",
+      "storage engine",
+      "InnoDB",
+      "MyISAM",
+      "MEMORY"
+    ]
+  },
+  {
+    "question": "都说 InnoDB 好，那还要不要使用 MEMORY 引擎？",
+    "standard_answer": "不建议在生产环境使用MEMORY存储引擎（内存表）。MEMORY引擎的表数据完全存储在内存中，存在两个核心问题：一是锁粒度问题，二是数据持久化问题。服务器重启会直接丢失内存表数据；若备库重启会导致主备同步线程停止，若主备采用双M（双向同步）架构，还可能引发主库的内存表数据被删除的风险。",
+    "tags": [
+      "MySQL",
+      "数据库存储引擎",
+      "InnoDB",
+      "MEMORY引擎"
+    ]
+  },
+  {
+    "question": "如果数据库误操作，如何执行数据恢复？",
+    "standard_answer": "可以找到距离误操作最近的时间节点的bin log，将其重放到临时数据库中，筛选出误操作涉及的正确数据后，再将数据恢复到线上数据库。",
+    "tags": [
+      "数据库运维",
+      "数据恢复",
+      "二进制日志Binlog",
+      "误操作恢复"
+    ]
+  },
+  {
+    "question": "MySQL是如何保证主备同步？",
+    "standard_answer": "MySQL主备同步的保障机制及完整流程如下：1. 主备关系建立：初始搭建时由备库指定同步起始位点（基于binlog的文件名与偏移量），主库从此位置开始推送日志；建立完成后主库主动将新产生的日志推送至备库。2. 主备切换流程：初始阶段客户端读写访问主节点A，备节点B同步A的更新以保持数据一致；切换时只需交换节点角色，将原备库设为新主库，原主库设为新备库即可。3. 完整事务同步过程：- 备库通过CHANGE MASTER命令配置主库的IP、端口、认证信息及同步起始的binlog位点；- 备库执行START SLAVE命令，启动IO线程与SQL线程：IO线程负责与主库建立长连接并请求拉取binlog，主库内部会为每个备库的长连接维护专属线程；- IO线程拉取的binlog会先写入备库本地的中转日志（relay log）；- SQL线程负责读取中转日志并解析执行其中的事件，后续多线程复制方案将SQL线程演进为多个工作线程以提升同步效率。",
+    "tags": [
+      "MySQL",
+      "主备复制",
+      "binlog",
+      "relay log",
+      "数据库高可用"
+    ]
+  },
+  {
+    "question": "什么是主备延迟？",
+    "standard_answer": "主备延迟指主库和备库在执行同一个事务时出现的时间差问题。常见的导致主备延迟的原因包括：1. 部分部署场景下备库所在机器的性能比主库差；2. 备库的压力较大；3. 大事务，例如主库上某语句执行耗时10分钟，该事务可能会导致从库延迟10分钟。",
+    "tags": [
+      "数据库",
+      "主备复制",
+      "主备延迟"
+    ]
+  },
+  {
+    "question": "为什么要有多线程复制策略？",
+    "standard_answer": "单线程复制的整体性能弱于多线程复制，当主库更新压力较大时，备库无法及时追上主库的同步进度，会导致备库的seconds_behind_master值持续增大。实际应用中建议优先采用可靠性优先策略以减少主备延迟、提升系统可用性，同时应尽量将大事务拆分为小事务以优化同步效率。",
+    "tags": [
+      "数据库主备复制",
+      "多线程复制",
+      "MySQL",
+      "性能优化"
+    ]
+  },
+  {
+    "question": "MySQL 的并行策略有哪些？",
+    "standard_answer": "MySQL主要有以下两种并行策略：1. 按表分发策略：当两个事务更新不同的表时可以并行执行，能够保证不同工作线程不会更新同一行数据，但存在热点表问题，若所有更新事务都涉及同一个热点表，所有事务会被分配到同一个工作线程，退化为单线程执行，该策略对binlog格式无特殊要求。2. 按行分发策略：当两个事务未更新相同的行时，可以在备库并行执行，该模式要求binlog格式必须为row格式，相比按表分发策略，其在决定线程分发时需要消耗更多的计算资源。",
+    "tags": [
+      "MySQL",
+      "数据库并行执行",
+      "binlog"
+    ]
+  },
+  {
+    "question": "MySQL的一主一备和一主多从有什么区别？",
+    "standard_answer": "二者的核心区别体现在主备切换流程上：在一主一备的双M架构中，主备切换仅需将客户端流量切换到备库即可；而在一主多从架构中，主备切换除了需要将客户端流量切换到新主库外，还需要将所有现有从库重新接入新主库。",
+    "tags": [
+      "MySQL",
+      "数据库复制",
+      "高可用架构"
+    ]
+  },
+  {
+    "question": "主库出问题如何解决？",
+    "standard_answer": "当主库出现故障时，可通过主备切换恢复服务：传统基于位点的主备切换存在需要手动查找同步位点的问题；MySQL 5.6及以上版本引入GTID机制，可彻底解决该痛点，实现更便捷可靠的主备切换。",
+    "tags": [
+      "MySQL",
+      "主备切换",
+      "数据库运维"
+    ]
+  },
+  {
+    "question": "GTID到底是什么意思，又是如何解决找同步位点这个问题呢？",
+    "standard_answer": "1. GTID即全局事务ID，是事务提交时生成的唯一事务标识，格式为GTID=server_uuid:gno，由MySQL实例的服务器UUID和事务序列号gno两部分组成。2. 每个MySQL实例维护一个GTID集合，用于记录该实例执行过的所有事务。3. 在基于GTID的主备关系中，系统要求主库向备库发送完整的日志，若备库所需的日志已不存在，主库会拒绝发送；同时GTID机制可基于实例已执行的GTID集合自动定位同步位点，无需手动查找，从而解决了传统主备切换的同步位点查找问题。",
+    "tags": [
+      "MySQL",
+      "GTID",
+      "主备切换",
+      "数据库运维"
+    ]
+  },
+  {
+    "question": "MySQL 读写分离涉及到过期读问题的几种解决方案?",
+    "standard_answer": "常见解决方案包括：1. 强制走主库方案；2. Sleep等待方案；3. 主备延迟判断方案；4. 半同步复制（semi-sync）配合方案；5. 等待主库二进制日志位点方案；6. GTID（全局事务标识符）方案。在实际生产环境中，通常先在客户端对请求进行分类，区分可接受过期读的请求与不可接受过期读的请求，对于不可接受过期读的语句，采用等待GTID或等待主库位点的方案。",
+    "tags": [
+      "MySQL",
+      "读写分离",
+      "过期读",
+      "数据库高可用"
+    ]
+  },
+  {
+    "question": "MySQL的并发连接和并发查询有什么区别？",
+    "standard_answer": "1. 区分依据：通过执行`SHOW PROCESSLIST`的结果判断，显示的所有连接数为并发连接，其中标记为“当前正在执行”的语句对应的请求属于并发查询。2. 资源消耗差异：并发连接数量过多主要占用服务器内存资源；并发查询过高则会对CPU性能造成不利影响，由于服务器CPU核数有限，大量线程同时竞争会导致过高的上下文切换成本。3. 调优手段：可通过`innodb_thread_concurrency`参数限制InnoDB引擎的线程并发数，当线程数达到该参数设定值时，InnoDB会判定线程资源耗尽，阻止后续语句进入引擎执行。",
+    "tags": [
+      "MySQL",
+      "并发连接",
+      "并发查询",
+      "数据库性能优化",
+      "SHOW PROCESSLIST",
+      "innodb_thread_concurrency"
+    ]
+  },
+  {
+    "question": "短时间内提升MySQL性能的方法有哪些？",
+    "standard_answer": "主要有两种短期提升MySQL性能的方法：1. 清理闲置无效连接：终止占用连接但未实际工作的线程，或断开事务内空闲过久的连接，可通过`KILL CONNECTION + 连接ID`命令实现；2. 降低连接处理开销以解决慢查询问题：针对慢查询引发的性能问题，需修复三类常见原因：索引设计不合理、SQL语句编写不当、MySQL选错执行计划，可使用`FORCE INDEX`强制指定正确索引。",
+    "tags": [
+      "MySQL",
+      "数据库性能优化",
+      "SQL调优",
+      "数据库运维"
+    ]
+  },
+  {
+    "question": "为什么 MySQL 的自增主键 ID 不连续？",
+    "standard_answer": "主要原因包括唯一键冲突、事务回滚以及自增主键的批量申请。深层次原因是MySQL不会判断自增主键是否已存在，以此减少加锁的时间范围和粒度以保持更高性能，同时确保自增主键无法回退，最终导致自增主键不连续。",
+    "tags": [
+      "MySQL",
+      "自增主键",
+      "数据库内部机制"
+    ]
+  },
+  {
+    "question": "MySQL 自增主键如何保证唯一性？",
+    "standard_answer": "MySQL通过自增锁控制并发，每次将自增值加1来生成唯一的主键。",
+    "tags": [
+      "MySQL",
+      "自增主键",
+      "并发控制"
+    ]
+  },
+  {
+    "question": "InnoDB 为什么要用自增 ID 作为主键？",
+    "standard_answer": "InnoDB使用自增ID作为主键主要有以下核心优势：1. 插入方式为递增追加操作，仅需将新记录追加到当前索引节点的后续位置，无需挪动已有数据，不会触发B+树叶子节点分裂；2. 当当前索引页写满时会自动开辟新页，能够保持索引结构紧凑高效；3. 若使用带有业务逻辑的字段作为主键，无法保证有序插入，新记录会被插入到现有索引页的中间位置，引发频繁的页移动、分页操作，产生大量索引碎片，导致索引结构松散，提升写数据成本。",
+    "tags": [
+      "InnoDB",
+      "数据库主键",
+      "自增主键",
+      "B+树索引"
+    ]
+  },
+  {
+    "question": "如何最快的复制一张表？",
+    "standard_answer": "常见的高效复制MySQL表的方法如下：1. **mysqldump逻辑导出**：使用`mysqldump`命令将源表导出为INSERT语句集合，再在目标数据库执行这些语句以创建拷贝表。2. **CSV文件传输**：先通过`SELECT * FROM db1.t [WHERE 条件] INTO OUTFILE '/server_tmp/t.csv'`将查询结果导出到服务端本地CSV文件，再使用`LOAD DATA INFILE '/server_tmp/t.csv' INTO TABLE db2.t;`将文件导入目标表，该方案可避免为源表加读锁，更稳妥。3. **可传输表空间（MySQL 5.6及以上版本）**：通过导出+导入表空间的方式直接拷贝物理数据文件，对于大表来说比逻辑传输速度更快。",
+    "tags": [
+      "MySQL",
+      "数据库操作",
+      "表复制",
+      "数据迁移"
+    ]
+  },
+  {
+    "question": "请解释MySQL中GRANT和FLUSH PRIVILEGES语句的作用，以及FLUSH PRIVILEGES的适用场景。",
+    "standard_answer": "GRANT语句会同时修改MySQL的权限系统数据表（如mysql.user、mysql.db等）和用于权限判断的内存缓存数据，因此规范使用GRANT语句时无需额外执行FLUSH PRIVILEGES语句。FLUSH PRIVILEGES语句会根据权限系统数据表中的数据重新构建内存中的权限缓存，仅当权限数据存在不一致时才需要使用该语句。",
+    "tags": [
+      "MySQL",
+      "数据库权限管理",
+      "SQL语句"
+    ]
+  },
+  {
+    "question": "要不要使用分区表？",
+    "standard_answer": "1. 分区并非越细越好：单表或单分区的数据量达到一千万行且无特别大的索引时，对于当前硬件水平来说已经属于小表，无需过度分区。2. 无需提前预留过多分区，应按需创建：例如按月分区的场景，可在每年年底创建下一年度的12个新分区；同时需及时删除无数据的历史分区。",
+    "tags": [
+      "数据库分区",
+      "数据库性能优化",
+      "SQL优化"
+    ]
+  },
+  {
+    "question": "在SQL中使用LEFT JOIN时，左表始终为驱动表吗？",
+    "standard_answer": "No, the left table is not necessarily the driving table when using a LEFT JOIN.",
+    "tags": [
+      "SQL",
+      "LEFT JOIN",
+      "Query Optimization"
+    ]
+  },
+  {
+    "question": "使用LEFT JOIN以保留其正确语义时，应将被驱动表的过滤条件放在何处？",
+    "standard_answer": "为了保留LEFT JOIN的语义（即使右表没有匹配行，也会返回左表的所有行），被驱动表列上的任何等值或非等值过滤条件都必须写在JOIN的ON子句中，而不是WHERE子句中。",
+    "tags": [
+      "SQL",
+      "LEFT JOIN",
+      "Filter Conditions"
+    ]
+  },
+  {
+    "question": "标准GROUP BY SQL语句有哪些要求？",
+    "standard_answer": "标准GROUP BY语句要求在SELECT子句中包含聚合函数。示例为：SELECT a, count(*) FROM t GROUP BY a ORDER BY null;",
+    "tags": [
+      "SQL",
+      "GROUP BY",
+      "Aggregate Functions"
+    ]
+  },
+  {
+    "question": "MySQL 有哪些自增ID？各自场景是什么？",
+    "standard_answer": "MySQL中常见的自增ID及对应特点与使用场景如下：1. 表自增主键ID：通过AUTO_INCREMENT属性定义，达到上限后无法生成新的自增值，连续插入数据时会触发主键冲突错误，适用于常规业务表的主键自增场景。2. InnoDB row_id：InnoDB内部自动生成的行ID，达到上限后会归零重新递增，出现重复ID时后写入的数据会覆盖原有数据，仅在InnoDB表未显式指定主键且无唯一非空索引时自动使用。3. Xid：由MySQL Server层维护，用于关联InnoDB事务与Server层，仅要求同一binlog文件内无重复值，理论上存在极小重复概率可忽略，作为binlog事务的唯一标识使用。4. InnoDB max_trx_id：InnoDB内部维护的事务ID，MySQL重启后会保存当前的递增值，用于事务标识、多版本并发控制(MVCC)等内部场景。5. thread_id：MySQL连接线程的自增ID，采用insert_unique算法生成，逻辑完善且日常使用最广泛，用于标识数据库的连接会话场景。",
+    "tags": [
+      "MySQL",
+      "数据库内核",
+      "自增ID"
+    ]
+  },
+  {
+    "question": "Xid 在 MySQL 内部是怎么生成的呢？",
+    "standard_answer": "MySQL 内部维护了一个全局内存变量 global_query_id。每次执行语句（包括 SELECT 语句）时，会将该变量的值赋值给 Query_id，随后将 global_query_id 自增。如果当前语句是事务执行的第一条语句，MySQL 会同时将该 Query_id 赋值为该事务的 Xid。需要注意，global_query_id 是纯内存变量，重启数据库后会清零，因此同一数据库实例中不同事务的 Xid 可能重复。但 MySQL 重启后会生成新的 binlog 文件，这保证了单个 binlog 文件内的 Xid 是唯一的。",
+    "tags": [
+      "MySQL",
+      "Xid",
+      "数据库内部机制",
+      "binlog"
+    ]
+  },
+  {
+    "question": "MySQL实现锁机制的两个主要层级是什么？",
+    "standard_answer": "MySQL utilizes locks at both the server layer and the storage engine layer.",
+    "tags": [
+      "mysql",
+      "locking",
+      "database architecture"
+    ]
+  },
+  {
+    "question": "MySQL服务器层有哪些可用的锁类型，以及MDL锁的用途是什么？",
+    "standard_answer": "MySQL服务器层主要有两种锁类型：MDL（元数据锁）和表锁。MDL即元数据锁，用于保护表和数据库结构定义等数据库元数据。它解决了两个关键问题：事务隔离问题和数据复制问题。",
+    "tags": [
+      "mysql",
+      "server layer locks",
+      "mdl",
+      "metadata lock",
+      "table lock"
+    ]
+  },
+  {
+    "question": "InnoDB支持哪些表级锁，它们的核心用途分别是什么？",
+    "standard_answer": "InnoDB支持五种表级锁：1. IS（意向共享锁）：表示事务打算对表中的记录施加共享行锁；2. IX（意向排他锁）：表示事务打算对表中的记录施加排他行锁；3. S（共享读锁）：允许并发访问被锁定的记录进行读操作；4. X（排他写锁）：阻止其他事务读取或修改被锁定的记录；5. AUTO-INC锁：一种语句级锁，在插入未指定列值的AUTO_INCREMENT属性列的记录时，保证该列的值单调递增。基础的SELECT、INSERT、DELETE和UPDATE语句不会获取表级锁，而IS/IX锁用于在获取表级锁之前快速检查表上是否存在行锁。",
+    "tags": [
+      "mysql",
+      "innodb",
+      "table level locks",
+      "is",
+      "ix",
+      "s",
+      "x",
+      "auto-inc lock"
+    ]
+  },
+  {
+    "question": "InnoDB实现了哪些行级锁，每种锁类型分别实现了什么功能？",
+    "standard_answer": "InnoDB支持四种行级锁：1. 记录锁（Record Lock）：锁定单个索引记录；2. 间隙锁（Gap Lock）：锁定索引记录之间的间隙，以防止幻读——幻读指事务在两次相同查询之间观察到新插入的记录；3. 临键锁（Next-Key Lock）：将记录锁与间隙锁结合，锁定特定记录及其前方的间隙，以阻止插入操作并在InnoDB默认的可重复读隔离级别下消除幻读；4. 插入意向锁（Insert Intention Lock）：一种用于插入操作的意向锁，允许多个事务在同一索引间隙的不同位置执行插入操作而无需互相等待。",
+    "tags": [
+      "mysql",
+      "innodb",
+      "row level locks",
+      "record lock",
+      "gap lock",
+      "next key lock",
+      "insert intention lock",
+      "phantom read"
+    ]
+  },
+  {
+    "question": "InnoDB如何决定使用行级锁还是表级锁？",
+    "standard_answer": "InnoDB在执行全表扫描操作时会使用表级锁，因为行级锁对于全表数据操作来说效率低下且不实用。",
+    "tags": [
+      "mysql",
+      "innodb",
+      "lock selection",
+      "full table scan"
+    ]
+  },
+  {
+    "question": "什么是幻读？",
+    "standard_answer": "幻读是指在同一个事务中，前后两次查询同一范围的数据时，第二次查询获取到了第一次查询未返回的新插入行数据。当事务隔离级别为可重复读且执行当前读操作时易出现幻读。幻读会破坏行锁的语义，同时破坏数据一致性。可通过添加间隙锁锁住行与行之间的间隙、阻塞新插入操作来解决幻读，但该方案会降低并发度，还可能引发死锁问题。",
+    "tags": [
+      "数据库",
+      "事务隔离",
+      "幻读",
+      "间隙锁",
+      "当前读"
+    ]
+  },
+  {
+    "question": "为什么 MySQL 会抖一下？",
+    "standard_answer": "脏页会被后台线程自动 flush，也会由于数据页淘汰而触发 flush，而刷脏页的过程由于会占用资源，可能会让你的更新和查询语句的响应时间长一些。",
+    "tags": [
+      "MySQL",
+      "脏页刷新",
+      "数据库卡顿",
+      "后台线程"
+    ]
+  },
+  {
+    "question": "为什么删除表中的数据后，对应的表文件大小没有变化？",
+    "standard_answer": "InnoDB存储引擎在删除数据时，仅会将对应的数据页标记为可复用，并不会直接释放磁盘空间或缩小表文件。即使执行DELETE命令删除全表数据，所有数据页都会被标记为可复用，但磁盘上的表文件实际大小不会发生变化。经过大量增删改操作的表可能存在数据空洞，这些空洞会占用磁盘空间，若要去除空洞并收缩表空间，可以通过重建表的方式实现，例如执行ALTER TABLE 表名 ENGINE=InnoDB命令。",
+    "tags": [
+      "InnoDB",
+      "MySQL",
+      "数据库存储",
+      "表空间管理",
+      "数据删除",
+      "表重建"
+    ]
+  },
+  {
+    "question": "请解释MySQL InnoDB存储引擎中COUNT(*)的实现细节，并比较不同COUNT表达式（COUNT(主键id)、COUNT(1)、COUNT(field)、COUNT(*)）之间的性能差异",
+    "standard_answer": "1. InnoDB中各COUNT变体的实现与性能：\n- **COUNT(主键id)**：InnoDB会遍历全表，提取每一行的主键id值并传递给服务器层。服务器层确认id非空后累加行数。这涉及解析数据行并复制字段值，会增加开销。\n- **COUNT(1)**：InnoDB会遍历全表，但不提取任何字段值，而是为每一行向服务器层传递固定值1。服务器层通过累加这些1来得到行数，相比COUNT(主键id)开销更低，因为无需复制字段值。\n- **COUNT(field)**：\n  - 如果该字段被定义为NOT NULL：读取每一行的字段值，验证其非空后累加计数。\n  - 如果该字段允许NULL值：读取每一行的字段值，检查其非空后再累加计数，因为COUNT()会排除NULL值。\n- **COUNT(*)**：一种经过特殊优化的场景。它不会提取所有表字段，而是直接统计行数（因为NULL值不可能存在），开销最低。\n2. 性能排序：COUNT(field) < COUNT(主键id) < COUNT(1) ≈ COUNT(*)。推荐使用COUNT(*)以获得最优性能。",
+    "tags": [
+      "MySQL",
+      "InnoDB Storage Engine",
+      "SQL Performance Optimization",
+      "Aggregate Functions"
+    ]
+  },
+  {
+    "question": "MySQL的ORDER BY排序的内部工作原理是什么？",
+    "standard_answer": "MySQL的ORDER BY排序遵循以下内部原理：1. 每个线程都会被分配一个专用的排序缓冲区（由sort_buffer_size配置）用于排序操作。2. 当待排序的数据量小于排序缓冲区大小时，将在内存中完成排序。常见的内存排序模式有两种：- 全字段排序：通过从索引树中获取的主键ID提取所需的全部数据字段，将数据加载到排序缓冲区中，随后执行快速排序（quicksort）。- 行ID排序：调整存储在排序缓冲区中的行数据长度，以最大化缓冲区可容纳的行数。3. 如果数据量过大无法完全放入内存，则会使用磁盘临时文件进行辅助排序，即外部排序（external sorting）。4. 对于外部排序，MySQL会将数据拆分为多个独立的磁盘临时文件，对这些文件执行归并排序（merge sorting），随后将它们合并为一个最终的已排序文件。",
+    "tags": [
+      "MySQL",
+      "ORDER BY",
+      "Database Internals",
+      "Sorting",
+      "Sort Buffer"
+    ]
+  },
+  {
+    "question": "如何高效地在MySQL中随机获取多条记录？",
+    "standard_answer": "常规的`SELECT * FROM t ORDER BY RAND() LIMIT N`方法会对全表生成随机值并排序，大表下性能开销极大。高效的基于偏移量的随机查询方案如下：1. 先查询表总记录数并存入会话变量：`SELECT COUNT(*) INTO @C FROM t;`；2. 生成对应数量的随机偏移量（取值范围为0到总记录数减1），例如获取3条数据时执行：`SET @Y1 = FLOOR(@C * RAND()); SET @Y2 = FLOOR(@C * RAND()); SET @Y3 = FLOOR(@C * RAND());`；3. 计算三个偏移量的最大值`Ymax`与最小值`Ymin`，得到连续的偏移区间；4. 查询该区间内的记录ID，注意需要补充+1以覆盖Ymax位置的行：`SELECT id FROM t LIMIT Ymin, (Ymax - Ymin + 1);`；5. 可通过获取到的ID查询完整的行数据：`SELECT * FROM t WHERE id IN (id1, id2, id3);`。该方案仅需一次全表计数和一次区间查询，避免了全表排序，大幅提升大表下的随机查询性能。",
+    "tags": [
+      "MySQL",
+      "SQL性能优化",
+      "随机数据查询"
+    ]
+  }
+]

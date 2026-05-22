@@ -1,0 +1,267 @@
+[
+  {
+    "id": "PHP-T-029",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "laravel",
+      "laravel_thinkphp",
+      "lifecycle",
+      "php",
+      "technical"
+    ],
+    "question": "Laravel 的一次典型请求生命周期大致会经过哪些关键环节？",
+    "key_points": [
+      "入口文件",
+      "内核与中间件",
+      "控制器分发"
+    ],
+    "answer": "先讲结论：通常会从 `public/index.php` 进入，创建应用实例、注册服务提供者、经过 HTTP Kernel 和中间件，再路由分发到控制器或闭包处理，最后返回响应。\n\n在工程里，理解这条链路有助于定位请求初始化、配置加载、鉴权、异常处理和响应包装分别发生在哪一层。\n\n容易踩坑的是 如果只会用控制器写接口，却讲不清请求在框架里是怎么流转的，排障时很容易卡住。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "服务提供者在这条链路里扮演什么角色？",
+      "全局中间件和路由中间件有什么区别？"
+    ],
+    "related_knowledge": [
+      "请求生命周期",
+      "HTTP Kernel",
+      "中间件"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-029.md",
+    "embedding_text": "Laravel 的一次典型请求生命周期大致会经过哪些关键环节？\n\n入口文件\n内核与中间件\n控制器分发\n\n先讲结论：通常会从 `public/index.php` 进入，创建应用实例、注册服务提供者、经过 HTTP Kernel 和中间件，再路由分发到控制器或闭包处理，最后返回响应。\n\n在工程里，理解这条链路有助于定位请求初始化、配置加载、鉴权、异常处理和响应包装分别发生在哪一层。\n\n容易踩坑的是 如果只会用控制器写接口，却讲不清请求在框架里是怎么流转的，排障时很容易卡住。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n服务提供者在这条链路里扮演什么角色？\n全局中间件和路由中间件有什么区别？"
+  },
+  {
+    "id": "PHP-T-030",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "laravel_thinkphp",
+      "orm",
+      "php",
+      "query_builder",
+      "technical"
+    ],
+    "question": "Eloquent ORM 和 Query Builder 分别适合什么场景？",
+    "key_points": [
+      "ORM 与 SQL 抽象",
+      "开发效率",
+      "性能权衡"
+    ],
+    "answer": "先讲结论：Eloquent 更强调模型关系和面向对象表达，适合常规业务开发；Query Builder 更贴近 SQL 组合，适合复杂查询和对语句控制要求更高的场景。\n\n在工程里，在中后台常规 CRUD 中，ORM 能提升开发效率；但遇到复杂联表、统计查询、大批量更新时，通常要回到 Builder 或原生 SQL。\n\n容易踩坑的是 误区是把 ORM 当成万能方案，结果遇到 N+1、复杂 SQL 和性能问题时没有切换意识。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "什么时候应该放弃 ORM 回到原生 SQL？",
+      "为什么 ORM 容易带来 N+1 问题？"
+    ],
+    "related_knowledge": [
+      "Eloquent",
+      "Query Builder",
+      "N+1"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-030.md",
+    "embedding_text": "Eloquent ORM 和 Query Builder 分别适合什么场景？\n\nORM 与 SQL 抽象\n开发效率\n性能权衡\n\n先讲结论：Eloquent 更强调模型关系和面向对象表达，适合常规业务开发；Query Builder 更贴近 SQL 组合，适合复杂查询和对语句控制要求更高的场景。\n\n在工程里，在中后台常规 CRUD 中，ORM 能提升开发效率；但遇到复杂联表、统计查询、大批量更新时，通常要回到 Builder 或原生 SQL。\n\n容易踩坑的是 误区是把 ORM 当成万能方案，结果遇到 N+1、复杂 SQL 和性能问题时没有切换意识。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n什么时候应该放弃 ORM 回到原生 SQL？\n为什么 ORM 容易带来 N+1 问题？"
+  },
+  {
+    "id": "PHP-T-031",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "laravel_thinkphp",
+      "middleware",
+      "php",
+      "route",
+      "technical"
+    ],
+    "question": "在 Laravel 项目里，路由、中间件、控制器各自的职责应该怎么划分？",
+    "key_points": [
+      "分层职责",
+      "请求预处理",
+      "业务边界"
+    ],
+    "answer": "先讲结论：路由负责把 URL 映射到处理入口，中间件负责通用拦截与预处理，控制器负责组织请求参数和调用业务服务。\n\n在工程里，这种分层能让鉴权、限流、日志、跨域、参数清洗等横切逻辑不必散落在每个控制器里。\n\n容易踩坑的是 常见问题是控制器越来越胖，把校验、事务、第三方调用和规则判断都塞进去，导致后续难测也难复用。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "什么逻辑适合放中间件，什么逻辑不适合？",
+      "胖控制器通常该怎么拆？"
+    ],
+    "related_knowledge": [
+      "中间件",
+      "控制器瘦身",
+      "服务层"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-031.md",
+    "embedding_text": "在 Laravel 项目里，路由、中间件、控制器各自的职责应该怎么划分？\n\n分层职责\n请求预处理\n业务边界\n\n先讲结论：路由负责把 URL 映射到处理入口，中间件负责通用拦截与预处理，控制器负责组织请求参数和调用业务服务。\n\n在工程里，这种分层能让鉴权、限流、日志、跨域、参数清洗等横切逻辑不必散落在每个控制器里。\n\n容易踩坑的是 常见问题是控制器越来越胖，把校验、事务、第三方调用和规则判断都塞进去，导致后续难测也难复用。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n什么逻辑适合放中间件，什么逻辑不适合？\n胖控制器通常该怎么拆？"
+  },
+  {
+    "id": "PHP-T-032",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "container",
+      "di",
+      "laravel_thinkphp",
+      "php",
+      "technical"
+    ],
+    "question": "Laravel 的服务容器为什么对项目可维护性很重要？",
+    "key_points": [
+      "容器解析",
+      "依赖注入",
+      "解耦"
+    ],
+    "answer": "先讲结论：服务容器把对象创建和依赖解析集中起来管理，让业务类更多依赖抽象而不是手工 new 具体实现。\n\n在工程里，这样做的好处是模块边界更清晰，替换实现、单元测试和统一配置都更方便。\n\n容易踩坑的是 如果团队虽然用了 Laravel，但业务代码里仍然大量静态 Facade、全局状态和直接实例化，容器的价值就发挥不出来。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "容器绑定单例和普通绑定有什么差别？",
+      "构造注入为什么比在方法里临时 new 更推荐？"
+    ],
+    "related_knowledge": [
+      "Service Container",
+      "依赖注入",
+      "绑定生命周期"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-032.md",
+    "embedding_text": "Laravel 的服务容器为什么对项目可维护性很重要？\n\n容器解析\n依赖注入\n解耦\n\n先讲结论：服务容器把对象创建和依赖解析集中起来管理，让业务类更多依赖抽象而不是手工 new 具体实现。\n\n在工程里，这样做的好处是模块边界更清晰，替换实现、单元测试和统一配置都更方便。\n\n容易踩坑的是 如果团队虽然用了 Laravel，但业务代码里仍然大量静态 Facade、全局状态和直接实例化，容器的价值就发挥不出来。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n容器绑定单例和普通绑定有什么差别？\n构造注入为什么比在方法里临时 new 更推荐？"
+  },
+  {
+    "id": "PHP-T-033",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "config",
+      "env",
+      "laravel_thinkphp",
+      "php",
+      "technical"
+    ],
+    "question": "Laravel 中配置、`.env`、配置缓存分别是什么关系？",
+    "key_points": [
+      "配置来源",
+      "启动时加载",
+      "配置缓存"
+    ],
+    "answer": "先讲结论：`.env` 主要提供环境变量来源，配置文件负责把这些变量组织成业务可用配置，配置缓存则把最终结果预编译成更快的读取形式。\n\n在工程里，线上环境通常会开启配置缓存，以减少每次请求都重新解析配置的成本。\n\n容易踩坑的是 要注意不要在业务代码里到处直接读 `.env`，否则开启配置缓存后很容易出现行为不一致。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "为什么框架通常建议通过 `config()` 读取配置？",
+      "配置缓存失效时常见表现是什么？"
+    ],
+    "related_knowledge": [
+      ".env",
+      "config cache",
+      "配置读取"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-033.md",
+    "embedding_text": "Laravel 中配置、`.env`、配置缓存分别是什么关系？\n\n配置来源\n启动时加载\n配置缓存\n\n先讲结论：`.env` 主要提供环境变量来源，配置文件负责把这些变量组织成业务可用配置，配置缓存则把最终结果预编译成更快的读取形式。\n\n在工程里，线上环境通常会开启配置缓存，以减少每次请求都重新解析配置的成本。\n\n容易踩坑的是 要注意不要在业务代码里到处直接读 `.env`，否则开启配置缓存后很容易出现行为不一致。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n为什么框架通常建议通过 `config()` 读取配置？\n配置缓存失效时常见表现是什么？"
+  },
+  {
+    "id": "PHP-T-034",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "facade",
+      "laravel_thinkphp",
+      "php",
+      "technical",
+      "thinkphp"
+    ],
+    "question": "ThinkPHP 里的中间件、Facade 和依赖注入各自适合做什么？",
+    "key_points": [
+      "ThinkPHP 常见能力",
+      "调用方式差异",
+      "解耦设计"
+    ],
+    "answer": "先讲结论：中间件适合处理请求前后的统一逻辑，Facade 提供简化调用入口，依赖注入更适合表达真实依赖关系和提升可测试性。\n\n在工程里，在 ThinkPHP 项目里，Facade 写起来快，但业务复杂后更推荐通过依赖注入保持边界清晰。\n\n容易踩坑的是 如果项目大量依赖静态门面而缺少显式依赖，后面排障和单元测试都会比较吃力。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "Facade 为什么写起来方便却可能影响测试？",
+      "中间件和控制器前置逻辑该怎么分？"
+    ],
+    "related_knowledge": [
+      "ThinkPHP",
+      "Facade",
+      "依赖注入"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-034.md",
+    "embedding_text": "ThinkPHP 里的中间件、Facade 和依赖注入各自适合做什么？\n\nThinkPHP 常见能力\n调用方式差异\n解耦设计\n\n先讲结论：中间件适合处理请求前后的统一逻辑，Facade 提供简化调用入口，依赖注入更适合表达真实依赖关系和提升可测试性。\n\n在工程里，在 ThinkPHP 项目里，Facade 写起来快，但业务复杂后更推荐通过依赖注入保持边界清晰。\n\n容易踩坑的是 如果项目大量依赖静态门面而缺少显式依赖，后面排障和单元测试都会比较吃力。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\nFacade 为什么写起来方便却可能影响测试？\n中间件和控制器前置逻辑该怎么分？"
+  },
+  {
+    "id": "PHP-T-035",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "event_listener",
+      "laravel_thinkphp",
+      "php",
+      "queue",
+      "technical"
+    ],
+    "question": "Laravel 里的队列、事件、监听器应该怎样划清边界，避免系统越来越绕？",
+    "key_points": [
+      "异步解耦",
+      "事件驱动边界",
+      "可观测性"
+    ],
+    "answer": "先讲结论：事件更适合表达“某件事已经发生”，监听器负责任务响应，队列则解决异步执行和削峰问题。三者结合得好能解耦，但滥用会让调用链越来越隐蔽。\n\n在工程里，设计时要先区分核心主链路和可延后处理的副作用，例如下单成功后发短信、写审计日志、推送消息可以异步，但扣库存、写订单主数据通常不能轻易异步化。\n\n容易踩坑的是 如果一个动作触发了层层事件和队列却没有清晰链路追踪，出问题时会非常难查。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "哪些业务不适合只靠事件异步处理？",
+      "如何给事件和队列建立可观测性？"
+    ],
+    "related_knowledge": [
+      "队列",
+      "事件驱动",
+      "异步边界"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-035.md",
+    "embedding_text": "Laravel 里的队列、事件、监听器应该怎样划清边界，避免系统越来越绕？\n\n异步解耦\n事件驱动边界\n可观测性\n\n先讲结论：事件更适合表达“某件事已经发生”，监听器负责任务响应，队列则解决异步执行和削峰问题。三者结合得好能解耦，但滥用会让调用链越来越隐蔽。\n\n在工程里，设计时要先区分核心主链路和可延后处理的副作用，例如下单成功后发短信、写审计日志、推送消息可以异步，但扣库存、写订单主数据通常不能轻易异步化。\n\n容易踩坑的是 如果一个动作触发了层层事件和队列却没有清晰链路追踪，出问题时会非常难查。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n哪些业务不适合只靠事件异步处理？\n如何给事件和队列建立可观测性？"
+  },
+  {
+    "id": "PHP-T-036",
+    "role": "php",
+    "type": "technical",
+    "topic": "laravel_thinkphp",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "framework_perf",
+      "laravel_thinkphp",
+      "optimization",
+      "php",
+      "technical"
+    ],
+    "question": "高流量下，Laravel 或 ThinkPHP 项目通常会从哪些方向做性能优化？",
+    "key_points": [
+      "应用层优化",
+      "框架层优化",
+      "全链路思维"
+    ],
+    "answer": "先讲结论：优化方向通常包括路由和配置缓存、OPcache、数据库索引、缓存层、队列化、减少 N+1、精简中间件、优化序列化以及 PHP-FPM 或 Worker 参数调优。\n\n在工程里，真正有效的优化不是先猜框架慢，而是先找热点：是 SQL、模板渲染、网络调用、Redis 访问还是应用层重复计算。\n\n容易踩坑的是 很多项目最后发现，所谓“框架性能问题”本质上还是业务代码和架构设计问题。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "为什么性能优化前要先做 profiling 或埋点？",
+      "中间件过多会带来什么成本？"
+    ],
+    "related_knowledge": [
+      "性能分析",
+      "配置缓存",
+      "N+1",
+      "PHP-FPM"
+    ],
+    "original_md_path": "question_bank/php/01_technical/laravel_thinkphp/PHP-T-036.md",
+    "embedding_text": "高流量下，Laravel 或 ThinkPHP 项目通常会从哪些方向做性能优化？\n\n应用层优化\n框架层优化\n全链路思维\n\n先讲结论：优化方向通常包括路由和配置缓存、OPcache、数据库索引、缓存层、队列化、减少 N+1、精简中间件、优化序列化以及 PHP-FPM 或 Worker 参数调优。\n\n在工程里，真正有效的优化不是先猜框架慢，而是先找热点：是 SQL、模板渲染、网络调用、Redis 访问还是应用层重复计算。\n\n容易踩坑的是 很多项目最后发现，所谓“框架性能问题”本质上还是业务代码和架构设计问题。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n为什么性能优化前要先做 profiling 或埋点？\n中间件过多会带来什么成本？"
+  }
+]

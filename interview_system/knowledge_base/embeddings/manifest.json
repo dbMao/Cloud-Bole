@@ -1,0 +1,448 @@
+{
+  "processed_roles": [
+    "java",
+    "cpp",
+    "php"
+  ],
+  "total_input_files": 54,
+  "total_output_files": 54,
+  "total_records": 366,
+  "success_count": 366,
+  "failed_count": 0,
+  "generated_at": "2026-04-04T10:42:47Z",
+  "output_root": "interview_system/knowledge_base/embeddings",
+  "files": [
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "algorithm",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/algorithm_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/algorithm_embeddings.jsonl",
+      "record_count": 4
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "collections",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/collections_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/collections_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "concurrency",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/concurrency_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/concurrency_embeddings.jsonl",
+      "record_count": 12
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "java_basic",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/java_basic_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/java_basic_embeddings.jsonl",
+      "record_count": 12
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "jvm",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/jvm_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/jvm_embeddings.jsonl",
+      "record_count": 12
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "mq",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/mq_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/mq_embeddings.jsonl",
+      "record_count": 4
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "mysql",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/mysql_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/mysql_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "network",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/network_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/network_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "redis",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/redis_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/redis_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "technical",
+      "topic": "spring",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/technical/spring_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/technical/spring_embeddings.jsonl",
+      "record_count": 10
+    },
+    {
+      "role": "java",
+      "type": "scenario",
+      "topic": "cache_consistency",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/scenario/cache_consistency_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/scenario/cache_consistency_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "scenario",
+      "topic": "distributed_system",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/scenario/distributed_system_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/scenario/distributed_system_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "scenario",
+      "topic": "fault_troubleshooting",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/scenario/fault_troubleshooting_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/scenario/fault_troubleshooting_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "scenario",
+      "topic": "high_concurrency",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/scenario/high_concurrency_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/scenario/high_concurrency_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "scenario",
+      "topic": "slow_query",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/scenario/slow_query_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/scenario/slow_query_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "scenario",
+      "topic": "system_design",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/scenario/system_design_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/scenario/system_design_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "java",
+      "type": "behavioral",
+      "topic": "growth",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/behavioral/growth_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/behavioral/growth_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "java",
+      "type": "behavioral",
+      "topic": "role_cognition",
+      "input_file": "interview_system/knowledge_base/cleaned_json/java/behavioral/role_cognition_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/java/behavioral/role_cognition_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "algorithm",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/algorithm_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/algorithm_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "concurrency",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/concurrency_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/concurrency_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "cpp_basic",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/cpp_basic_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/cpp_basic_embeddings.jsonl",
+      "record_count": 12
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "design_patterns",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/design_patterns_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/design_patterns_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "linux_system",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/linux_system_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/linux_system_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "memory_management",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/memory_management_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/memory_management_embeddings.jsonl",
+      "record_count": 10
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "network",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/network_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/network_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "oop",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/oop_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/oop_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "stl",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/stl_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/stl_embeddings.jsonl",
+      "record_count": 10
+    },
+    {
+      "role": "cpp",
+      "type": "technical",
+      "topic": "template",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/technical/template_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/technical/template_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "cpp",
+      "type": "scenario",
+      "topic": "fault_troubleshooting",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/scenario/fault_troubleshooting_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/scenario/fault_troubleshooting_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "cpp",
+      "type": "scenario",
+      "topic": "memory_bug",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/scenario/memory_bug_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/scenario/memory_bug_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "cpp",
+      "type": "scenario",
+      "topic": "multithread_debug",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/scenario/multithread_debug_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/scenario/multithread_debug_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "cpp",
+      "type": "scenario",
+      "topic": "network_service",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/scenario/network_service_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/scenario/network_service_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "cpp",
+      "type": "scenario",
+      "topic": "performance_optimization",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/scenario/performance_optimization_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/scenario/performance_optimization_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "cpp",
+      "type": "scenario",
+      "topic": "system_design",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/scenario/system_design_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/scenario/system_design_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "cpp",
+      "type": "behavioral",
+      "topic": "growth",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/behavioral/growth_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/behavioral/growth_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "cpp",
+      "type": "behavioral",
+      "topic": "role_cognition",
+      "input_file": "interview_system/knowledge_base/cleaned_json/cpp/behavioral/role_cognition_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/cpp/behavioral/role_cognition_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "algorithm",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/algorithm_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/algorithm_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "composer_framework",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/composer_framework_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/composer_framework_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "laravel_thinkphp",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/laravel_thinkphp_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/laravel_thinkphp_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "mysql",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/mysql_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/mysql_embeddings.jsonl",
+      "record_count": 10
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "network",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/network_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/network_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "oop",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/oop_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/oop_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "performance",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/performance_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/performance_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "php_basic",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/php_basic_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/php_basic_embeddings.jsonl",
+      "record_count": 12
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "redis",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/redis_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/redis_embeddings.jsonl",
+      "record_count": 8
+    },
+    {
+      "role": "php",
+      "type": "technical",
+      "topic": "security",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/technical/security_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/technical/security_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "php",
+      "type": "scenario",
+      "topic": "cache_consistency",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/scenario/cache_consistency_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/scenario/cache_consistency_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "php",
+      "type": "scenario",
+      "topic": "fault_troubleshooting",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/scenario/fault_troubleshooting_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/scenario/fault_troubleshooting_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "php",
+      "type": "scenario",
+      "topic": "high_concurrency",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/scenario/high_concurrency_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/scenario/high_concurrency_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "php",
+      "type": "scenario",
+      "topic": "session_auth",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/scenario/session_auth_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/scenario/session_auth_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "php",
+      "type": "scenario",
+      "topic": "slow_query",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/scenario/slow_query_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/scenario/slow_query_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "php",
+      "type": "scenario",
+      "topic": "system_design",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/scenario/system_design_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/scenario/system_design_embeddings.jsonl",
+      "record_count": 5
+    },
+    {
+      "role": "php",
+      "type": "behavioral",
+      "topic": "growth",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/behavioral/growth_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/behavioral/growth_embeddings.jsonl",
+      "record_count": 6
+    },
+    {
+      "role": "php",
+      "type": "behavioral",
+      "topic": "role_cognition",
+      "input_file": "interview_system/knowledge_base/cleaned_json/php/behavioral/role_cognition_cleaned.json",
+      "output_file": "interview_system/knowledge_base/embeddings/php/behavioral/role_cognition_embeddings.jsonl",
+      "record_count": 6
+    }
+  ]
+}

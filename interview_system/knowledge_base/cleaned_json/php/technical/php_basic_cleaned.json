@@ -1,0 +1,399 @@
+[
+  {
+    "id": "PHP-T-001",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "comparison",
+      "php",
+      "php_basic",
+      "technical",
+      "type_juggling"
+    ],
+    "question": "PHP 中 `==` 和 `===` 的区别是什么？",
+    "key_points": [
+      "弱类型比较",
+      "严格比较",
+      "隐式类型转换"
+    ],
+    "answer": "先讲结论：`==` 会做类型转换后再比较，`===` 要求类型和值都相同。\n\n在工程里，在接口参数、权限判断和登录状态判断里，优先使用 `===`，这样可以避免字符串、数字、布尔值混比带来的歧义。\n\n容易踩坑的是 把 `0`、`\"0\"`、`false`、`null` 混在一起比较，容易出现逻辑漏洞。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "为什么 `empty(\"0\")` 会让人踩坑？",
+      "什么时候 `==` 还有使用价值？"
+    ],
+    "related_knowledge": [
+      "类型转换",
+      "empty/isset",
+      "布尔上下文"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-001.md",
+    "embedding_text": "PHP 中 `==` 和 `===` 的区别是什么？\n\n弱类型比较\n严格比较\n隐式类型转换\n\n先讲结论：`==` 会做类型转换后再比较，`===` 要求类型和值都相同。\n\n在工程里，在接口参数、权限判断和登录状态判断里，优先使用 `===`，这样可以避免字符串、数字、布尔值混比带来的歧义。\n\n容易踩坑的是 把 `0`、`\"0\"`、`false`、`null` 混在一起比较，容易出现逻辑漏洞。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n为什么 `empty(\"0\")` 会让人踩坑？\n什么时候 `==` 还有使用价值？"
+  },
+  {
+    "id": "PHP-T-002",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "include",
+      "php",
+      "php_basic",
+      "require",
+      "technical"
+    ],
+    "question": "`include`、`require`、`include_once`、`require_once` 的区别是什么？",
+    "key_points": [
+      "加载失败行为",
+      "重复加载控制",
+      "工程化组织方式"
+    ],
+    "answer": "先讲结论：`include` 失败通常是 warning，`require` 失败会导致致命错误；`*_once` 会避免同一文件被重复加载。\n\n在工程里，在配置文件、核心引导文件、类定义文件这类必须成功加载的地方，更常用 `require` 或自动加载；可选模板片段才适合 `include`。\n\n容易踩坑的是 滥用 `*_once` 掩盖项目结构问题，或者靠手工 include 管理依赖，会让维护成本越来越高。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "现代 PHP 项目为什么更偏向 Composer 自动加载？",
+      "重复加载一个类文件会出现什么问题？"
+    ],
+    "related_knowledge": [
+      "自动加载",
+      "致命错误",
+      "入口文件"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-002.md",
+    "embedding_text": "`include`、`require`、`include_once`、`require_once` 的区别是什么？\n\n加载失败行为\n重复加载控制\n工程化组织方式\n\n先讲结论：`include` 失败通常是 warning，`require` 失败会导致致命错误；`*_once` 会避免同一文件被重复加载。\n\n在工程里，在配置文件、核心引导文件、类定义文件这类必须成功加载的地方，更常用 `require` 或自动加载；可选模板片段才适合 `include`。\n\n容易踩坑的是 滥用 `*_once` 掩盖项目结构问题，或者靠手工 include 管理依赖，会让维护成本越来越高。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n现代 PHP 项目为什么更偏向 Composer 自动加载？\n重复加载一个类文件会出现什么问题？"
+  },
+  {
+    "id": "PHP-T-003",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "array",
+      "hashmap",
+      "php",
+      "php_basic",
+      "technical"
+    ],
+    "question": "PHP 的数组为什么既能当列表又能当字典？",
+    "key_points": [
+      "数组底层特征",
+      "顺序与键值访问",
+      "使用场景判断"
+    ],
+    "answer": "先讲结论：PHP 数组本质上是有序哈希表，既支持整数索引，也支持字符串键，所以既能表现为列表，也能表现为字典。\n\n在工程里，这让业务开发很灵活，比如接口返回、配置结构、表单数据组装都可以直接用数组表示。\n\n容易踩坑的是 但数组并不总是最省内存的数据结构，大量元素或长驻内存场景如果无脑用数组，容易带来额外的内存和性能开销。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "关联数组和对象各自适合什么场景？",
+      "为什么 PHP 数组在大数据量下会比较重？"
+    ],
+    "related_knowledge": [
+      "有序哈希表",
+      "关联数组",
+      "内存开销"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-003.md",
+    "embedding_text": "PHP 的数组为什么既能当列表又能当字典？\n\n数组底层特征\n顺序与键值访问\n使用场景判断\n\n先讲结论：PHP 数组本质上是有序哈希表，既支持整数索引，也支持字符串键，所以既能表现为列表，也能表现为字典。\n\n在工程里，这让业务开发很灵活，比如接口返回、配置结构、表单数据组装都可以直接用数组表示。\n\n容易踩坑的是 但数组并不总是最省内存的数据结构，大量元素或长驻内存场景如果无脑用数组，容易带来额外的内存和性能开销。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n关联数组和对象各自适合什么场景？\n为什么 PHP 数组在大数据量下会比较重？"
+  },
+  {
+    "id": "PHP-T-004",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cookie",
+      "php",
+      "php_basic",
+      "session",
+      "technical"
+    ],
+    "question": "Cookie 和 Session 的区别是什么？",
+    "key_points": [
+      "客户端与服务端状态",
+      "身份保持机制",
+      "安全边界"
+    ],
+    "answer": "先讲结论：Cookie 主要保存在客户端，Session 主要保存在服务端，客户端通常只持有一个会话标识。\n\n在工程里，在登录态保持里，常见做法是浏览器带上 Cookie 中的 Session ID，服务端再根据这个 ID 找到对应会话数据。\n\n容易踩坑的是 如果只理解成“一个前端存、一个后端存”还不够，还要讲到过期时间、跨节点共享、劫持风险和安全属性。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "为什么分布式系统里 Session 往往要做共享？",
+      "Cookie 应该设置哪些安全属性？"
+    ],
+    "related_knowledge": [
+      "Session ID",
+      "SameSite",
+      "分布式会话"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-004.md",
+    "embedding_text": "Cookie 和 Session 的区别是什么？\n\n客户端与服务端状态\n身份保持机制\n安全边界\n\n先讲结论：Cookie 主要保存在客户端，Session 主要保存在服务端，客户端通常只持有一个会话标识。\n\n在工程里，在登录态保持里，常见做法是浏览器带上 Cookie 中的 Session ID，服务端再根据这个 ID 找到对应会话数据。\n\n容易踩坑的是 如果只理解成“一个前端存、一个后端存”还不够，还要讲到过期时间、跨节点共享、劫持风险和安全属性。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n为什么分布式系统里 Session 往往要做共享？\nCookie 应该设置哪些安全属性？"
+  },
+  {
+    "id": "PHP-T-005",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cow",
+      "php",
+      "php_basic",
+      "reference",
+      "technical"
+    ],
+    "question": "PHP 的引用传递和写时复制机制是怎样的？",
+    "key_points": [
+      "值语义与引用语义",
+      "写时复制",
+      "性能理解"
+    ],
+    "answer": "先讲结论：PHP 普通变量赋值大多采用写时复制，也就是多个变量先共享同一份底层 zval，只有真正写入时才分离；引用则是多个变量直接绑定到同一语义实体。\n\n在工程里，这也是为什么很多看起来“复制了一份数组”的代码，在没有修改之前不一定真的发生了完整内存拷贝。\n\n容易踩坑的是 常见误区是把引用当成性能优化手段到处使用，结果让变量关系变得难以理解，反而增加维护风险。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "数组传参什么时候会真的触发拷贝？",
+      "引用在 foreach 里为什么容易出 bug？"
+    ],
+    "related_knowledge": [
+      "zval",
+      "copy on write",
+      "foreach 引用"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-005.md",
+    "embedding_text": "PHP 的引用传递和写时复制机制是怎样的？\n\n值语义与引用语义\n写时复制\n性能理解\n\n先讲结论：PHP 普通变量赋值大多采用写时复制，也就是多个变量先共享同一份底层 zval，只有真正写入时才分离；引用则是多个变量直接绑定到同一语义实体。\n\n在工程里，这也是为什么很多看起来“复制了一份数组”的代码，在没有修改之前不一定真的发生了完整内存拷贝。\n\n容易踩坑的是 常见误区是把引用当成性能优化手段到处使用，结果让变量关系变得难以理解，反而增加维护风险。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n数组传参什么时候会真的触发拷贝？\n引用在 foreach 里为什么容易出 bug？"
+  },
+  {
+    "id": "PHP-T-006",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "exception",
+      "php",
+      "php_basic",
+      "technical",
+      "warning"
+    ],
+    "question": "异常、错误、warning、notice 在 PHP 里有什么区别？",
+    "key_points": [
+      "运行时问题分类",
+      "异常处理方式",
+      "线上治理思路"
+    ],
+    "answer": "先讲结论：Exception 和 Error 都可以被 `Throwable` 统一捕获，但它们表达的语义不同；warning 和 notice 更多是运行时提示，不一定会立刻中断脚本。\n\n在工程里，工程上要区分业务异常、程序错误和环境问题。业务可预期问题应当转成可处理的异常；真正的代码缺陷则要通过日志、告警和修复闭环解决。\n\n容易踩坑的是 如果只会在最外层一把 `catch`，却不区分错误级别和上下文，排障时会非常被动。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "为什么很多框架会统一接管异常处理？",
+      "哪些 warning 不应该在线上被忽略？"
+    ],
+    "related_knowledge": [
+      "Throwable",
+      "错误级别",
+      "统一异常处理"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-006.md",
+    "embedding_text": "异常、错误、warning、notice 在 PHP 里有什么区别？\n\n运行时问题分类\n异常处理方式\n线上治理思路\n\n先讲结论：Exception 和 Error 都可以被 `Throwable` 统一捕获，但它们表达的语义不同；warning 和 notice 更多是运行时提示，不一定会立刻中断脚本。\n\n在工程里，工程上要区分业务异常、程序错误和环境问题。业务可预期问题应当转成可处理的异常；真正的代码缺陷则要通过日志、告警和修复闭环解决。\n\n容易踩坑的是 如果只会在最外层一把 `catch`，却不区分错误级别和上下文，排障时会非常被动。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n为什么很多框架会统一接管异常处理？\n哪些 warning 不应该在线上被忽略？"
+  },
+  {
+    "id": "PHP-T-007",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "autoload",
+      "namespace",
+      "php",
+      "php_basic",
+      "technical"
+    ],
+    "question": "命名空间在 PHP 项目里解决了什么问题？",
+    "key_points": [
+      "名称冲突",
+      "代码组织",
+      "自动加载"
+    ],
+    "answer": "先讲结论：命名空间解决的核心问题是全局名称冲突，尤其在大型项目或引入第三方包后，类名、函数名和常量名容易撞车。\n\n在工程里，配合 Composer 的 PSR-4 自动加载后，命名空间还能让代码目录结构、类定位和模块边界更清晰。\n\n容易踩坑的是 如果项目里命名空间设计混乱，后面即使能运行，团队协作和代码检索效率也会变差。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "命名空间和目录结构一定是一一对应的吗？",
+      "use 导入和全限定名各自适合什么场景？"
+    ],
+    "related_knowledge": [
+      "PSR-4",
+      "autoload",
+      "use 导入"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-007.md",
+    "embedding_text": "命名空间在 PHP 项目里解决了什么问题？\n\n名称冲突\n代码组织\n自动加载\n\n先讲结论：命名空间解决的核心问题是全局名称冲突，尤其在大型项目或引入第三方包后，类名、函数名和常量名容易撞车。\n\n在工程里，配合 Composer 的 PSR-4 自动加载后，命名空间还能让代码目录结构、类定位和模块边界更清晰。\n\n容易踩坑的是 如果项目里命名空间设计混乱，后面即使能运行，团队协作和代码检索效率也会变差。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n命名空间和目录结构一定是一一对应的吗？\nuse 导入和全限定名各自适合什么场景？"
+  },
+  {
+    "id": "PHP-T-008",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "php_basic",
+      "reuse",
+      "technical",
+      "trait"
+    ],
+    "question": "Trait 的作用是什么？和继承相比怎么选？",
+    "key_points": [
+      "代码复用",
+      "组合优先于继承",
+      "冲突处理"
+    ],
+    "answer": "先讲结论：Trait 主要用于横向复用一组方法实现，它不代表严格的 is-a 关系，更像把可复用能力混入多个类。\n\n在工程里，在日志、格式化、通用辅助能力这类场景里，Trait 可以减少重复代码，但领域建模和层级关系仍应优先靠接口与继承表达。\n\n容易踩坑的是 常见问题是把 Trait 用成“万能代码收纳箱”，导致类行为来源不清晰，后面排查方法覆盖和冲突会比较痛苦。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "Trait 冲突时该怎么解决？",
+      "为什么说 Trait 不能替代接口设计？"
+    ],
+    "related_knowledge": [
+      "Trait 冲突解决",
+      "接口设计",
+      "组合复用"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-008.md",
+    "embedding_text": "Trait 的作用是什么？和继承相比怎么选？\n\n代码复用\n组合优先于继承\n冲突处理\n\n先讲结论：Trait 主要用于横向复用一组方法实现，它不代表严格的 is-a 关系，更像把可复用能力混入多个类。\n\n在工程里，在日志、格式化、通用辅助能力这类场景里，Trait 可以减少重复代码，但领域建模和层级关系仍应优先靠接口与继承表达。\n\n容易踩坑的是 常见问题是把 Trait 用成“万能代码收纳箱”，导致类行为来源不清晰，后面排查方法覆盖和冲突会比较痛苦。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\nTrait 冲突时该怎么解决？\n为什么说 Trait 不能替代接口设计？"
+  },
+  {
+    "id": "PHP-T-009",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "generator",
+      "php",
+      "php_basic",
+      "technical",
+      "yield"
+    ],
+    "question": "Generator 和普通数组返回相比有什么优势？",
+    "key_points": [
+      "惰性计算",
+      "内存占用",
+      "遍历场景"
+    ],
+    "answer": "先讲结论：Generator 通过 `yield` 实现按需生成数据，不需要一次性把全部结果放进数组，所以在大数据遍历、批处理和流式读取里更省内存。\n\n在工程里，比如导出数据、逐行读取文件、分批扫描数据库时，Generator 往往比一次性组装大数组更稳。\n\n容易踩坑的是 但 Generator 不适合所有场景，如果业务后续需要随机访问、重复遍历或立即统计总数，就要重新评估数据结构。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "Generator 和普通迭代器有什么关系？",
+      "为什么 Generator 适合大批量数据处理？"
+    ],
+    "related_knowledge": [
+      "yield",
+      "Iterator",
+      "流式处理"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-009.md",
+    "embedding_text": "Generator 和普通数组返回相比有什么优势？\n\n惰性计算\n内存占用\n遍历场景\n\n先讲结论：Generator 通过 `yield` 实现按需生成数据，不需要一次性把全部结果放进数组，所以在大数据遍历、批处理和流式读取里更省内存。\n\n在工程里，比如导出数据、逐行读取文件、分批扫描数据库时，Generator 往往比一次性组装大数组更稳。\n\n容易踩坑的是 但 Generator 不适合所有场景，如果业务后续需要随机访问、重复遍历或立即统计总数，就要重新评估数据结构。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\nGenerator 和普通迭代器有什么关系？\n为什么 Generator 适合大批量数据处理？"
+  },
+  {
+    "id": "PHP-T-010",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "callback",
+      "closure",
+      "php",
+      "php_basic",
+      "technical"
+    ],
+    "question": "匿名函数和闭包在 PHP 里是怎么工作的？",
+    "key_points": [
+      "作用域捕获",
+      "use 关键字",
+      "回调设计"
+    ],
+    "answer": "先讲结论：PHP 的匿名函数本身就是闭包对象，可以通过 `use` 捕获外部变量；值捕获和引用捕获的语义不同。\n\n在工程里，这在数组处理、事件回调、中间件链和依赖延迟执行里很常见，因为它能把行为作为参数传递。\n\n容易踩坑的是 容易忽略的点是闭包捕获了什么对象、生命周期有多长，以及是否会把不该长期持有的数据一起带进去。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "`use ($a)` 和 `use (&$a)` 有什么区别？",
+      "闭包为什么在中间件和容器里很常见？"
+    ],
+    "related_knowledge": [
+      "Closure",
+      "变量捕获",
+      "回调函数"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-010.md",
+    "embedding_text": "匿名函数和闭包在 PHP 里是怎么工作的？\n\n作用域捕获\nuse 关键字\n回调设计\n\n先讲结论：PHP 的匿名函数本身就是闭包对象，可以通过 `use` 捕获外部变量；值捕获和引用捕获的语义不同。\n\n在工程里，这在数组处理、事件回调、中间件链和依赖延迟执行里很常见，因为它能把行为作为参数传递。\n\n容易踩坑的是 容易忽略的点是闭包捕获了什么对象、生命周期有多长，以及是否会把不该长期持有的数据一起带进去。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n`use ($a)` 和 `use (&$a)` 有什么区别？\n闭包为什么在中间件和容器里很常见？"
+  },
+  {
+    "id": "PHP-T-011",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "php",
+      "php_basic",
+      "php_fpm",
+      "request_lifecycle",
+      "technical"
+    ],
+    "question": "PHP 请求从 Nginx 到 PHP-FPM 再到脚本执行，大致经历了什么过程？",
+    "key_points": [
+      "Web 请求链路",
+      "FastCGI 协作",
+      "PHP-FPM 作用"
+    ],
+    "answer": "先讲结论：一个典型链路是：Nginx 接收 HTTP 请求，根据配置把 PHP 请求通过 FastCGI 转发给 PHP-FPM；PHP-FPM 选择空闲 worker 处理，请求初始化运行环境、加载入口脚本、执行框架逻辑，最后把结果回传给 Nginx。\n\n在工程里，这个过程解释了为什么 PHP-FPM 进程数、请求超时、入口文件性能、OPcache 命中率都会直接影响接口表现。\n\n容易踩坑的是 如果只会背“PHP 是解释执行”，却讲不清 Nginx、FastCGI、PHP-FPM 的分工，面试里通常会显得不够工程化。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "为什么 PHP-FPM worker 打满会出现 502 或超时？",
+      "OPcache 在这条链路里起什么作用？"
+    ],
+    "related_knowledge": [
+      "Nginx",
+      "FastCGI",
+      "PHP-FPM",
+      "OPcache"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-011.md",
+    "embedding_text": "PHP 请求从 Nginx 到 PHP-FPM 再到脚本执行，大致经历了什么过程？\n\nWeb 请求链路\nFastCGI 协作\nPHP-FPM 作用\n\n先讲结论：一个典型链路是：Nginx 接收 HTTP 请求，根据配置把 PHP 请求通过 FastCGI 转发给 PHP-FPM；PHP-FPM 选择空闲 worker 处理，请求初始化运行环境、加载入口脚本、执行框架逻辑，最后把结果回传给 Nginx。\n\n在工程里，这个过程解释了为什么 PHP-FPM 进程数、请求超时、入口文件性能、OPcache 命中率都会直接影响接口表现。\n\n容易踩坑的是 如果只会背“PHP 是解释执行”，却讲不清 Nginx、FastCGI、PHP-FPM 的分工，面试里通常会显得不够工程化。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n为什么 PHP-FPM worker 打满会出现 502 或超时？\nOPcache 在这条链路里起什么作用？"
+  },
+  {
+    "id": "PHP-T-012",
+    "role": "php",
+    "type": "technical",
+    "topic": "php_basic",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "long_running",
+      "php",
+      "php_basic",
+      "technical",
+      "worker"
+    ],
+    "question": "长生命周期 PHP 进程和传统 PHP-FPM 请求模型在开发习惯上有什么不同？",
+    "key_points": [
+      "无状态请求模型",
+      "长驻内存思维",
+      "资源释放"
+    ],
+    "answer": "先讲结论：传统 PHP-FPM 模型下，请求结束后大部分状态会被回收，开发者常常默认“这次请求结束就干净了”；长生命周期进程如 Swoole、Workerman、常驻消费者则不是这样。\n\n在工程里，一旦进程常驻，静态变量、单例、连接对象、缓存数据和第三方 SDK 状态都可能跨请求残留，所以初始化、清理和并发安全要重新审视。\n\n容易踩坑的是 很多从 FPM 迁移到长驻模型的问题，不在于框架 API 不会用，而在于思维还停留在“请求结束自动重置”。。面试回答时，最好把概念、典型场景和常见误区一起说明。",
+    "follow_ups": [
+      "为什么单例在长驻进程里风险更大？",
+      "长驻模型下最容易出现哪类内存问题？"
+    ],
+    "related_knowledge": [
+      "Swoole",
+      "进程常驻",
+      "状态污染"
+    ],
+    "original_md_path": "question_bank/php/01_technical/php_basic/PHP-T-012.md",
+    "embedding_text": "长生命周期 PHP 进程和传统 PHP-FPM 请求模型在开发习惯上有什么不同？\n\n无状态请求模型\n长驻内存思维\n资源释放\n\n先讲结论：传统 PHP-FPM 模型下，请求结束后大部分状态会被回收，开发者常常默认“这次请求结束就干净了”；长生命周期进程如 Swoole、Workerman、常驻消费者则不是这样。\n\n在工程里，一旦进程常驻，静态变量、单例、连接对象、缓存数据和第三方 SDK 状态都可能跨请求残留，所以初始化、清理和并发安全要重新审视。\n\n容易踩坑的是 很多从 FPM 迁移到长驻模型的问题，不在于框架 API 不会用，而在于思维还停留在“请求结束自动重置”。。面试回答时，最好把概念、典型场景和常见误区一起说明。\n\n为什么单例在长驻进程里风险更大？\n长驻模型下最容易出现哪类内存问题？"
+  }
+]

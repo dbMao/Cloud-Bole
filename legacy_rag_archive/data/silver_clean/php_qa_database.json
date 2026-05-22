@@ -1,0 +1,1268 @@
+[
+  {
+    "question": "PHP 是什么？",
+    "standard_answer": "PHP 是一种基于脚本的服务器端Web语言，可用于动态创建网页。",
+    "tags": [
+      "PHP",
+      "Web Development",
+      "Basics"
+    ]
+  },
+  {
+    "question": "PHP 的全称？",
+    "standard_answer": "Hypertext Preprocessor，即超文本预处理器。",
+    "tags": [
+      "PHP",
+      "Terminology"
+    ]
+  },
+  {
+    "question": "PHP 与哪些编程语言相似？",
+    "standard_answer": "PHP的语法风格与Perl和C语言类似。",
+    "tags": [
+      "PHP",
+      "Syntax Comparison"
+    ]
+  },
+  {
+    "question": "实际使用的 PHP 是哪个版本？",
+    "standard_answer": "官方推荐使用PHP7及以上的稳定版本，当前主流为PHP8系列。",
+    "tags": [
+      "PHP",
+      "Versioning"
+    ]
+  },
+  {
+    "question": "如何从命令行执行 PHP 脚本？",
+    "standard_answer": "在命令行界面（CLI）中执行php命令并指定脚本文件名，例如：php script.php",
+    "tags": [
+      "PHP CLI",
+      "Command Line"
+    ]
+  },
+  {
+    "question": "如何从命令行界面运行交互式 PHP Shell？",
+    "standard_answer": "使用PHP CLI程序配合-a选项启动交互式Shell，命令为：php -a",
+    "tags": [
+      "PHP CLI",
+      "Interactive Shell"
+    ]
+  },
+  {
+    "question": "正确开始和结束 PHP 代码块的最常见的两种方式是什么？",
+    "standard_answer": "最常见的两种方式：1. 标准长标签：<?php [PHP代码] ?>；2. 短标签：<? [PHP代码] ?>",
+    "tags": [
+      "PHP Syntax",
+      "Code Blocks"
+    ]
+  },
+  {
+    "question": "如何直接将输出显示给浏览器？",
+    "standard_answer": "可以使用短输出标签 <?= 和 ?> 包裹要输出的内容，例如 <?= \"输出内容\" ?>",
+    "tags": [
+      "PHP Output",
+      "Syntax"
+    ]
+  },
+  {
+    "question": "PHP 是否支持多重继承？",
+    "standard_answer": "PHP仅支持单继承，类通过extends关键字继承另一个父类。",
+    "tags": [
+      "PHP OOP",
+      "Inheritance"
+    ]
+  },
+  {
+    "question": "使用 final 修饰的类和方法代表什么意思？",
+    "standard_answer": "final是PHP5引入的关键字：修饰的类不允许被继承，修饰的方法不允许被子类重写。",
+    "tags": [
+      "PHP OOP",
+      "Final Keyword"
+    ]
+  },
+  {
+    "question": "PHP 中如何比较两个对象？",
+    "standard_answer": "有两种比较方式：1. 使用==运算符：比较两个对象是否为同一类的实例，且属性和属性值完全相同；2. 使用===运算符：比较两个对象是否引用了同一个类的同一实例。",
+    "tags": [
+      "PHP OOP",
+      "Object Comparison"
+    ]
+  },
+  {
+    "question": "PHP 和 HTML 是如何交互的？",
+    "standard_answer": "可以通过PHP脚本动态生成HTML内容，也可以将HTML表单或URL参数传递给PHP脚本进行处理。",
+    "tags": [
+      "PHP",
+      "HTML",
+      "Interaction"
+    ]
+  },
+  {
+    "question": "通过表单或 URL 传递值时需要哪种类型的操作？",
+    "standard_answer": "需要使用htmlspecialchars()、urlencode()等函数对传递的值进行编码处理，以防止注入攻击或格式错误。",
+    "tags": [
+      "PHP",
+      "Form Handling",
+      "Security"
+    ]
+  },
+  {
+    "question": "PHP 和 Javascript 是如何交互的？",
+    "standard_answer": "两者无法直接交互，因为PHP是服务器端语言，JavaScript是客户端浏览器语言。但可以通过两种方式交换变量：1. PHP生成浏览器可执行的JavaScript代码并注入变量；2. 通过URL参数将JavaScript端的变量传递回PHP后端。",
+    "tags": [
+      "PHP",
+      "JavaScript",
+      "Interaction"
+    ]
+  },
+  {
+    "question": "PHP 处理图片需要添加什么扩展？",
+    "standard_answer": "需要GD库扩展来实现图片处理相关功能。",
+    "tags": [
+      "PHP Extensions",
+      "Image Processing"
+    ]
+  },
+  {
+    "question": "函数 imagetypes() 的功能？",
+    "standard_answer": "imagetypes() 用于返回当前PHP环境中GD库支持的图像格式和类型。",
+    "tags": [
+      "PHP GD Library",
+      "Functions"
+    ]
+  },
+  {
+    "question": "获取图片属性（size, width, 和 height）的函数是什么？",
+    "standard_answer": "1. 获取图片完整尺寸：getimagesize()；2. 获取图片宽度：imagesx()；3. 获取图片高度：imagesy()",
+    "tags": [
+      "PHP GD Library",
+      "Image Functions"
+    ]
+  },
+  {
+    "question": "include() 和 require() 在执行失败的情况下有什么不同？",
+    "standard_answer": "include()执行失败时会产生E_WARNING级别的警告，不会中断后续程序执行；require()执行失败时会产生E_COMPILE_ERROR级别的致命错误，直接终止程序运行。",
+    "tags": [
+      "PHP File Handling",
+      "include/require"
+    ]
+  },
+  {
+    "question": "require () 和 require_once () 之间的主要区别是？",
+    "standard_answer": "两者功能基本一致，均用于引入外部PHP脚本文件，区别在于require_once()会在引入前检查目标脚本是否已经被加载，若已加载则不会重复引入，该逻辑与include()和include_once()一致。",
+    "tags": [
+      "PHP File Handling",
+      "include/require"
+    ]
+  },
+  {
+    "question": "如何使用 PHP 脚本显示文本？",
+    "standard_answer": "可以使用echo或print语言结构输出文本，示例：<?php echo \"文本内容\"; print \"另一种输出方式\"; ?>",
+    "tags": [
+      "PHP Output",
+      "String Handling"
+    ]
+  },
+  {
+    "question": "如何使用 PHP 显示变量信息并使人类可读？",
+    "standard_answer": "可以使用print_r()函数打印变量的人类可读形式的信息，也可使用var_dump()输出包含类型信息的变量详情，或var_export()输出可解析的PHP代码格式的变量信息。",
+    "tags": [
+      "PHP Debugging",
+      "Variable Handling"
+    ]
+  },
+  {
+    "question": "如何为 PHP 脚本设置无限执行时间？",
+    "standard_answer": "有两种方式：1. 在脚本开头调用set_time_limit(0)函数；2. 在php.ini配置文件中修改max_execution_time参数为0。",
+    "tags": [
+      "PHP Configuration",
+      "Performance"
+    ]
+  },
+  {
+    "question": "PHP 错误 ‘Parse error in PHP - unexpected T_variable at line x’ 意思是？",
+    "standard_answer": "这是PHP语法解析错误，表示第x行存在语法问题，会导致程序解析和执行直接终止。",
+    "tags": [
+      "PHP Errors",
+      "Syntax Errors"
+    ]
+  },
+  {
+    "question": "如何将数据导出到 Excel 文件中？",
+    "standard_answer": "最常用的方法是将数据转换为Excel支持的CSV（逗号分隔值）格式，Excel可直接打开此类文件；也可使用PhpSpreadsheet等第三方库生成标准的.xlsx/.xls格式文件。",
+    "tags": [
+      "PHP File Export",
+      "Excel"
+    ]
+  },
+  {
+    "question": "file_get_contents () 函数的作用是？",
+    "standard_answer": "file_get_contents() 用于将整个文件的内容读取为字符串变量，也可用于读取远程URL的内容。",
+    "tags": [
+      "PHP File Handling",
+      "Functions"
+    ]
+  },
+  {
+    "question": "如何使用 PHP 脚本连接 MySQL 数据库？",
+    "standard_answer": "可以使用mysqli扩展连接MySQL数据库，示例代码：<?php $conn = mysqli_connect(\"主机地址\", \"用户名\", \"密码\"); mysqli_select_db($conn, \"数据库名\"); ?>",
+    "tags": [
+      "PHP MySQL",
+      "Database Connection"
+    ]
+  },
+  {
+    "question": "mysql_pconnect () 函数的用途为？",
+    "standard_answer": "mysql_pconnect() 用于创建与MySQL数据库的持久连接，脚本执行结束时连接不会立即关闭，可被复用。注意：PHP7.0及以上版本已移除该函数。",
+    "tags": [
+      "PHP MySQL",
+      "Database Connections",
+      "Deprecated Functions"
+    ]
+  },
+  {
+    "question": "如何在 PHP 中处理 MySQL 的结果集？",
+    "standard_answer": "可以使用以下函数处理MySQL结果集：mysqli_fetch_array()、mysqli_fetch_assoc()、mysqli_fetch_object()、mysqli_fetch_row()。",
+    "tags": [
+      "PHP MySQL",
+      "Database Handling"
+    ]
+  },
+  {
+    "question": "如何知晓结果集返回的行数？",
+    "standard_answer": "使用mysqli_num_rows()函数可获取结果集返回的行数。",
+    "tags": [
+      "PHP MySQL",
+      "Database Handling"
+    ]
+  },
+  {
+    "question": "哪个函数为我们提供了查询所影响的条数？",
+    "standard_answer": "mysqli_affected_rows() 函数返回受最近执行的SQL查询影响的条目数。",
+    "tags": [
+      "PHP MySQL",
+      "Database Handling"
+    ]
+  },
+  {
+    "question": "mysqli_fetch_object () 和 mysqli_fetch_array () 函数的区别在于？",
+    "standard_answer": "两者均用于从结果集中获取一行数据：1. mysqli_fetch_object() 将当前行作为对象返回，通过属性名访问字段值；2. mysqli_fetch_array() 将当前行作为关联数组、索引数组或两者兼具返回，可通过字段名或数字索引访问值。",
+    "tags": [
+      "PHP MySQL",
+      "Database Functions"
+    ]
+  },
+  {
+    "question": "如何使用 GET 方法访问通过 URL 发送的数据？",
+    "standard_answer": "可以通过预定义的$_GET超全局数组访问GET方法传递的参数，例如URL为www.example.com?var=value时，使用$var = $_GET[\"var\"]即可获取值\"value\"。",
+    "tags": [
+      "PHP Form Handling",
+      "GET Method"
+    ]
+  },
+  {
+    "question": "如何使用 POST 方法访问通过表单发送的数据？",
+    "standard_answer": "可以通过预定义的$_POST超全局数组访问POST方法传递的表单数据，例如表单中有名为var的字段，则可通过$_POST[\"var\"]获取其值。",
+    "tags": [
+      "PHP Form Handling",
+      "POST Method"
+    ]
+  },
+  {
+    "question": "如何检查给定变量的值为数字？",
+    "standard_answer": "可以使用is_numeric()函数检测变量是否为数字或数字字符串。",
+    "tags": [
+      "PHP Validation",
+      "Variable Checking"
+    ]
+  },
+  {
+    "question": "如何检查给定变量的值为字母和数字字符？",
+    "standard_answer": "可以使用ctype_alnum()函数检测变量是否仅包含字母和数字字符。",
+    "tags": [
+      "PHP Validation",
+      "Variable Checking"
+    ]
+  },
+  {
+    "question": "如何检查给定变量是否为空？",
+    "standard_answer": "可以使用empty()函数检测变量是否为空值（包括空字符串、0、null、空数组等情况）；也可使用isset()函数检测变量是否已定义且不为null。",
+    "tags": [
+      "PHP Validation",
+      "Variable Checking"
+    ]
+  },
+  {
+    "question": "unlink () 函数的作用是？",
+    "standard_answer": "unlink() 是文件系统相关函数，用于删除指定路径的文件。",
+    "tags": [
+      "PHP File Handling",
+      "Functions"
+    ]
+  },
+  {
+    "question": "unset () 函数的作用是？",
+    "standard_answer": "unset() 是变量管理相关函数，用于销毁指定变量，将其变为未定义状态。",
+    "tags": [
+      "PHP Variable Handling",
+      "Functions"
+    ]
+  },
+  {
+    "question": "在将数据存储到数据库之前如何转义数据？",
+    "standard_answer": "更安全的方式是使用数据库扩展提供的专用转义函数（如mysqli_real_escape_string()），也可使用addslashes()函数进行基础转义，以防止SQL注入攻击。",
+    "tags": [
+      "PHP Security",
+      "Database Handling"
+    ]
+  },
+  {
+    "question": "如何从字符串中删除转义字符？",
+    "standard_answer": "可以使用stripslashes()函数移除字符串中的转义反斜杠。",
+    "tags": [
+      "PHP String Handling",
+      "Functions"
+    ]
+  },
+  {
+    "question": "我们如何自动转义传入的数据？",
+    "standard_answer": "可以通过启用PHP配置中的魔术引号（magic_quotes_gpc等选项）自动转义传入的GET、POST、COOKIE数据，但该功能已在PHP5.4及以上版本中移除，更安全的方式是手动转义或使用数据库预处理语句。",
+    "tags": [
+      "PHP Security",
+      "Data Validation"
+    ]
+  },
+  {
+    "question": "get_magic_quotes_gpc () 函数的作用是？",
+    "standard_answer": "get_magic_quotes_gpc() 函数用于检测当前PHP环境是否开启了魔术引号功能。",
+    "tags": [
+      "PHP Configuration",
+      "Security"
+    ]
+  },
+  {
+    "question": "是否可以从数据中删除 HTML 标签？",
+    "standard_answer": "可以，可使用strip_tags()函数直接移除字符串中的HTML和PHP标签；也可使用htmlspecialchars()函数将HTML标签转换为实体字符而不删除。",
+    "tags": [
+      "PHP String Handling",
+      "Security"
+    ]
+  },
+  {
+    "question": "函数中的静态变量有什么用？",
+    "standard_answer": "静态变量仅在函数中首次定义，并且其值可以在函数调用期间持续保留并修改。示例代码：```php <?php function testFunction() { static $testVariable = 1; echo $testVariable; $testVariable++; } testFunction(); //1 testFunction(); //2 testFunction(); //3 ?> ```",
+    "tags": [
+      "php",
+      "static-variables",
+      "functions"
+    ]
+  },
+  {
+    "question": "如何定义 PHP 脚本函数中可访问的变量？",
+    "standard_answer": "使用 global 关键字声明全局变量以在函数内部访问全局作用域的变量。",
+    "tags": [
+      "php",
+      "variable-scope",
+      "global-keyword"
+    ]
+  },
+  {
+    "question": "如何从函数中返回值？",
+    "standard_answer": "使用 `return $value;` 语句从函数中返回指定的表达式值。",
+    "tags": [
+      "php",
+      "functions",
+      "return-statement"
+    ]
+  },
+  {
+    "question": "用于哈希密码最便捷的哈希方法是什么？",
+    "standard_answer": "推荐使用支持多种哈希算法的 `crypt()` 函数，或功能更丰富的 `hash()` 函数，避免直接使用 MD5、SHA1、SHA256 等常见哈希算法，因其存在安全漏洞，直接用于密码哈希可能产生安全风险。",
+    "tags": [
+      "php",
+      "password-hashing",
+      "security"
+    ]
+  },
+  {
+    "question": "哪种加密扩展可以生成和验证数字签名？",
+    "standard_answer": "PHP-OpenSSL 扩展提供了包括数字签名生成与验证在内的多种加密操作功能。",
+    "tags": [
+      "php",
+      "openssl",
+      "cryptography",
+      "digital-signatures"
+    ]
+  },
+  {
+    "question": "如何在 PHP 脚本中定义常量？",
+    "standard_answer": "使用 `define()` 指令定义常量，示例代码：```php define(\"ACONSTANT\", 123); ```",
+    "tags": [
+      "php",
+      "constants",
+      "define-function"
+    ]
+  },
+  {
+    "question": "如何通过引用传递变量？",
+    "standard_answer": "在变量前添加 `&` 符号即可通过引用传递变量，例如 `$var1 = &$var2;`。",
+    "tags": [
+      "php",
+      "pass-by-reference",
+      "variables"
+    ]
+  },
+  {
+    "question": "整数 12 和字符串 “13” 的比较在 PHP 中是否有效？",
+    "standard_answer": "PHP 会自动将字符串类型的值强制转换为整数类型进行比较，因此该比较是有效的。",
+    "tags": [
+      "php",
+      "type-coercion",
+      "comparison-operators"
+    ]
+  },
+  {
+    "question": "如何在 PHP 中强制转换类型？",
+    "standard_answer": "在待转换变量前的括号中指定目标类型名称，支持的转换方式包括：(int)/(integer)转整型，(bool)/(boolean)转布尔型，(float)/(double)/(real)转浮点型，(string)转字符串，(array)转数组，(object)转对象。",
+    "tags": [
+      "php",
+      "type-casting",
+      "data-types"
+    ]
+  },
+  {
+    "question": "条件语句何时以 endif 结尾？",
+    "standard_answer": "当起始的 if 语句后跟随冒号 `:` 且代码块未使用大括号包裹时，需使用 `endif;` 来结束条件语句块。",
+    "tags": [
+      "php",
+      "control-structures",
+      "conditionals"
+    ]
+  },
+  {
+    "question": "PHP 中如何使用三元条件运算符？",
+    "standard_answer": "三元条件运算符由三个表达式组成：条件表达式、真值分支表达式、假值分支表达式，语法为 `Expression_1 ? Expression_2 : Expression_3;`，根据条件 Expression_1 的结果执行对应分支。",
+    "tags": [
+      "php",
+      "ternary-operator",
+      "control-structures"
+    ]
+  },
+  {
+    "question": "函数 func_num_args() 的作用是什么？",
+    "standard_answer": "该函数用于返回传递给当前函数的实际参数数量。",
+    "tags": [
+      "php",
+      "functions",
+      "argument-handling"
+    ]
+  },
+  {
+    "question": "如果变量 $var1 设置为 10，而 $var2 设置为字符串 \"var1\"，那么 $$var2 的值是多少？",
+    "standard_answer": "$$var2 是变量的变量引用，等价于 $var1，因此其值为 10。",
+    "tags": [
+      "php",
+      "variable-variables",
+      "variables"
+    ]
+  },
+  {
+    "question": "通过 :: 访问类意味着什么？",
+    "standard_answer": ":: 是范围解析运算符，用于访问无需实例化对象的类静态成员（静态方法或静态属性）。",
+    "tags": [
+      "php",
+      "oop",
+      "static-members",
+      "scope-resolution-operator"
+    ]
+  },
+  {
+    "question": "在 PHP 中，对象是按值传递还是按引用传递？",
+    "standard_answer": "对象按值传递。",
+    "tags": [
+      "php",
+      "oop",
+      "object-passing"
+    ]
+  },
+  {
+    "question": "是否在类构造函数中隐式调用了 Parent 构造函数？",
+    "standard_answer": "不会隐式调用父类构造函数，需手动使用 `parent::constructor($value)` 调用父类构造方法。",
+    "tags": [
+      "php",
+      "oop",
+      "constructors",
+      "inheritance"
+    ]
+  },
+  {
+    "question": "`__sleep` 和 `__wakeup` 有什么区别？",
+    "standard_answer": "`__sleep` 方法会返回一个包含需要序列化保存的对象成员变量名称的数组，用于在序列化前清理对象；`__wakeup` 方法则在反序列化时被调用，用于重建资源或执行初始化操作。",
+    "tags": [
+      "php",
+      "oop",
+      "serialization",
+      "magic-methods"
+    ]
+  },
+  {
+    "question": "以下两种变量拼接方式哪种更快？$variable3 = $variable1.$variable2; 或 $variable3 = \"$variable1$variable2\";",
+    "standard_answer": "第一种使用 `.` 运算符的拼接方式更快，尤其是处理大型数据集时，第二种字符串插值方式会有额外的解析开销。两种方式最终结果均为 \"你好世界\"。",
+    "tags": [
+      "php",
+      "string-operators",
+      "performance"
+    ]
+  },
+  {
+    "question": "会话的定义是什么？",
+    "standard_answer": "会话是一种用于在多个 PHP 页面之间保留临时数据的逻辑机制。",
+    "tags": [
+      "php",
+      "sessions",
+      "state-management"
+    ]
+  },
+  {
+    "question": "如何在 PHP 中启动会话？",
+    "standard_answer": "使用 `session_start()` 函数激活会话，该函数需在输出任何内容之前调用。",
+    "tags": [
+      "php",
+      "sessions",
+      "session-management"
+    ]
+  },
+  {
+    "question": "如何传播会话 ID？",
+    "standard_answer": "可以通过 Cookie 或 URL 参数两种方式传播会话 ID。",
+    "tags": [
+      "php",
+      "sessions",
+      "session-id"
+    ]
+  },
+  {
+    "question": "永久性 Cookie 的含义是什么？",
+    "standard_answer": "永久性 Cookie 会永久存储在用户浏览器的 Cookie 文件中，与默认的临时 Cookie 不同，临时 Cookie 会在浏览器关闭后被删除。",
+    "tags": [
+      "php",
+      "cookies",
+      "web-storage"
+    ]
+  },
+  {
+    "question": "会话何时结束？",
+    "standard_answer": "PHP 脚本执行完成时会话会自动结束，也可以使用 `session_write_close()` 函数手动结束会话。",
+    "tags": [
+      "php",
+      "sessions",
+      "session-management"
+    ]
+  },
+  {
+    "question": "`session_unregister()` 和 `session_unset()` 有什么区别？",
+    "standard_answer": "`session_unregister()` 用于从当前会话中注销指定的全局变量；`session_unset()` 用于释放当前会话中的所有会话变量。",
+    "tags": [
+      "php",
+      "sessions",
+      "session-variables"
+    ]
+  },
+  {
+    "question": "`$GLOBALS` 是什么意思？",
+    "standard_answer": "`$GLOBALS` 是一个关联数组，包含对当前脚本全局作用域中定义的所有变量的引用。",
+    "tags": [
+      "php",
+      "variables",
+      "global-scope"
+    ]
+  },
+  {
+    "question": "`$_SERVER` 是什么意思？",
+    "standard_answer": "`$_SERVER` 是一个包含 Web 服务器创建的信息的超全局数组，包含路径、HTTP 头部、脚本位置等相关数据。",
+    "tags": [
+      "php",
+      "superglobals",
+      "server-variables"
+    ]
+  },
+  {
+    "question": "`$_FILES` 是什么意思？",
+    "standard_answer": "`$_FILES` 是一个超全局数组，包含通过 HTTP POST 方式上传到当前脚本的文件上传项目的详细信息。",
+    "tags": [
+      "php",
+      "superglobals",
+      "file-uploads"
+    ]
+  },
+  {
+    "question": "`$_FILES['userfile']['name']` 和 `$_FILES['userfile']['tmp_name']` 有什么区别？",
+    "standard_answer": "`$_FILES['userfile']['name']` 表示客户端上传文件的原始文件名；`$_FILES['userfile']['tmp_name']` 表示文件上传到服务器后存储的临时文件名。",
+    "tags": [
+      "php",
+      "file-uploads",
+      "superglobals"
+    ]
+  },
+  {
+    "question": "上传文件出问题时，如何获取错误信息？",
+    "standard_answer": "可以通过 `$_FILES['userfile']['error']` 获取与上传文件相关的错误代码，结合 PHP 预定义的文件上传错误常量可解析具体错误信息。",
+    "tags": [
+      "php",
+      "file-uploads",
+      "error-handling"
+    ]
+  },
+  {
+    "question": "如何更改要上传的文件大小的最大值？",
+    "standard_answer": "可以通过修改 `php.ini` 配置文件中的 `upload_max_filesize` 指令来调整允许上传的最大文件大小，同时可能需要调整 `post_max_size` 以匹配请求大小限制。",
+    "tags": [
+      "php",
+      "file-uploads",
+      "php-ini"
+    ]
+  },
+  {
+    "question": "`$_ENV` 是什么意思？",
+    "standard_answer": "`$_ENV` 是一个超全局数组，包含通过环境变量方式传递给当前 PHP 脚本的所有变量。",
+    "tags": [
+      "php",
+      "superglobals",
+      "environment-variables"
+    ]
+  },
+  {
+    "question": "`$_COOKIE` 是什么意思？",
+    "standard_answer": "`$_COOKIE` 是一个超全局数组，包含通过 HTTP Cookies 方式传递给当前 PHP 脚本的所有变量。",
+    "tags": [
+      "php",
+      "superglobals",
+      "cookies"
+    ]
+  },
+  {
+    "question": "变量的作用域是什么意思？",
+    "standard_answer": "变量的作用域定义了变量可被访问的上下文环境，PHP 的变量作用域涵盖了当前脚本以及通过 include/require 引入的文件。",
+    "tags": [
+      "php",
+      "variable-scope",
+      "variables"
+    ]
+  },
+  {
+    "question": "’BITWISE AND’ 运算符和 ‘LOGICAL AND’ 运算符之间有什么区别？",
+    "standard_answer": "逻辑与运算符 `$a and $b`（或 `&&`）：仅当 $a 和 $b 都为 true 时结果为 true，基于布尔逻辑判断。按位与运算符 `$a & $b`：对 $a 和 $b 的二进制位执行按位与操作，仅当对应位都为 1 时结果位为 1。",
+    "tags": [
+      "php",
+      "operators",
+      "bitwise-operators",
+      "logical-operators"
+    ]
+  },
+  {
+    "question": "两个主要的字符串运算符是什么？",
+    "standard_answer": "PHP 中两个主要的字符串运算符分别是：1. `.`：返回左右两个字符串的拼接结果；2. `.=`：将右侧字符串附加到左侧字符串变量后，修改左侧变量的值。",
+    "tags": [
+      "php",
+      "string-operators",
+      "strings"
+    ]
+  },
+  {
+    "question": "数组运算符 ‘===’ 是什么意思？",
+    "standard_answer": "对于数组 `$a === $b`，当且仅当 $a 和 $b 具有相同顺序、相同键名和键值、且对应键值的类型都相同时，结果为 true（严格相等比较）。",
+    "tags": [
+      "php",
+      "array-operators",
+      "comparison-operators"
+    ]
+  },
+  {
+    "question": "$a != $b 和 $a !== $b 有什么区别？",
+    "standard_answer": "`!=` 是不等于比较运算符：当 $a 不等于 $b 时结果为 true，会进行类型强制转换后比较。`!==` 是不全等比较运算符：当 $a 与 $b 类型不同或值不相等时结果为 true，执行严格比较。",
+    "tags": [
+      "php",
+      "comparison-operators",
+      "loose-vs-strict-comparison"
+    ]
+  },
+  {
+    "question": "如何确定 PHP 变量是否是某个类的实例化对象？",
+    "standard_answer": "使用 `instanceof` 运算符可以验证变量是否为指定类的实例化对象，语法为 `$var instanceof ClassName`。",
+    "tags": [
+      "php",
+      "oop",
+      "instanceof",
+      "type-checking"
+    ]
+  },
+  {
+    "question": "goto 语句有什么用？",
+    "standard_answer": "`goto` 语句用于在 PHP 程序中实现跳转操作，通过指定目标标签（标签后跟随冒号）实现代码跳转，语法为 `goto 目标标签;`。",
+    "tags": [
+      "php",
+      "control-structures",
+      "goto"
+    ]
+  },
+  {
+    "question": "Exception::getMessage 和 Exception::getLine 有什么区别？",
+    "standard_answer": "`Exception::getMessage()` 用于获取异常对象的错误提示消息；`Exception::getLine()` 用于获取异常发生时所在的代码行号。",
+    "tags": [
+      "php",
+      "exceptions",
+      "error-handling"
+    ]
+  },
+  {
+    "question": "PHP 中 Exception::__toString 方法的作用是什么？",
+    "standard_answer": "它返回异常的字符串表示形式。",
+    "tags": [
+      "php",
+      "exceptions",
+      "magic-methods"
+    ]
+  },
+  {
+    "question": "如何解析配置文件？",
+    "standard_answer": "使用 parse_ini_file() 函数，它可以加载指定文件名的 ini 文件，并以关联数组的形式返回其中的设置。",
+    "tags": [
+      "php",
+      "configuration",
+      "file-handling"
+    ]
+  },
+  {
+    "question": "如何确定变量是否已经设置？",
+    "standard_answer": "使用 isset() 布尔函数，该函数会确定变量是否已设置且不为 NULL。",
+    "tags": [
+      "php",
+      "variables",
+      "validation"
+    ]
+  },
+  {
+    "question": "strstr() 和 stristr() 函数有什么区别？",
+    "standard_answer": "strstr() 函数会返回从搜索字符串首次出现位置到原字符串末尾的子字符串，区分大小写。stristr() 与 strstr() 功能完全相同，但不区分大小写。",
+    "tags": [
+      "php",
+      "string-functions",
+      "text-processing"
+    ]
+  },
+  {
+    "question": "for 和 foreach 有什么区别？",
+    "standard_answer": "for 循环的语法为 for (expr1; expr2; expr3)：expr1 在循环开始时执行一次；每次迭代前评估 expr2，若结果为 true 则继续循环，执行循环体语句，若为 false 则结束循环；expr3 在每次迭代结束时执行。foreach 是遍历数组和对象的简便方法，仅适用于数组和对象。",
+    "tags": [
+      "php",
+      "loops",
+      "control-structures"
+    ]
+  },
+  {
+    "question": "是否可以提交带有专用按钮的表单？",
+    "standard_answer": "可以使用 document.form.submit() 函数提交表单，例如：",
+    "tags": [
+      "php",
+      "forms",
+      "javascript"
+    ]
+  },
+  {
+    "question": "ereg_replace() 和 eregi_replace() 有什么区别？",
+    "standard_answer": "eregi_replace() 与 ereg_replace() 功能相同，但匹配字母字符时忽略大小写。",
+    "tags": [
+      "php",
+      "regex",
+      "string-functions"
+    ]
+  },
+  {
+    "question": "是否可以保护查询字符串中的特殊字符？",
+    "standard_answer": "可以，使用 urlencode() 函数可以处理查询字符串中的特殊字符。",
+    "tags": [
+      "php",
+      "url",
+      "security"
+    ]
+  },
+  {
+    "question": "PHP 中可能出现的三类错误是什么？",
+    "standard_answer": "三类基本错误类别为：通知（非关键错误）、警告（严重错误）和致命错误（严重错误）。",
+    "tags": [
+      "php",
+      "error-handling"
+    ]
+  },
+  {
+    "question": "字符串 .34 和 .34 有什么区别？",
+    "standard_answer": ".34 是八进制数 34，.34 是十六进制数 34。",
+    "tags": [
+      "php",
+      "data-types",
+      "numbers"
+    ]
+  },
+  {
+    "question": "如何在页面之间传递变量？",
+    "standard_answer": "可以使用会话、Cookie 或隐藏的表单字段在 PHP 页面之间传递变量。",
+    "tags": [
+      "php",
+      "sessions",
+      "cookies",
+      "forms"
+    ]
+  },
+  {
+    "question": "是否可以延长 PHP 脚本的执行时间？",
+    "standard_answer": "可以使用 set_time_limit(int seconds) 函数延长 PHP 脚本的执行时间，默认限制为 30 秒。",
+    "tags": [
+      "php",
+      "performance",
+      "execution-time"
+    ]
+  },
+  {
+    "question": "是否可以销毁 Cookie？",
+    "standard_answer": "可以，通过设置 Cookie 的过期时间为过去的时间即可销毁 Cookie。",
+    "tags": [
+      "php",
+      "cookies"
+    ]
+  },
+  {
+    "question": "PHP 中的默认会话时间是什么？",
+    "standard_answer": "PHP 中的默认会话时间为直到浏览器关闭为止。",
+    "tags": [
+      "php",
+      "sessions"
+    ]
+  },
+  {
+    "question": "是否可以在 PHP 中使用 COM 组件？",
+    "standard_answer": "可以，在 PHP 脚本中可以集成（分布式）组件对象模型（(D)COM）组件。",
+    "tags": [
+      "php",
+      "com",
+      "interoperability"
+    ]
+  },
+  {
+    "question": "是否可以在多个 PHP 项目之间共享单个 Memcache 实例？",
+    "standard_answer": "可以在多个 PHP 项目之间共享一个 Memcache 实例。Memcache 是内存存储服务，可以在一台或多台服务器上运行。客户端可以配置为与特定的实例集通信，同一主机上运行的两个不同 Memcache 进程是完全独立的。除非对数据进行了分区，否则需要明确知道从哪个实例获取或写入数据。",
+    "tags": [
+      "php",
+      "caching",
+      "memcache"
+    ]
+  },
+  {
+    "question": "给定四个坐标点，判断它们是否能组成一个矩形，例如([0,0],[0,1],[1,1],[1,0])可以组成矩形。",
+    "standard_answer": "可通过以下专业思路判断：1. 矩形的核心特征为对角线相等且互相平分的四边形，且任意三点不共线；2. 任选一个顶点，计算该点到另外三个点的距离平方，其中两个较短距离平方之和应等于最长距离平方（验证勾股定理，确认该顶点与另外两点构成直角）；3. 最终验证四条边长度相等且两条对角线长度一致。",
+    "tags": [
+      "PHP",
+      "算法",
+      "几何"
+    ]
+  },
+  {
+    "question": "写一段代码判断单向链表中是否存在环，如果存在请找出环的入口节点。",
+    "standard_answer": "推荐使用快慢指针法实现：1. 初始化快慢指针均指向链表头节点，慢指针每次移动1步，快指针每次移动2步；2. 若链表无环，快指针会先遍历至末尾，返回null；若有环，快慢指针会在环内某节点相遇；3. 将慢指针重置到头节点，之后快慢指针均每次移动1步，再次相遇的节点即为环的入口节点。提供的代码示例实现了该逻辑，但类名存在拼写小失误。",
+    "tags": [
+      "PHP",
+      "数据结构",
+      "链表"
+    ]
+  },
+  {
+    "question": "写一个PHP函数，获取一篇文章内容中的全部图片链接并下载到指定目录。",
+    "standard_answer": "实现步骤如下：1. 获取目标文章的HTML内容；2. 使用正则表达式匹配img标签提取图片链接；3. 对提取的链接进行去重处理；4. 创建目标存储目录，注意处理中文目录的编码转换；5. 使用cURL下载图片，以唯一文件名保存到目标目录。需注意修复示例代码中的变量名错误（$match_result1应改为$match_result）及未正确使用$filecontent的问题。",
+    "tags": [
+      "PHP",
+      "文件处理",
+      "网络请求"
+    ]
+  },
+  {
+    "question": "获取当前客户端的IP地址，并判断是否在指定范围(111.111.111.111,222.222.222.222)内，需要考虑代理服务器的情况。",
+    "standard_answer": "1. 区分代理场景：无代理时使用$_SERVER['REMOTE_ADDR']获取IP；使用透明代理时优先读取$_SERVER['HTTP_X_FORWARDED_FOR']，同时需兼容HTTP_CLIENT_IP等其他代理头；2. 提取有效IP（若多个IP用逗号分隔，取第一个有效IP）；3. 将IP转换为长整型，对比指定范围的长整型值判断是否处于区间内。",
+    "tags": [
+      "PHP",
+      "网络",
+      "服务器"
+    ]
+  },
+  {
+    "question": "给定nginx的log_format配置为`log_format main '$remote_addr - $remote_user [$time_local] \"$request\" $status $body_bytes_sent \"$http_referer\" \"$http_user_agent\" \"$upstream_response_time\" \"$request_time\" \"$http_x_forwarded_for\";'`，从今日的access.log文件中完成两个需求：a. 列出request_time最大的20行；b. 列出早上10点访问量最多的20个URL地址。",
+    "standard_answer": "可通过Shell命令实现：a. 提取request_time字段并按降序排序取前20行：`awk '{print $0, $11}' access.log | sort -k12nr | head -20`（需根据实际日志字段索引调整）；b. 过滤10点的日志，提取URL并统计排序取前20：`awk '$4 ~ /:10:/ {print $7}' access.log | sort | uniq -c | sort -nr | head -20`。",
+    "tags": [
+      "Nginx",
+      "日志分析",
+      "Shell"
+    ]
+  },
+  {
+    "question": "什么是CSRF攻击？什么是XSS攻击？分别如何防范？",
+    "standard_answer": "1. CSRF（跨站请求伪造）：攻击者诱导已登录用户在当前浏览器发起非自愿恶意请求，利用用户登录态执行未授权操作。防范方式：校验请求来源（Referer/Origin头）、添加并校验请求Token、配置SameSite Cookie属性。2. XSS（跨站脚本攻击）：攻击者注入恶意脚本到网页，其他用户访问时脚本执行，窃取信息或篡改页面。防范方式：对用户输入进行转义过滤、配置内容安全策略(CSP)、过滤特殊字符、设置HttpOnly Cookie。",
+    "tags": [
+      "Web安全",
+      "PHP"
+    ]
+  },
+  {
+    "question": "如何在MySQL中随机调取user表的10条数据进行展示？请给出实现方案。",
+    "standard_answer": "两种主流实现方案：1. 基础方案：使用RAND()函数随机排序后取限制条数，`SELECT * FROM user ORDER BY RAND() LIMIT 10;`，但大数据量表下性能较差；2. 优化方案：先获取表最大ID，生成随机ID区间后查询，`SELECT * FROM user WHERE id >= (SELECT FLOOR(MAX(id) * RAND()) FROM user) ORDER BY id LIMIT 10;`，该方案性能更优，但需确保ID无大量空洞。",
+    "tags": [
+      "MySQL",
+      "数据库",
+      "SQL"
+    ]
+  },
+  {
+    "question": "从扑克牌中随机抽取5张牌，判断是否为顺子（即5张牌连续），扑克牌点数为1-13，忽略大小王。",
+    "standard_answer": "实现思路：1. 对5张牌排序，统计重复点数（除0外），若存在重复则不是顺子；2. 计算相邻牌的间隔总和，用0（通配符，此处无大小王则为0）填补间隔；3. 总间隔数需小于等于通配符数量，即可形成连续序列。PHP实现可通过排序数组、遍历统计间隔和重复值完成。",
+    "tags": [
+      "PHP",
+      "算法",
+      "游戏逻辑"
+    ]
+  },
+  {
+    "question": "两条相交的单向链表，如何求它们的第一个公共节点？",
+    "standard_answer": "实现步骤：1. 分别遍历两个链表，获取链表长度和尾节点，若尾节点不同则无公共节点；2. 让较长的链表先向前移动长度差的步数；3. 两个链表同时每次移动1步，第一次相遇的节点即为第一个公共节点。该方案时间复杂度O(m+n)，空间复杂度O(1)。",
+    "tags": [
+      "算法",
+      "数据结构",
+      "链表"
+    ]
+  },
+  {
+    "question": "给定两个数组，如[1,2,5,11,32,15,77]和[99,32,15,5,1,77]，找到它们的最长公共子序列（LCS），要求使用时间复杂度最优的代码，不得使用内置array_intersect函数，需使用动态规划解法。",
+    "standard_answer": "动态规划最优解法：1. 构建二维dp数组，dp[i][j]表示数组A前i个元素和数组B前j个元素的LCS长度；2. 状态转移方程：若A[i-1]==B[j-1]，则dp[i][j] = dp[i-1][j-1]+1，否则dp[i][j] = max(dp[i-1][j], dp[i][j-1])；3. 回溯dp数组得到具体LCS序列。时间复杂度O(mn)，可优化空间至O(min(m,n))。",
+    "tags": [
+      "算法",
+      "动态规划",
+      "PHP"
+    ]
+  },
+  {
+    "question": "简述Linux的内存分配原理和多线程原理。",
+    "standard_answer": "1. Linux内存分配：采用分页式虚拟内存管理，通过页表映射虚拟地址到物理内存，支持brk、mmap等系统调用按需分配内存，使用写时复制优化子进程内存使用，支持swap交换分区。2. Linux多线程：基于POSIX pthread库实现，线程共享进程地址空间和资源，每个线程拥有独立栈和寄存器，由内核调度，通过clone系统调用创建，支持互斥锁、条件变量等同步机制。",
+    "tags": [
+      "Linux",
+      "系统设计"
+    ]
+  },
+  {
+    "question": "MySQL中主键与唯一索引的区别是什么？",
+    "standard_answer": "核心区别如下：1. 空值限制：主键不允许任何空值，唯一索引允许存在一个NULL值；2. 数量限制：一个表仅能有一个主键，可拥有多个唯一索引；3. 存储结构：主键是聚簇索引，数据行直接存储在索引叶节点；唯一索引是非聚簇索引，叶节点存储主键值；4. 约束定位：主键是表的唯一标识，唯一索引用于保证单列或组合列的唯一性。",
+    "tags": [
+      "MySQL",
+      "数据库"
+    ]
+  },
+  {
+    "question": "HTTP与HTTPS的主要区别是什么？",
+    "standard_answer": "1. 安全层面：HTTPS在HTTP基础上集成SSL/TLS加密层，对传输数据进行加密，防止窃听和篡改；2. 端口：HTTP使用80端口，HTTPS使用443端口；3. 证书：HTTPS需要CA签发的SSL证书用于验证服务器身份；4. 性能：HTTPS需额外的加密解密操作，握手阶段耗时略高于HTTP。",
+    "tags": [
+      "Web协议",
+      "网络"
+    ]
+  },
+  {
+    "question": "请列举常见的HTTP状态码及其含义。",
+    "standard_answer": "常见HTTP状态码分类及含义：1. 2xx成功：200请求成功，204无返回内容；2. 3xx重定向：301永久重定向，302临时重定向，304未修改（缓存可用）；3. 4xx客户端错误：400请求参数错误，401未授权，403禁止访问，404资源未找到；4. 5xx服务器错误：500服务器内部错误，502网关无效响应，503服务不可用。",
+    "tags": [
+      "Web协议"
+    ]
+  },
+  {
+    "question": "Linux中如何查看系统资源占用情况？",
+    "standard_answer": "常用命令包括：1. top/htop：实时查看进程CPU、内存占用；2. free：查看内存使用详情；3. uptime：查看系统负载；4. df：查看磁盘存储空间；5. iostat：查看磁盘IO状态；6. ss/netstat：查看网络连接状态。",
+    "tags": [
+      "Linux",
+      "系统运维"
+    ]
+  },
+  {
+    "question": "SQL注入的原理是什么？如何防止SQL注入？",
+    "standard_answer": "1. 原理：SQL注入是通过在用户输入字段中插入恶意SQL代码，利用未过滤的输入直接拼接动态SQL，让服务器执行非预期操作，从而窃取或篡改数据库数据，核心原因是未对用户输入进行有效过滤。2. 防范方式：使用预编译语句绑定参数，避免直接拼接SQL；对用户输入进行严格过滤和转义；使用ORM框架自动处理参数绑定；限制数据库用户权限，降低攻击影响范围。",
+    "tags": [
+      "Web安全",
+      "MySQL",
+      "PHP"
+    ]
+  },
+  {
+    "question": "请解释TCP四次挥手的原因以及TIME_WAIT状态的意义",
+    "standard_answer": "1. 四次挥手原因：TCP是全双工协议，通信双方可独立收发数据，关闭每个传输方向都需要FIN和ACK确认，因此需要四次交互：主动方发送FIN关闭发送方向，被动方回复ACK；被动方待剩余数据发送完成后发送FIN关闭接收方向，主动方回复ACK，共四次握手。2. TIME_WAIT状态意义：一是处理被动方重传的FIN报文，若主动方的ACK丢失，被动方会重传FIN，主动方需处于该状态以接收并重传ACK，避免返回RST导致被动方报错；二是等待2MSL（最长报文寿命）确保网络中所有当前连接的残留报文都已消失，防止新连接（相同IP/端口）收到旧的 stale 数据包。",
+    "tags": [
+      "tcp",
+      "计算机网络",
+      "网络协议"
+    ]
+  },
+  {
+    "question": "Redis中集合、有序集合、HyperLogLog、Hash的数据结构分别是什么样的？",
+    "standard_answer": "1. 集合（Set）：底层采用整数集合（元素全为整数且数量少时）或哈希表，元素无序且唯一，支持快速的增删改查和集合运算。2. 有序集合（Sorted Set/ZSet）：底层采用跳跃表+哈希表，每个元素关联一个分值，按分值排序，元素唯一，支持按范围查询分值。3. HyperLogLog：基于概率统计的基数统计算法，使用稀疏/稠密位图存储，占用内存极小，可快速估算集合中唯一元素的数量，允许一定误差。4. Hash（哈希类型）：底层采用压缩列表（元素数量少且值较小时）或哈希表，存储键值对结构，适合存储对象属性。",
+    "tags": [
+      "redis",
+      "数据结构",
+      "nosql"
+    ]
+  },
+  {
+    "question": "描述一个请求到达Nginx的全部处理过程，以及Nginx与PHP的通信流程是什么样的？",
+    "standard_answer": "1. Nginx接收请求：监听指定端口，建立TCP连接，解析HTTP请求报文（请求方法、URL、请求头、请求体等）。2. 匹配配置规则：根据server_name、location块匹配对应的处理逻辑。3. 静态资源处理：若请求为静态文件（CSS、JS、图片等），直接读取文件并返回给客户端。4. 动态请求转发：若请求为PHP动态请求，Nginx将请求封装为FastCGI协议格式，通过TCP Socket（如127.0.0.1:9000）或Unix Domain Socket转发给php-fpm。5. PHP-FPM处理请求：接收FastCGI请求，启动PHP-CGI进程解析并执行PHP代码，生成响应数据。6. Nginx返回响应：将PHP-FPM返回的响应数据封装为HTTP响应报文，发送给客户端。",
+    "tags": [
+      "nginx",
+      "php-fpm",
+      "web服务器",
+      "fastcgi"
+    ]
+  },
+  {
+    "question": "请解释Nginx和php-fpm的相关配置参数含义？",
+    "standard_answer": "1. Nginx侧配置：fastcgi_pass指定php-fpm的监听地址，支持TCP格式（如127.0.0.1:9000）或Unix Socket格式（如unix:/run/php-fpm.sock）；fastcgi_param配置传递给PHP的环境变量，如SCRIPT_FILENAME（指定PHP脚本路径）、REQUEST_URI（请求URI）等。2. PHP-FPM侧配置：listen配置监听地址，与Nginx的fastcgi_pass对应；pm配置进程管理模式，可选static（固定子进程数）、dynamic（动态调整）、ondemand（按需启动）；pm.max_children指定最大子进程数；pm.max_requests设置每个子进程处理的最大请求数，避免内存泄漏。",
+    "tags": [
+      "nginx",
+      "php-fpm",
+      "配置"
+    ]
+  },
+  {
+    "question": "给定二维数组表示地图（1代表陆地，0代表海洋），请编写算法提取所有陆地坐标并按连通块分组。",
+    "standard_answer": "该问题属于经典的洪水填充（Flood Fill）问题，可使用BFS或DFS实现：1. 初始化与地图同大小的访问标记数组，避免重复处理单元格。2. 遍历地图每个单元格，若当前为陆地且未被访问，则启动BFS/DFS收集所有连通的陆地坐标：BFS使用队列存储待处理坐标，遍历四个方向的相邻单元格，符合条件则加入队列并标记已访问；DFS使用递归或栈实现。3. 将每个连通块的坐标列表收集，最终返回所有分组结果。示例伪代码：```function findLandBlocks(grid) {const rows = grid.length;if (rows ===0) return [];const cols = grid[0].length;const visited = Array.from({length:rows}, ()=>Array(cols).fill(false));const blocks = [];const dirs = [[-1,0],[1,0],[0,-1],[0,1]];for(let i=0;i<rows;i++){for(let j=0;j<cols;j++){if(grid[i][j]===1 && !visited[i][j]){const queue = [[i,j]];visited[i][j] = true;const currentBlock = [];while(queue.length>0){const [x,y] = queue.shift();currentBlock.push([x,y]);for(const [dx,dy] of dirs){const nx = x+dx;const ny = y+dy;if(nx>=0 && nx<rows && ny>=0 && ny<cols && grid[nx][ny]===1 && !visited[nx][ny]){visited[nx][ny] = true;queue.push([nx,ny]);}}}blocks.push(currentBlock);}}}return blocks;}```",
+    "tags": [
+      "算法",
+      "广度优先搜索",
+      "深度优先搜索",
+      "洪水填充"
+    ]
+  },
+  {
+    "question": "JSONP的实现原理是什么？还有哪些跨域解决方案？",
+    "standard_answer": "1. JSONP实现原理：利用HTML的<script>标签不受同源策略限制的特性，动态创建<script>元素，指定跨域API地址并携带回调函数名参数；服务端返回该回调函数包裹的JSON数据，客户端执行该脚本即可获取跨域数据，仅支持GET请求。2. 其他跨域方案：CORS（通过设置Access-Control-Allow-Origin等响应头实现，支持所有HTTP方法，主流方案）、代理服务（同域后端转发跨域请求）、WebSocket（不受同源策略限制）、postMessage（跨窗口通信）、Nginx反向代理等。",
+    "tags": [
+      "jsonp",
+      "跨域",
+      "web安全"
+    ]
+  },
+  {
+    "question": "如何破解基于Referer校验的图片防盗链？",
+    "standard_answer": "常见破解方法：1. 修改请求头Referer：使用工具或代码伪造合法的Referer请求头，例如curl的`-e \"https://trusted-domain.com\"`参数指定合法来源。2. 绕过Referer校验：直接访问图片URL（若服务器允许空Referer），或通过代理服务器转发请求，不携带Referer头。3. 下载图片后重新上传：绕过网站防盗链校验，使用本地或其他域名的图片。",
+    "tags": [
+      "web安全",
+      "防盗链"
+    ]
+  },
+  {
+    "question": "简述MySQL查询优化的本质，并列举2个优化例子。",
+    "standard_answer": "1. 优化本质：减少磁盘IO次数、降低CPU计算开销，让查询尽可能使用索引避免全表扫描，优化查询执行计划，提升查询效率。2. 优化例子：① 添加合适的索引：为经常用于WHERE、JOIN、ORDER BY的字段创建索引，例如为用户表的user_id字段创建主键索引，查询单个用户时可直接定位行数据，避免全表扫描。② 避免SELECT *：仅查询需要的字段，减少数据传输量和磁盘读取量，同时可使用覆盖索引优化，无需回表查询主键外的字段。其他例子：使用小表驱动大表进行JOIN操作，避免使用LIKE '%xxx%'导致索引失效，改用全文索引等。",
+    "tags": [
+      "mysql",
+      "查询优化",
+      "数据库"
+    ]
+  },
+  {
+    "question": "设计秒杀系统时，如何保证商品不超卖？",
+    "standard_answer": "主要通过以下方案保证不超卖：1. 数据库原子操作：使用UPDATE语句直接扣减库存，在更新时校验库存，例如`UPDATE goods SET stock = stock -1 WHERE goods_id = ? AND stock >0`，利用数据库行锁保证原子性，避免并发问题。2. 缓存层预扣减：将库存预加载到Redis，使用Redis的原子DECRBY操作扣减库存，只有扣减成功的请求才转发到数据库层，减少数据库压力。3. 流量削峰：通过消息队列（如Kafka、RabbitMQ）将秒杀请求排队，异步处理订单，避免大量请求直接打到数据库。4. 前端限流：添加验证码、按钮防重复点击、限制单用户请求频率等，减少无效请求进入后端。5. 分布式锁：使用Redis分布式锁控制同一时间只有一个请求能扣减库存，适用于高并发场景。",
+    "tags": [
+      "秒杀",
+      "分布式系统",
+      "并发"
+    ]
+  },
+  {
+    "question": "单例模式的优点是什么？抽象类是什么？还了解哪些设计模式？",
+    "standard_answer": "1. 单例模式优点：确保一个类仅有一个实例，减少内存开销（避免频繁创建和销毁对象），提供全局唯一的访问点，常用于数据库连接池、日志框架等场景。2. 抽象类：使用abstract关键字修饰的类，不能被实例化；若类中包含至少一个抽象方法（仅声明方法签名，无具体实现），则该类必须声明为抽象类。抽象类用于定义规范和共享代码，子类必须实现所有抽象方法才能被实例化。3. 其他常见设计模式：工厂模式、工厂方法模式、抽象工厂模式、策略模式、观察者模式、装饰器模式、适配器模式、代理模式、模板方法模式等。",
+    "tags": [
+      "设计模式",
+      "面向对象",
+      "php"
+    ]
+  },
+  {
+    "question": "谈谈你在写sql语句需要注意有哪些点？",
+    "standard_answer": "1. Avoid using SELECT *: Only retrieve required fields to prevent excess data transfer and avoid losing coverage index benefits. 2. Do not perform function operations on query fields, as this causes index invalidation. 3. Avoid automatic MySQL type conversion (e.g., WHERE '9' = 9), which can break index usage or cause unexpected results. 4. Minimize nullable fields, as null values require extra MySQL judgment logic that impacts performance and complicates index usage. 5. When using LIKE, avoid leading wildcards (% at the start) as this triggers full table scans instead of index usage.",
+    "tags": [
+      "MySQL",
+      "SQL writing",
+      "performance optimization"
+    ]
+  },
+  {
+    "question": "你刚才一直在提索引，把你知道的关于索引的一些技巧说下",
+    "standard_answer": "1. Build indexes on high-distinction fields to maximize index effectiveness. 2. For string indexes, control index length appropriately: longer indexes consume more storage, partial indexing may be used but sacrifices coverage index support, balance based on business needs. 3. Follow the leftmost prefix rule for joint indexes: for a joint index (name, email, phone), only queries starting with name, (name, email), or (name, email, phone) will utilize the index, adjust order based on business query patterns.",
+    "tags": [
+      "MySQL",
+      "index optimization",
+      "database indexes"
+    ]
+  },
+  {
+    "question": "索引底层是什么数据结构？",
+    "standard_answer": "The underlying data structure for MySQL indexes is the B+ tree.",
+    "tags": [
+      "MySQL",
+      "index implementation",
+      "data structures"
+    ]
+  },
+  {
+    "question": "为什么用的是B+树，不能使用红黑树或者其他的？",
+    "standard_answer": "While red-black trees can be used as index structures, they typically result in a taller tree height compared to B+ trees. A taller tree means more disk I/O operations during queries, which degrades performance. B+ trees maintain a lower, more stable tree height by optimizing for disk block reads, reducing disk I/O overhead for both point queries and range queries.",
+    "tags": [
+      "MySQL",
+      "index implementation",
+      "B+ tree",
+      "red-black tree"
+    ]
+  },
+  {
+    "question": "你知道索引下推吗？",
+    "standard_answer": "Index Condition Pushdown (ICP) is an optimization for secondary indexes that require table backtracking. The storage engine performs filtering conditions on the index column during index traversal first, eliminating non-matching rows early before accessing full table data, which reduces disk I/O operations.",
+    "tags": [
+      "MySQL",
+      "index optimization",
+      "index condition pushdown"
+    ]
+  },
+  {
+    "question": "假设现在有人操作数据库，不小心执行错了语句，误删除了很多数据，这时候能恢复吗？怎么恢复。",
+    "standard_answer": "Recovery is possible if binlog is enabled: 1. First confirm binlog is enabled, and set binlog format to ROW or MIXED (not STATEMENT). 2. For accidental row deletion: Convert delete events in binlog to insert events and execute on a standby database. 3. For accidental table deletion: Restore the latest full backup to the standby database, then replay all binlog events except deletion operations to recover data up to before the mistake. If binlog is not enabled, recovery depends on the filesystem's underlying recovery capabilities, which is often unreliable.",
+    "tags": [
+      "MySQL",
+      "data recovery",
+      "binlog",
+      "disaster recovery"
+    ]
+  },
+  {
+    "question": "为什么不能设置成 statement ？",
+    "standard_answer": "When using STATEMENT format binlog, the binlog stores original SQL statements instead of specific row-level deletion IDs. In a master-slave replication architecture, this can lead to master-slave data inconsistency if the master and slave choose different execution plans or indexes for the same SQL statement.",
+    "tags": [
+      "MySQL",
+      "binlog",
+      "master-slave replication"
+    ]
+  },
+  {
+    "question": "你刚才说到主从，那你说说主从运行的机制吧",
+    "standard_answer": "1. Enable binlog on the master database. 2. Configure the standby slave to connect to the master using CHANGE MASTER TO statements, then start the slave process. 3. The slave creates two threads: IO Thread: Connects to the master, requests binlog updates, and writes received binlog data to the local relay log. SQL Thread: Reads and parses the relay log, executes contained events to replicate master data changes, then updates the slave's replication position marker. 4. The master sends binlog events to the slave based on the requested binlog filename and position provided by the slave's IO thread.",
+    "tags": [
+      "MySQL",
+      "master-slave replication",
+      "database replication"
+    ]
+  },
+  {
+    "question": "你知道主从延迟吗？有些时候延迟的时间还会很长。遇到这种情况怎么办？",
+    "standard_answer": "To resolve master-slave replication delay, first identify the root cause then apply targeted fixes: 1. Uneven server configuration: If the slave has lower hardware specs than the master, upgrade or align server configurations to match. 2. Excessive read pressure on the slave: Offload read queries by adding more slave databases (one-master multi-slave architecture) to distribute query load. 3. Large unoptimized transactions: Avoid large unconstrained DELETE/UPDATE statements, add LIMIT clauses for batch operations to break large transactions into smaller ones, reducing replication lag.",
+    "tags": [
+      "MySQL",
+      "master-slave replication",
+      "replication delay",
+      "performance optimization"
+    ]
+  },
+  {
+    "question": "你知道哪些设计模式，你平常有使用到吗？可以结合你的业务场景说下吗？",
+    "standard_answer": "日常开发中我常用到门面模式、组合模式、装饰器模式、观察者模式等设计模式，这些模式在Laravel框架中被大量应用。我会结合具体业务场景使用匹配的设计模式，同时也认为设计模式并非银弹，只有在合适的场景中使用对应的模式才能发挥其应有的价值。",
+    "tags": [
+      "设计模式",
+      "PHP开发",
+      "Laravel"
+    ]
+  },
+  {
+    "question": "Given a sorted array and a target value, return the index of the target if it exists in the array. If the target does not exist, return the index where the target should be inserted to keep the array sorted. You must optimize the time complexity. Example 1: Sorted array [1,3,5,6] with target 5 → return 2. Example 2: Sorted array [1,3,5,6] with target 7 → return 4.",
+    "standard_answer": "The optimal solution uses binary search, which runs in O(log₂n) time complexity and uses O(1) auxiliary space. The complete PHP implementation is:\n```php\nfunction searchInsert($nums, $target) {\n if (!count($nums)) return 0;\n $l = 0;\n $r = count($nums) - 1;\n while ($l <= $r) {\n $middle = $l + (($r - $l) >> 1);\n if ($nums[$middle] == $target) return $middle;\n if ($nums[$middle] < $target) {\n $l = $middle + 1;\n } else {\n $r = $middle - 1;\n }\n }\n return $l;\n}\n```",
+    "tags": [
+      "binary search",
+      "array manipulation",
+      "PHP",
+      "algorithm",
+      "time complexity optimization"
+    ]
+  },
+  {
+    "question": "传输层主要有哪些协议？",
+    "standard_answer": "传输层主要的协议有TCP和UDP。TCP是面向连接的协议，需要通过三次握手建立连接，可保证数据传输的可靠性；UDP是无连接的协议，不保证数据传输的可靠性。",
+    "tags": [
+      "计算机网络",
+      "传输层",
+      "TCP",
+      "UDP"
+    ]
+  },
+  {
+    "question": "你能大体说说 TCP 的三次握手吗？",
+    "standard_answer": "TCP三次握手的过程如下：1. 服务器先监听指定端口；2. 客户端发起连接请求，发送SYN数据包（第一次握手）；3. 服务端收到SYN数据包后，返回SYN/ACK数据包给客户端（第二次握手）；4. 客户端最后发送ACK数据包完成握手（第三次握手）。",
+    "tags": [
+      "计算机网络",
+      "TCP",
+      "三次握手"
+    ]
+  },
+  {
+    "question": "为什么需要三次握手？",
+    "standard_answer": "三次握手的核心目的是确认通信双方的收发功能正常：1. 第一次握手：客户端无法确认任何信息，服务端可确认自身接收正常、客户端发送正常；2. 第二次握手：客户端可确认自身收发正常、服务端收发正常，服务端可确认自身接收正常、客户端发送正常；3. 第三次握手：双方均可确认所有收发功能正常，避免建立无效的连接请求。",
+    "tags": [
+      "计算机网络",
+      "TCP",
+      "三次握手"
+    ]
+  },
+  {
+    "question": "假设现在有多个入口可以同时使用一个账户操作，该账户初始余额仅十元，有哪些方法可以避免超扣消费？（开放性题目，无唯一标准答案）",
+    "standard_answer": "可以通过以下几种方案实现防超扣消费：1. 数据库层面（MySQL）：① 乐观锁：通过带余额校验的更新语句实现，如`UPDATE account SET balance = balance - deduct_amount WHERE account_id = ? AND balance >= deduct_amount`；② 悲观锁：使用`SELECT ... FOR UPDATE`锁定账户行后再执行扣款操作，串行化修改。2. Redis层面：利用Lua脚本的原子性，将余额检查和扣款操作封装为单原子执行，避免并发竞争。3. 应用层面（如PHP）：① 使用文件锁序列化同一账户的并发请求；② 通过消息队列将扣款请求排队，由单个消费者依次处理请求。",
+    "tags": [
+      "并发控制",
+      "账户扣款",
+      "防超扣",
+      "MySQL",
+      "Redis",
+      "PHP",
+      "消息队列"
+    ]
+  },
+  {
+    "question": "如果公司有多个项目都需要登录功能，应该如何设计这套系统？",
+    "standard_answer": "应当将登录功能单独抽离为独立模块，打造统一的登录中心，所有其他子系统的登录认证都需要通过该中心系统完成。",
+    "tags": [
+      "系统设计",
+      "身份认证",
+      "共享模块",
+      "统一登录"
+    ]
+  },
+  {
+    "question": "You mentioned using Swoole and writing Go in your project, can you explain the differences between their coroutines?",
+    "standard_answer": "The core design of coroutines in Swoole and Go is similar, but their scheduler modes differ significantly. 1. Scheduler model: Swoole uses a single-threaded coroutine scheduler within each worker process, so only one coroutine runs at a time in that process, meaning no locking is required for global variables within Swoole coroutines. Swoole follows a single-threaded multi-process architecture, so variables are scoped at the process level. 2. Go uses a multi-threaded coroutine scheduling model, where multiple coroutines can run simultaneously across multiple OS threads, leading to potential race conditions for shared critical variables. Go provides built-in synchronization tools such as sync read-write locks and channels to handle concurrent access to shared data.",
+    "tags": [
+      "Swoole",
+      "Go",
+      "Coroutine",
+      "Concurrency Scheduling"
+    ]
+  },
+  {
+    "question": "Can you explain Go's GMP scheduling model?",
+    "standard_answer": "I am not very familiar with Go's GMP scheduling model.",
+    "tags": [
+      "Go",
+      "GMP Scheduling Model"
+    ]
+  },
+  {
+    "question": "What was the most difficult part of your project, and how did you solve it?",
+    "standard_answer": "This depends on your level of familiarity with the project and the specific value and challenges of the project itself.",
+    "tags": [
+      "Project Experience",
+      "Problem Solving"
+    ]
+  }
+]

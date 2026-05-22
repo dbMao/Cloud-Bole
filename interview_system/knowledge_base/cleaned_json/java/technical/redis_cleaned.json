@@ -1,0 +1,172 @@
+[
+  {
+    "id": "JAVA-T-063",
+    "role": "java",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "redis",
+      "technical",
+      "缓存击穿",
+      "缓存穿透",
+      "缓存雪崩"
+    ],
+    "question": "缓存击穿、缓存穿透、缓存雪崩有什么区别？",
+    "key_points": [
+      "缓存击穿",
+      "缓存穿透",
+      "缓存雪崩"
+    ],
+    "answer": "先给结论：缓存穿透是请求压根查不到的数据，缓存击穿是热点 key 失效瞬间大量请求打到数据库，缓存雪崩则是大量 key 同时失效导致整体后端被冲垮。答题时要把三者的成因和治理策略分开说。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "布隆过滤器更适合解决哪一类问题？",
+      "热点 key 永不过期一定好吗？"
+    ],
+    "related_knowledge": [
+      "布隆过滤器",
+      "热点数据",
+      "限流"
+    ],
+    "original_md_path": "question_bank/java/01_technical/redis/JAVA-T-063.md",
+    "embedding_text": "缓存击穿、缓存穿透、缓存雪崩有什么区别？\n\n缓存击穿\n缓存穿透\n缓存雪崩\n\n先给结论：缓存穿透是请求压根查不到的数据，缓存击穿是热点 key 失效瞬间大量请求打到数据库，缓存雪崩则是大量 key 同时失效导致整体后端被冲垮。答题时要把三者的成因和治理策略分开说。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n布隆过滤器更适合解决哪一类问题？\n热点 key 永不过期一定好吗？"
+  },
+  {
+    "id": "JAVA-T-064",
+    "role": "java",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "Redis 数据结构",
+      "java",
+      "redis",
+      "string",
+      "technical",
+      "zset"
+    ],
+    "question": "Redis 常见数据结构分别适合什么场景？",
+    "key_points": [
+      "Redis 数据结构",
+      "String",
+      "ZSet"
+    ],
+    "answer": "先给结论：String 适合缓存对象和计数，Hash 适合存对象字段，List 适合简单队列，Set 适合去重关系，ZSet 适合排行榜。高质量答案会顺手说出底层编码和内存取舍。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么排行榜场景常选 ZSet？",
+      "Hash 一定比把整个对象转 JSON 更省吗？"
+    ],
+    "related_knowledge": [
+      "编码优化",
+      "排行榜",
+      "对象缓存"
+    ],
+    "original_md_path": "question_bank/java/01_technical/redis/JAVA-T-064.md",
+    "embedding_text": "Redis 常见数据结构分别适合什么场景？\n\nRedis 数据结构\nString\nZSet\n\n先给结论：String 适合缓存对象和计数，Hash 适合存对象字段，List 适合简单队列，Set 适合去重关系，ZSet 适合排行榜。高质量答案会顺手说出底层编码和内存取舍。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么排行榜场景常选 ZSet？\nHash 一定比把整个对象转 JSON 更省吗？"
+  },
+  {
+    "id": "JAVA-T-065",
+    "role": "java",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "aof",
+      "java",
+      "rdb",
+      "redis",
+      "technical",
+      "持久化"
+    ],
+    "question": "Redis 持久化里 RDB 和 AOF 有什么区别？",
+    "key_points": [
+      "RDB",
+      "AOF",
+      "持久化"
+    ],
+    "answer": "先给结论：RDB 适合做快照式恢复，文件紧凑、恢复快；AOF 记录写命令，数据更完整但文件更大、恢复可能更慢。真实系统往往不是二选一，而是结合恢复目标和数据安全要求来配。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "AOF 重写是为了解决什么问题？",
+      "混合持久化为什么出现？"
+    ],
+    "related_knowledge": [
+      "BGSAVE",
+      "AOF 重写",
+      "混合持久化"
+    ],
+    "original_md_path": "question_bank/java/01_technical/redis/JAVA-T-065.md",
+    "embedding_text": "Redis 持久化里 RDB 和 AOF 有什么区别？\n\nRDB\nAOF\n持久化\n\n先给结论：RDB 适合做快照式恢复，文件紧凑、恢复快；AOF 记录写命令，数据更完整但文件更大、恢复可能更慢。真实系统往往不是二选一，而是结合恢复目标和数据安全要求来配。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nAOF 重写是为了解决什么问题？\n混合持久化为什么出现？"
+  },
+  {
+    "id": "JAVA-T-066",
+    "role": "java",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "redis",
+      "technical",
+      "内存管理",
+      "淘汰策略",
+      "过期策略"
+    ],
+    "question": "Redis 的过期删除和淘汰策略会怎样影响缓存效果？",
+    "key_points": [
+      "过期策略",
+      "淘汰策略",
+      "内存管理"
+    ],
+    "answer": "先给结论：Redis 的过期删除不是严格实时，而是惰性删除和定期扫描结合；当内存不足时，还会触发不同的淘汰策略。真正想讲清楚，要把“是否过期”和“是否被淘汰”这两层语义分开。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "volatile-lru 和 allkeys-lru 的差异是什么？",
+      "为什么缓存命中率不能只靠延长 TTL 提升？"
+    ],
+    "related_knowledge": [
+      "惰性删除",
+      "定期删除",
+      "LRU/LFU"
+    ],
+    "original_md_path": "question_bank/java/01_technical/redis/JAVA-T-066.md",
+    "embedding_text": "Redis 的过期删除和淘汰策略会怎样影响缓存效果？\n\n过期策略\n淘汰策略\n内存管理\n\n先给结论：Redis 的过期删除不是严格实时，而是惰性删除和定期扫描结合；当内存不足时，还会触发不同的淘汰策略。真正想讲清楚，要把“是否过期”和“是否被淘汰”这两层语义分开。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nvolatile-lru 和 allkeys-lru 的差异是什么？\n为什么缓存命中率不能只靠延长 TTL 提升？"
+  },
+  {
+    "id": "JAVA-T-067",
+    "role": "java",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "redis",
+      "technical",
+      "分布式锁",
+      "续期",
+      "误删"
+    ],
+    "question": "Redis 分布式锁有哪些典型风险？你会怎么规避？",
+    "key_points": [
+      "分布式锁",
+      "误删",
+      "续期"
+    ],
+    "answer": "先给结论：Redis 锁要重点防止加锁不原子、业务执行超时导致锁提前过期、误删别人的锁，以及主从切换带来的锁丢失。回答时最好说明唯一 value、Lua 释放和续期机制的配合。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "Redisson 看门狗解决了什么问题？",
+      "为什么很多场景不建议把 Redis 锁当成最终一致性的唯一手段？"
+    ],
+    "related_knowledge": [
+      "Lua",
+      "Redisson",
+      "主从切换"
+    ],
+    "original_md_path": "question_bank/java/01_technical/redis/JAVA-T-067.md",
+    "embedding_text": "Redis 分布式锁有哪些典型风险？你会怎么规避？\n\n分布式锁\n误删\n续期\n\n先给结论：Redis 锁要重点防止加锁不原子、业务执行超时导致锁提前过期、误删别人的锁，以及主从切换带来的锁丢失。回答时最好说明唯一 value、Lua 释放和续期机制的配合。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nRedisson 看门狗解决了什么问题？\n为什么很多场景不建议把 Redis 锁当成最终一致性的唯一手段？"
+  }
+]

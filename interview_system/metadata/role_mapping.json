@@ -1,0 +1,21 @@
+﻿{
+  "Java": "java",
+  "C++": "cpp",
+  "PHP": "php",
+  "Python": "python",
+  "Golang": "golang",
+  "前端开发": "frontend_development",
+  "大数据开发": "data_engineer",
+  "数据仓库": "data_warehouse",
+  "数据库": "database",
+  "运维": "devops",
+  "运维开发": "devops",
+  "网络安全": "cybersecurity",
+  "大模型算法": "llm_algorithm",
+  "深度学习": "deep_learning",
+  "搜索算法": "search_algorithms",
+  "图像识别": "image_recognition",
+  "语音识别": "speech_recognition",
+  "推荐算法": "recommendation_algorithms",
+  "自然语言处理": "natural_language_processing"
+}

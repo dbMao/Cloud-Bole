@@ -1,0 +1,274 @@
+[
+  {
+    "id": "CPP-T-049",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "cpp",
+      "detach",
+      "join",
+      "std::thread",
+      "technical"
+    ],
+    "question": "std::thread 的 join 和 detach 有什么区别？",
+    "key_points": [
+      "std::thread",
+      "join",
+      "detach"
+    ],
+    "answer": "先给结论：join 表示等待线程结束并回收线程对象关联状态，detach 表示让线程自行运行并与当前线程对象分离。实际工程里，detach 只有在你非常清楚线程生命周期和资源边界时才应谨慎使用。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么大量 detach 线程通常是危险信号？",
+      "线程对象析构时如果既没 join 也没 detach 会怎样？"
+    ],
+    "related_knowledge": [
+      "线程生命周期",
+      "资源回收",
+      "joinable"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-049.md",
+    "embedding_text": "std::thread 的 join 和 detach 有什么区别？\n\nstd::thread\njoin\ndetach\n\n先给结论：join 表示等待线程结束并回收线程对象关联状态，detach 表示让线程自行运行并与当前线程对象分离。实际工程里，detach 只有在你非常清楚线程生命周期和资源边界时才应谨慎使用。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么大量 detach 线程通常是危险信号？\n线程对象析构时如果既没 join 也没 detach 会怎样？"
+  },
+  {
+    "id": "CPP-T-050",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "cpp",
+      "lock_guard",
+      "mutex",
+      "technical",
+      "unique_lock"
+    ],
+    "question": "mutex、lock_guard 和 unique_lock 应该怎么选？",
+    "key_points": [
+      "mutex",
+      "lock_guard",
+      "unique_lock"
+    ],
+    "answer": "先给结论：mutex 是底层互斥量本体，lock_guard 是最轻量的 RAII 封装，unique_lock 则更灵活，支持延迟加锁、手动解锁、配合条件变量等待等场景。大多数简单临界区优先 lock_guard，复杂同步再考虑 unique_lock。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么条件变量通常配合 unique_lock？",
+      "手动 lock/unlock 为什么更容易出错？"
+    ],
+    "related_knowledge": [
+      "RAII 锁",
+      "条件变量",
+      "异常安全"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-050.md",
+    "embedding_text": "mutex、lock_guard 和 unique_lock 应该怎么选？\n\nmutex\nlock_guard\nunique_lock\n\n先给结论：mutex 是底层互斥量本体，lock_guard 是最轻量的 RAII 封装，unique_lock 则更灵活，支持延迟加锁、手动解锁、配合条件变量等待等场景。大多数简单临界区优先 lock_guard，复杂同步再考虑 unique_lock。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么条件变量通常配合 unique_lock？\n手动 lock/unlock 为什么更容易出错？"
+  },
+  {
+    "id": "CPP-T-051",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "condition_variable",
+      "cpp",
+      "technical",
+      "等待条件",
+      "虚假唤醒"
+    ],
+    "question": "condition_variable 应该如何正确使用？",
+    "key_points": [
+      "condition_variable",
+      "等待条件",
+      "虚假唤醒"
+    ],
+    "answer": "先给结论：正确用法通常是‘持锁检查条件，不满足则 wait，在被唤醒后再次检查条件’。重点不是会写 wait，而是理解条件变量只负责通知，真正的业务条件仍由共享状态表达。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 wait 前后都要检查谓词？",
+      "notify_one 和 notify_all 怎么取舍？"
+    ],
+    "related_knowledge": [
+      "虚假唤醒",
+      "谓词检查",
+      "共享状态"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-051.md",
+    "embedding_text": "condition_variable 应该如何正确使用？\n\ncondition_variable\n等待条件\n虚假唤醒\n\n先给结论：正确用法通常是‘持锁检查条件，不满足则 wait，在被唤醒后再次检查条件’。重点不是会写 wait，而是理解条件变量只负责通知，真正的业务条件仍由共享状态表达。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 wait 前后都要检查谓词？\nnotify_one 和 notify_all 怎么取舍？"
+  },
+  {
+    "id": "CPP-T-052",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "atomic",
+      "concurrency",
+      "cpp",
+      "mutex",
+      "technical",
+      "同步原语"
+    ],
+    "question": "atomic 和 mutex 应该如何取舍？",
+    "key_points": [
+      "atomic",
+      "mutex",
+      "同步原语"
+    ],
+    "answer": "先给结论：atomic 适合非常小、非常明确的原子状态读写；mutex 更适合保护一组需要整体保持一致的不变量。答题时要强调：不是能用原子就一定更高级，复杂状态用锁往往更清晰、更安全。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么多字段一致性通常不适合只靠 atomic？",
+      "CAS 自旋在高冲突下会遇到什么问题？"
+    ],
+    "related_knowledge": [
+      "原子操作",
+      "不变量",
+      "CAS"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-052.md",
+    "embedding_text": "atomic 和 mutex 应该如何取舍？\n\natomic\nmutex\n同步原语\n\n先给结论：atomic 适合非常小、非常明确的原子状态读写；mutex 更适合保护一组需要整体保持一致的不变量。答题时要强调：不是能用原子就一定更高级，复杂状态用锁往往更清晰、更安全。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么多字段一致性通常不适合只靠 atomic？\nCAS 自旋在高冲突下会遇到什么问题？"
+  },
+  {
+    "id": "CPP-T-053",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "cpp",
+      "technical",
+      "同步",
+      "生产者消费者",
+      "队列"
+    ],
+    "question": "用 C++ 实现生产者消费者模型时，核心同步点有哪些？",
+    "key_points": [
+      "生产者消费者",
+      "队列",
+      "同步"
+    ],
+    "answer": "先给结论：核心同步点通常有三个：队列本身的互斥访问、队列为空时消费者等待、队列满时生产者等待。如果还要追求吞吐和优雅关闭，就要再补充批量处理、停止信号和异常退出后的清理策略。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么队列关闭状态也应该纳入等待条件？",
+      "有界队列和无界队列分别适合什么场景？"
+    ],
+    "related_knowledge": [
+      "有界队列",
+      "停止信号",
+      "条件变量"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-053.md",
+    "embedding_text": "用 C++ 实现生产者消费者模型时，核心同步点有哪些？\n\n生产者消费者\n队列\n同步\n\n先给结论：核心同步点通常有三个：队列本身的互斥访问、队列为空时消费者等待、队列满时生产者等待。如果还要追求吞吐和优雅关闭，就要再补充批量处理、停止信号和异常退出后的清理策略。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么队列关闭状态也应该纳入等待条件？\n有界队列和无界队列分别适合什么场景？"
+  },
+  {
+    "id": "CPP-T-054",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "cpp",
+      "technical",
+      "任务队列",
+      "生命周期",
+      "线程池"
+    ],
+    "question": "线程池设计时需要重点考虑哪些问题？",
+    "key_points": [
+      "线程池",
+      "任务队列",
+      "生命周期"
+    ],
+    "answer": "先给结论：线程池不只是‘起几个线程循环取任务’，还要考虑任务提交策略、拒绝策略、队列长度、线程退出、异常传播和上下文清理。线程池的价值在于可控复用，而不是盲目堆并发。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么没有监控的线程池很危险？",
+      "CPU 密集和 IO 密集任务为什么不应混用同一线程池？"
+    ],
+    "related_knowledge": [
+      "任务队列",
+      "拒绝策略",
+      "线程复用"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-054.md",
+    "embedding_text": "线程池设计时需要重点考虑哪些问题？\n\n线程池\n任务队列\n生命周期\n\n先给结论：线程池不只是‘起几个线程循环取任务’，还要考虑任务提交策略、拒绝策略、队列长度、线程退出、异常传播和上下文清理。线程池的价值在于可控复用，而不是盲目堆并发。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么没有监控的线程池很危险？\nCPU 密集和 IO 密集任务为什么不应混用同一线程池？"
+  },
+  {
+    "id": "CPP-T-055",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "cpp",
+      "memory_order",
+      "technical",
+      "内存模型",
+      "可见性"
+    ],
+    "question": "C++ 内存模型里的 memory_order 应该怎么理解？",
+    "key_points": [
+      "memory_order",
+      "内存模型",
+      "可见性"
+    ],
+    "answer": "先给结论：memory_order 本质是在描述原子操作对编译器和 CPU 重排的约束强度。很多业务代码只用顺序一致就够了，但在高性能无锁结构里，release/acquire、relaxed 等语义必须真正理解后才能安全使用。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么错误的 memory_order 代码可能‘大多数时候都正常’？",
+      "release/acquire 最典型的使用场景是什么？"
+    ],
+    "related_knowledge": [
+      "顺序一致性",
+      "release/acquire",
+      "重排"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-055.md",
+    "embedding_text": "C++ 内存模型里的 memory_order 应该怎么理解？\n\nmemory_order\n内存模型\n可见性\n\n先给结论：memory_order 本质是在描述原子操作对编译器和 CPU 重排的约束强度。很多业务代码只用顺序一致就够了，但在高性能无锁结构里，release/acquire、relaxed 等语义必须真正理解后才能安全使用。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么错误的 memory_order 代码可能‘大多数时候都正常’？\nrelease/acquire 最典型的使用场景是什么？"
+  },
+  {
+    "id": "CPP-T-056",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "concurrency",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "concurrency",
+      "cpp",
+      "technical",
+      "排查",
+      "死锁",
+      "锁顺序"
+    ],
+    "question": "死锁通常是怎么形成的？你会如何预防和排查？",
+    "key_points": [
+      "死锁",
+      "锁顺序",
+      "排查"
+    ],
+    "answer": "先给结论：死锁一般来自多个线程持有部分资源并相互等待。预防上更重要的是统一加锁顺序、缩小锁粒度、避免跨层持锁调用；排查时则要结合线程栈、锁顺序和复现条件分析。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 try_lock 有时能帮助降低死锁概率？",
+      "如何区分死锁和长时间锁竞争？"
+    ],
+    "related_knowledge": [
+      "锁顺序",
+      "线程栈",
+      "资源等待图"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/concurrency/CPP-T-056.md",
+    "embedding_text": "死锁通常是怎么形成的？你会如何预防和排查？\n\n死锁\n锁顺序\n排查\n\n先给结论：死锁一般来自多个线程持有部分资源并相互等待。预防上更重要的是统一加锁顺序、缩小锁粒度、避免跨层持锁调用；排查时则要结合线程栈、锁顺序和复现条件分析。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 try_lock 有时能帮助降低死锁概率？\n如何区分死锁和长时间锁竞争？"
+  }
+]

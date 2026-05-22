@@ -1,0 +1,266 @@
+[
+  {
+    "id": "PHP-T-021",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "composer_framework",
+      "composer_json",
+      "dependency",
+      "php",
+      "technical"
+    ],
+    "question": "`composer.json` 在 PHP 项目里主要承担什么职责？",
+    "key_points": [
+      "依赖声明",
+      "自动加载配置",
+      "项目元信息"
+    ],
+    "answer": "先讲结论：`composer.json` 是项目的依赖与构建描述文件，通常用来声明包依赖、自动加载规则、脚本命令和项目元信息。\n\n在工程里，团队协作时，大家看到 `composer.json` 就能知道项目依赖了哪些库、命名空间怎么映射、安装和发布时有哪些脚本步骤。\n\n容易踩坑的是 如果把环境配置、业务常量和杂项脚本都堆进去，后期维护会越来越混乱。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "`composer.json` 和 `composer.lock` 的职责有什么区别？",
+      "自动加载规则通常写在哪里？"
+    ],
+    "related_knowledge": [
+      "Composer",
+      "自动加载",
+      "依赖管理"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-021.md",
+    "embedding_text": "`composer.json` 在 PHP 项目里主要承担什么职责？\n\n依赖声明\n自动加载配置\n项目元信息\n\n先讲结论：`composer.json` 是项目的依赖与构建描述文件，通常用来声明包依赖、自动加载规则、脚本命令和项目元信息。\n\n在工程里，团队协作时，大家看到 `composer.json` 就能知道项目依赖了哪些库、命名空间怎么映射、安装和发布时有哪些脚本步骤。\n\n容易踩坑的是 如果把环境配置、业务常量和杂项脚本都堆进去，后期维护会越来越混乱。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n`composer.json` 和 `composer.lock` 的职责有什么区别？\n自动加载规则通常写在哪里？"
+  },
+  {
+    "id": "PHP-T-022",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "autoload",
+      "composer_framework",
+      "php",
+      "psr4",
+      "technical"
+    ],
+    "question": "PSR-4 自动加载的基本原理是什么？",
+    "key_points": [
+      "命名空间映射",
+      "自动加载机制",
+      "目录组织"
+    ],
+    "answer": "先讲结论：PSR-4 的核心是把命名空间前缀映射到目录，再根据类的全限定名推导出文件路径，实现按需加载。\n\n在工程里，这让现代 PHP 项目不需要手工 `require` 每个类文件，目录结构、命名空间和类定义也更容易统一。\n\n容易踩坑的是 常见问题是命名空间、目录层级和文件名不一致，结果自动加载找不到类。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "PSR-0 和 PSR-4 的差异大吗？",
+      "为什么自动加载能减少手工 include？"
+    ],
+    "related_knowledge": [
+      "PSR-4",
+      "autoload",
+      "命名空间"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-022.md",
+    "embedding_text": "PSR-4 自动加载的基本原理是什么？\n\n命名空间映射\n自动加载机制\n目录组织\n\n先讲结论：PSR-4 的核心是把命名空间前缀映射到目录，再根据类的全限定名推导出文件路径，实现按需加载。\n\n在工程里，这让现代 PHP 项目不需要手工 `require` 每个类文件，目录结构、命名空间和类定义也更容易统一。\n\n容易踩坑的是 常见问题是命名空间、目录层级和文件名不一致，结果自动加载找不到类。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\nPSR-0 和 PSR-4 的差异大吗？\n为什么自动加载能减少手工 include？"
+  },
+  {
+    "id": "PHP-T-023",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "composer_framework",
+      "lockfile",
+      "php",
+      "technical",
+      "version"
+    ],
+    "question": "`composer.lock` 在团队协作里为什么重要？",
+    "key_points": [
+      "依赖版本锁定",
+      "环境一致性",
+      "部署稳定性"
+    ],
+    "answer": "先讲结论：`composer.lock` 记录的是一次实际解析后的依赖版本结果，而不是抽象约束，它能保证不同机器安装到同一套依赖组合。\n\n在工程里，在多人开发、测试和上线环境里，这能显著减少“我本地能跑，你线上不行”的版本漂移问题。\n\n容易踩坑的是 如果应用项目不提交 lock 文件，后续某个间接依赖悄悄升级，就可能把问题带进生产环境。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "什么时候库项目可以不提交 `composer.lock`？",
+      "`composer update` 和 `composer install` 对 lock 文件的影响分别是什么？"
+    ],
+    "related_knowledge": [
+      "composer.lock",
+      "版本漂移",
+      "部署一致性"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-023.md",
+    "embedding_text": "`composer.lock` 在团队协作里为什么重要？\n\n依赖版本锁定\n环境一致性\n部署稳定性\n\n先讲结论：`composer.lock` 记录的是一次实际解析后的依赖版本结果，而不是抽象约束，它能保证不同机器安装到同一套依赖组合。\n\n在工程里，在多人开发、测试和上线环境里，这能显著减少“我本地能跑，你线上不行”的版本漂移问题。\n\n容易踩坑的是 如果应用项目不提交 lock 文件，后续某个间接依赖悄悄升级，就可能把问题带进生产环境。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n什么时候库项目可以不提交 `composer.lock`？\n`composer update` 和 `composer install` 对 lock 文件的影响分别是什么？"
+  },
+  {
+    "id": "PHP-T-024",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "composer_framework",
+      "constraint",
+      "php",
+      "semver",
+      "technical"
+    ],
+    "question": "Composer 的版本约束如 `^`、`~`、精确版本分别代表什么含义？",
+    "key_points": [
+      "语义化版本",
+      "约束写法",
+      "升级边界"
+    ],
+    "answer": "先讲结论：`^` 通常允许在不破坏主版本的前提下升级，`~` 更偏向限定次版本范围，精确版本则完全锁死到一个具体版本。\n\n在工程里，选哪种约束，本质上是在“升级灵活性”和“稳定性”之间做平衡。应用项目通常更保守，通用包可能会适度放宽。\n\n容易踩坑的是 如果团队不理解约束语义，只会一味写很宽或者很死，都会影响维护效率。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "为什么 `^1.2` 和 `~1.2` 的升级范围不一样？",
+      "依赖约束过宽会带来什么问题？"
+    ],
+    "related_knowledge": [
+      "SemVer",
+      "版本约束",
+      "依赖升级"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-024.md",
+    "embedding_text": "Composer 的版本约束如 `^`、`~`、精确版本分别代表什么含义？\n\n语义化版本\n约束写法\n升级边界\n\n先讲结论：`^` 通常允许在不破坏主版本的前提下升级，`~` 更偏向限定次版本范围，精确版本则完全锁死到一个具体版本。\n\n在工程里，选哪种约束，本质上是在“升级灵活性”和“稳定性”之间做平衡。应用项目通常更保守，通用包可能会适度放宽。\n\n容易踩坑的是 如果团队不理解约束语义，只会一味写很宽或者很死，都会影响维护效率。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n为什么 `^1.2` 和 `~1.2` 的升级范围不一样？\n依赖约束过宽会带来什么问题？"
+  },
+  {
+    "id": "PHP-T-025",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "composer_framework",
+      "deployment",
+      "install_update",
+      "php",
+      "technical"
+    ],
+    "question": "`composer install` 和 `composer update` 的区别是什么？",
+    "key_points": [
+      "依赖安装流程",
+      "锁文件行为",
+      "日常开发规范"
+    ],
+    "answer": "先讲结论：`install` 更强调按照 lock 文件安装已有版本结果，`update` 会重新解析约束并生成新的依赖组合。\n\n在工程里，在日常开发和部署里，通常优先使用 `install`，只有明确要升级依赖时才执行 `update`，并配合回归测试。\n\n容易踩坑的是 如果线上部署时直接跑 `update`，等于把依赖变更混进发布流程，风险会明显上升。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "为什么很多 CI/CD 只允许执行 `composer install`？",
+      "升级某一个包时应该怎么更稳地操作？"
+    ],
+    "related_knowledge": [
+      "install",
+      "update",
+      "依赖升级"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-025.md",
+    "embedding_text": "`composer install` 和 `composer update` 的区别是什么？\n\n依赖安装流程\n锁文件行为\n日常开发规范\n\n先讲结论：`install` 更强调按照 lock 文件安装已有版本结果，`update` 会重新解析约束并生成新的依赖组合。\n\n在工程里，在日常开发和部署里，通常优先使用 `install`，只有明确要升级依赖时才执行 `update`，并配合回归测试。\n\n容易踩坑的是 如果线上部署时直接跑 `update`，等于把依赖变更混进发布流程，风险会明显上升。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n为什么很多 CI/CD 只允许执行 `composer install`？\n升级某一个包时应该怎么更稳地操作？"
+  },
+  {
+    "id": "PHP-T-026",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "autoload_opt",
+      "classmap",
+      "composer_framework",
+      "php",
+      "technical"
+    ],
+    "question": "为什么有些项目会执行 `composer dump-autoload -o`？",
+    "key_points": [
+      "自动加载优化",
+      "classmap",
+      "生产环境性能"
+    ],
+    "answer": "先讲结论：这个命令会把自动加载信息做更高效的优化整理，常见目的是减少运行时查找成本，提升生产环境自动加载性能。\n\n在工程里，在类很多、请求频繁的项目里，优化 autoload 能减少一部分文件定位开销，尤其配合 OPcache 使用时效果更稳定。\n\n容易踩坑的是 但它不是性能万能药，如果真正瓶颈在 SQL、网络或业务代码，再怎么 dump autoload 也治不了根因。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "`-o` 做了哪些优化？",
+      "为什么自动加载优化通常要配合 OPcache 一起看？"
+    ],
+    "related_knowledge": [
+      "classmap",
+      "autoload 优化",
+      "OPcache"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-026.md",
+    "embedding_text": "为什么有些项目会执行 `composer dump-autoload -o`？\n\n自动加载优化\nclassmap\n生产环境性能\n\n先讲结论：这个命令会把自动加载信息做更高效的优化整理，常见目的是减少运行时查找成本，提升生产环境自动加载性能。\n\n在工程里，在类很多、请求频繁的项目里，优化 autoload 能减少一部分文件定位开销，尤其配合 OPcache 使用时效果更稳定。\n\n容易踩坑的是 但它不是性能万能药，如果真正瓶颈在 SQL、网络或业务代码，再怎么 dump autoload 也治不了根因。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n`-o` 做了哪些优化？\n为什么自动加载优化通常要配合 OPcache 一起看？"
+  },
+  {
+    "id": "PHP-T-027",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "composer_framework",
+      "debug",
+      "dependency_conflict",
+      "php",
+      "technical"
+    ],
+    "question": "Composer 依赖冲突通常是怎么产生的？遇到冲突时你会怎么排查？",
+    "key_points": [
+      "间接依赖冲突",
+      "版本约束分析",
+      "排障思路"
+    ],
+    "answer": "先讲结论：依赖冲突本质上是多个包对同一个依赖给出了不兼容的版本要求，Composer 无法同时满足这些约束。\n\n在工程里，排查时要先看冲突提示里是谁依赖了谁、卡在哪个包的哪个版本范围，再结合 `why`、`why-not`、升级日志和框架版本要求缩小范围。\n\n容易踩坑的是 这类问题不适合靠反复删包碰运气，真正关键的是看清约束链条和升级边界。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "`composer why-not` 适合解决什么问题？",
+      "为什么间接依赖升级比直接依赖更隐蔽？"
+    ],
+    "related_knowledge": [
+      "依赖图",
+      "why-not",
+      "版本冲突"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-027.md",
+    "embedding_text": "Composer 依赖冲突通常是怎么产生的？遇到冲突时你会怎么排查？\n\n间接依赖冲突\n版本约束分析\n排障思路\n\n先讲结论：依赖冲突本质上是多个包对同一个依赖给出了不兼容的版本要求，Composer 无法同时满足这些约束。\n\n在工程里，排查时要先看冲突提示里是谁依赖了谁、卡在哪个包的哪个版本范围，再结合 `why`、`why-not`、升级日志和框架版本要求缩小范围。\n\n容易踩坑的是 这类问题不适合靠反复删包碰运气，真正关键的是看清约束链条和升级边界。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n`composer why-not` 适合解决什么问题？\n为什么间接依赖升级比直接依赖更隐蔽？"
+  },
+  {
+    "id": "PHP-T-028",
+    "role": "php",
+    "type": "technical",
+    "topic": "composer_framework",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "composer_framework",
+      "package_design",
+      "php",
+      "reusable",
+      "technical"
+    ],
+    "question": "如果让你设计一个可复用的 Composer 包，你会优先考虑哪些事情？",
+    "key_points": [
+      "包边界设计",
+      "版本兼容性",
+      "发布规范"
+    ],
+    "answer": "先讲结论：一个可复用 Composer 包首先要边界清晰，只暴露稳定且必要的公共接口，不把应用内部耦合、环境假设和业务细节带进去。\n\n在工程里，其次要考虑版本策略、依赖最小化、文档、测试和升级兼容性，因为包一旦给别人用，后续每次改动都在扩大影响面。\n\n容易踩坑的是 很多“抽出来的公共包”后来难用，不是功能不够，而是职责没收干净、API 不稳定。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。",
+    "follow_ups": [
+      "为什么公共包要尽量减少外部依赖？",
+      "包的破坏性变更应该怎么管理？"
+    ],
+    "related_knowledge": [
+      "公共包设计",
+      "SemVer",
+      "向后兼容"
+    ],
+    "original_md_path": "question_bank/php/01_technical/composer_framework/PHP-T-028.md",
+    "embedding_text": "如果让你设计一个可复用的 Composer 包，你会优先考虑哪些事情？\n\n包边界设计\n版本兼容性\n发布规范\n\n先讲结论：一个可复用 Composer 包首先要边界清晰，只暴露稳定且必要的公共接口，不把应用内部耦合、环境假设和业务细节带进去。\n\n在工程里，其次要考虑版本策略、依赖最小化、文档、测试和升级兼容性，因为包一旦给别人用，后续每次改动都在扩大影响面。\n\n容易踩坑的是 很多“抽出来的公共包”后来难用，不是功能不够，而是职责没收干净、API 不稳定。。面试回答时，最好把概念、适用场景和典型问题一起讲清楚。\n\n为什么公共包要尽量减少外部依赖？\n包的破坏性变更应该怎么管理？"
+  }
+]

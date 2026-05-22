@@ -1,0 +1,410 @@
+[
+  {
+    "id": "JAVA-T-021",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "JVM 内存结构",
+      "java",
+      "jvm",
+      "technical",
+      "堆",
+      "方法区"
+    ],
+    "question": "JVM 内存结构有哪些？",
+    "key_points": [
+      "JVM 内存结构",
+      "堆",
+      "方法区"
+    ],
+    "answer": "先给结论：面试里通常从线程私有和线程共享两个角度回答：程序计数器、虚拟机栈、本地方法栈是线程私有；堆和方法区是共享区域。真正重要的是说清楚每块区域装什么数据、异常时会出现什么问题。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "永久代和元空间是什么关系？",
+      "程序计数器为什么几乎不会 OOM？"
+    ],
+    "related_knowledge": [
+      "虚拟机栈",
+      "元空间",
+      "本地方法栈"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-021.md",
+    "embedding_text": "JVM 内存结构有哪些？\n\nJVM 内存结构\n堆\n方法区\n\n先给结论：面试里通常从线程私有和线程共享两个角度回答：程序计数器、虚拟机栈、本地方法栈是线程私有；堆和方法区是共享区域。真正重要的是说清楚每块区域装什么数据、异常时会出现什么问题。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n永久代和元空间是什么关系？\n程序计数器为什么几乎不会 OOM？"
+  },
+  {
+    "id": "JAVA-T-022",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "jvm",
+      "technical",
+      "分配",
+      "回收",
+      "对象生命周期"
+    ],
+    "question": "Java 对象从创建到回收大致会经历哪些过程？",
+    "key_points": [
+      "对象生命周期",
+      "分配",
+      "回收"
+    ],
+    "answer": "先给结论：一个对象通常会经历类加载检查、内存分配、零值初始化、设置对象头、执行构造方法，再在后续访问中不断变化。能否被回收取决于是否还可达，以及 GC 何时真正扫描到它。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "对象一定先在 Eden 分配吗？",
+      "对象头里通常有什么信息？"
+    ],
+    "related_knowledge": [
+      "对象头",
+      "TLAB",
+      "可达性分析"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-022.md",
+    "embedding_text": "Java 对象从创建到回收大致会经历哪些过程？\n\n对象生命周期\n分配\n回收\n\n先给结论：一个对象通常会经历类加载检查、内存分配、零值初始化、设置对象头、执行构造方法，再在后续访问中不断变化。能否被回收取决于是否还可达，以及 GC 何时真正扫描到它。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n对象一定先在 Eden 分配吗？\n对象头里通常有什么信息？"
+  },
+  {
+    "id": "JAVA-T-023",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "jvm",
+      "technical",
+      "初始化",
+      "类加载",
+      "链接"
+    ],
+    "question": "类加载过程分为哪些阶段？",
+    "key_points": [
+      "类加载",
+      "链接",
+      "初始化"
+    ],
+    "answer": "先给结论：类加载通常分为加载、验证、准备、解析、初始化这几个阶段。回答时不要只背顺序，更要说明哪些阶段会真正执行静态变量赋值和静态代码块。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "解析阶段一定在初始化前完成吗？",
+      "哪些操作会触发类初始化？"
+    ],
+    "related_knowledge": [
+      "类初始化",
+      "常量池",
+      "字节码验证"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-023.md",
+    "embedding_text": "类加载过程分为哪些阶段？\n\n类加载\n链接\n初始化\n\n先给结论：类加载通常分为加载、验证、准备、解析、初始化这几个阶段。回答时不要只背顺序，更要说明哪些阶段会真正执行静态变量赋值和静态代码块。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n解析阶段一定在初始化前完成吗？\n哪些操作会触发类初始化？"
+  },
+  {
+    "id": "JAVA-T-024",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "jvm",
+      "technical",
+      "双亲委派",
+      "安全性",
+      "类加载器"
+    ],
+    "question": "双亲委派机制解决了什么问题？",
+    "key_points": [
+      "双亲委派",
+      "类加载器",
+      "安全性"
+    ],
+    "answer": "先给结论：双亲委派的核心价值是避免同名类被重复加载，并优先复用上层类加载器已经加载过的核心类。这样既降低类冲突概率，也防止业务代码伪造 JDK 核心类。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "什么时候需要打破双亲委派？",
+      "Tomcat 为什么有自定义类加载体系？"
+    ],
+    "related_knowledge": [
+      "Bootstrap ClassLoader",
+      "扩展加载器",
+      "隔离加载"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-024.md",
+    "embedding_text": "双亲委派机制解决了什么问题？\n\n双亲委派\n类加载器\n安全性\n\n先给结论：双亲委派的核心价值是避免同名类被重复加载，并优先复用上层类加载器已经加载过的核心类。这样既降低类冲突概率，也防止业务代码伪造 JDK 核心类。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n什么时候需要打破双亲委派？\nTomcat 为什么有自定义类加载体系？"
+  },
+  {
+    "id": "JAVA-T-025",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "gc_roots",
+      "java",
+      "jvm",
+      "technical",
+      "可达性分析",
+      "对象回收"
+    ],
+    "question": "什么是 GC Roots？可达性分析为什么重要？",
+    "key_points": [
+      "GC Roots",
+      "可达性分析",
+      "对象回收"
+    ],
+    "answer": "先给结论：GC Roots 是垃圾回收的起点集合，常见包括栈中的引用、静态字段、常量和本地方法引用。JVM 通过从根出发做可达性分析，判断对象是否还在业务可访问链路上。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "哪些对象即使不可达也可能暂时不被回收？",
+      "引用类型对可达性分析有什么影响？"
+    ],
+    "related_knowledge": [
+      "强软弱虚引用",
+      "STW",
+      "根扫描"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-025.md",
+    "embedding_text": "什么是 GC Roots？可达性分析为什么重要？\n\nGC Roots\n可达性分析\n对象回收\n\n先给结论：GC Roots 是垃圾回收的起点集合，常见包括栈中的引用、静态字段、常量和本地方法引用。JVM 通过从根出发做可达性分析，判断对象是否还在业务可访问链路上。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n哪些对象即使不可达也可能暂时不被回收？\n引用类型对可达性分析有什么影响？"
+  },
+  {
+    "id": "JAVA-T-026",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "full_gc",
+      "java",
+      "jvm",
+      "major_gc",
+      "minor_gc",
+      "technical"
+    ],
+    "question": "Minor GC、Major GC 和 Full GC 有什么区别？",
+    "key_points": [
+      "Minor GC",
+      "Major GC",
+      "Full GC"
+    ],
+    "answer": "先给结论：Minor GC 主要回收新生代，通常更频繁且停顿短；Major GC 常指老年代回收；Full GC 则往往包含整个堆和更多元数据区域的整理，成本最高。回答时要强调这些叫法在不同资料里并不完全统一。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么频繁 Minor GC 不一定是坏事？",
+      "什么情况下容易触发 Full GC？"
+    ],
+    "related_knowledge": [
+      "分代回收",
+      "老年代",
+      "停顿时间"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-026.md",
+    "embedding_text": "Minor GC、Major GC 和 Full GC 有什么区别？\n\nMinor GC\nMajor GC\nFull GC\n\n先给结论：Minor GC 主要回收新生代，通常更频繁且停顿短；Major GC 常指老年代回收；Full GC 则往往包含整个堆和更多元数据区域的整理，成本最高。回答时要强调这些叫法在不同资料里并不完全统一。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么频繁 Minor GC 不一定是坏事？\n什么情况下容易触发 Full GC？"
+  },
+  {
+    "id": "JAVA-T-027",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cms",
+      "g1",
+      "java",
+      "jvm",
+      "technical",
+      "停顿控制"
+    ],
+    "question": "CMS 和 G1 的核心区别是什么？",
+    "key_points": [
+      "CMS",
+      "G1",
+      "停顿控制"
+    ],
+    "answer": "先给结论：CMS 更偏向老年代并发回收，追求低停顿，但会有碎片问题；G1 把堆拆成多个 Region，目标是更可预测地控制停顿时间。真正比较时要从堆大小、碎片、调优复杂度和停顿目标一起说。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么 CMS 会产生内存碎片？",
+      "G1 的 Mixed GC 是什么？"
+    ],
+    "related_knowledge": [
+      "Region",
+      "并发标记",
+      "停顿目标"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-027.md",
+    "embedding_text": "CMS 和 G1 的核心区别是什么？\n\nCMS\nG1\n停顿控制\n\n先给结论：CMS 更偏向老年代并发回收，追求低停顿，但会有碎片问题；G1 把堆拆成多个 Region，目标是更可预测地控制停顿时间。真正比较时要从堆大小、碎片、调优复杂度和停顿目标一起说。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么 CMS 会产生内存碎片？\nG1 的 Mixed GC 是什么？"
+  },
+  {
+    "id": "JAVA-T-028",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "JVM 调优",
+      "java",
+      "jmap",
+      "jstat",
+      "jvm",
+      "technical"
+    ],
+    "question": "JVM 调优时常看的指标和工具有哪些？",
+    "key_points": [
+      "JVM 调优",
+      "jstat",
+      "jmap"
+    ],
+    "answer": "先给结论：JVM 调优不是盲目改参数，通常先看堆使用、Young/Old GC 次数与耗时、线程状态、对象分布和应用 RT。常用工具包括 jstat、jmap、jstack、MAT、Arthas，以及应用侧监控。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么调优前要先明确目标是吞吐还是停顿？",
+      "线上抓 dump 文件要注意什么？"
+    ],
+    "related_knowledge": [
+      "jstack",
+      "MAT",
+      "Arthas"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-028.md",
+    "embedding_text": "JVM 调优时常看的指标和工具有哪些？\n\nJVM 调优\njstat\njmap\n\n先给结论：JVM 调优不是盲目改参数，通常先看堆使用、Young/Old GC 次数与耗时、线程状态、对象分布和应用 RT。常用工具包括 jstat、jmap、jstack、MAT、Arthas，以及应用侧监控。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么调优前要先明确目标是吞吐还是停顿？\n线上抓 dump 文件要注意什么？"
+  },
+  {
+    "id": "JAVA-T-029",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "java",
+      "jvm",
+      "technical",
+      "对象年龄",
+      "晋升",
+      "老年代"
+    ],
+    "question": "对象什么时候会进入老年代？",
+    "key_points": [
+      "晋升",
+      "老年代",
+      "对象年龄"
+    ],
+    "answer": "先给结论：对象进入老年代常见有几种路径：年龄达到阈值、大对象直接进入老年代、Survivor 放不下时动态晋升。面试里要把“年龄阈值”和“空间担保”这些条件一起说完整。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "什么是动态对象年龄判定？",
+      "为什么大对象可能直接进入老年代？"
+    ],
+    "related_knowledge": [
+      "Survivor",
+      "晋升阈值",
+      "空间分配担保"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-029.md",
+    "embedding_text": "对象什么时候会进入老年代？\n\n晋升\n老年代\n对象年龄\n\n先给结论：对象进入老年代常见有几种路径：年龄达到阈值、大对象直接进入老年代、Survivor 放不下时动态晋升。面试里要把“年龄阈值”和“空间担保”这些条件一起说完整。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n什么是动态对象年龄判定？\n为什么大对象可能直接进入老年代？"
+  },
+  {
+    "id": "JAVA-T-030",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "dump",
+      "java",
+      "jvm",
+      "oom",
+      "technical",
+      "排查"
+    ],
+    "question": "JVM 常见 OOM 类型有哪些？你会怎么排查？",
+    "key_points": [
+      "OOM",
+      "排查",
+      "dump"
+    ],
+    "answer": "先给结论：排查 OOM 时，先分清是堆、元空间、直接内存还是线程数打满，再结合日志、监控和 dump 文件定位。好的回答应体现“先确认类型，再找增长源头，最后回到代码和流量模型”的思路。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "堆 OOM 和 Metaspace OOM 的排查路径有什么不同？",
+      "为什么直接增大堆不一定能解决问题？"
+    ],
+    "related_knowledge": [
+      "heap dump",
+      "MAT",
+      "线程分析"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-030.md",
+    "embedding_text": "JVM 常见 OOM 类型有哪些？你会怎么排查？\n\nOOM\n排查\ndump\n\n先给结论：排查 OOM 时，先分清是堆、元空间、直接内存还是线程数打满，再结合日志、监控和 dump 文件定位。好的回答应体现“先确认类型，再找增长源头，最后回到代码和流量模型”的思路。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n堆 OOM 和 Metaspace OOM 的排查路径有什么不同？\n为什么直接增大堆不一定能解决问题？"
+  },
+  {
+    "id": "JAVA-T-031",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "g1",
+      "java",
+      "jvm",
+      "region",
+      "remembered_set",
+      "technical"
+    ],
+    "question": "G1 的 Region、Remembered Set 和 Mixed GC 是怎么配合工作的？",
+    "key_points": [
+      "G1",
+      "Region",
+      "Remembered Set"
+    ],
+    "answer": "先给结论：G1 把堆切成很多 Region，再借助 Remembered Set 记录跨 Region 引用，避免每次回收都全堆扫描。Mixed GC 则是在年轻代回收时顺带回收一部分收益高的老年代 Region，以平衡吞吐和停顿。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "Remembered Set 为什么会占内存？",
+      "G1 为什么适合大堆场景？"
+    ],
+    "related_knowledge": [
+      "跨代引用",
+      "写屏障",
+      "Mixed GC"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-031.md",
+    "embedding_text": "G1 的 Region、Remembered Set 和 Mixed GC 是怎么配合工作的？\n\nG1\nRegion\nRemembered Set\n\n先给结论：G1 把堆切成很多 Region，再借助 Remembered Set 记录跨 Region 引用，避免每次回收都全堆扫描。Mixed GC 则是在年轻代回收时顺带回收一部分收益高的老年代 Region，以平衡吞吐和停顿。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\nRemembered Set 为什么会占内存？\nG1 为什么适合大堆场景？"
+  },
+  {
+    "id": "JAVA-T-032",
+    "role": "java",
+    "type": "technical",
+    "topic": "jvm",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "JVM 参数",
+      "java",
+      "jvm",
+      "technical",
+      "停顿时间",
+      "吞吐量"
+    ],
+    "question": "JVM 参数如何在吞吐量、停顿时间和内存占用之间做取舍？",
+    "key_points": [
+      "JVM 参数",
+      "吞吐量",
+      "停顿时间"
+    ],
+    "answer": "先给结论：参数选择本质是业务目标的取舍：批处理更看重吞吐量，在线接口更看重停顿时间，容器环境还要考虑内存上限。好的回答不是背参数名，而是能把业务 SLA 和 GC 行为联系起来。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。",
+    "follow_ups": [
+      "为什么低延迟系统不一定适合把堆设得很大？",
+      "容器环境下 JVM 参数还要关注什么？"
+    ],
+    "related_knowledge": [
+      "SLA",
+      "GC 策略",
+      "容器感知"
+    ],
+    "original_md_path": "question_bank/java/01_technical/jvm/JAVA-T-032.md",
+    "embedding_text": "JVM 参数如何在吞吐量、停顿时间和内存占用之间做取舍？\n\nJVM 参数\n吞吐量\n停顿时间\n\n先给结论：参数选择本质是业务目标的取舍：批处理更看重吞吐量，在线接口更看重停顿时间，容器环境还要考虑内存上限。好的回答不是背参数名，而是能把业务 SLA 和 GC 行为联系起来。\n\n面试里比较稳的表达方式是先把概念边界说清，再补充底层机制、适用场景和常见误区。这样既能证明你不是只背过定义，也能体现你知道它为什么会影响真实系统设计和编码决策。\n\n为什么低延迟系统不一定适合把堆设得很大？\n容器环境下 JVM 参数还要关注什么？"
+  }
+]

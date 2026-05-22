@@ -1,0 +1,342 @@
+[
+  {
+    "id": "CPP-T-031",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "technical",
+      "堆",
+      "栈",
+      "生命周期"
+    ],
+    "question": "栈上对象和堆上对象有什么区别？",
+    "key_points": [
+      "栈",
+      "堆",
+      "生命周期"
+    ],
+    "answer": "先给结论：栈上对象通常随作用域自动创建和销毁，分配释放成本低；堆上对象需要显式管理或借助智能指针，生命周期更灵活。实际工程里，优先使用栈对象和 RAII 往往更安全。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么并不是所有大对象都必须放堆上？",
+      "栈空间过大时会遇到什么问题？"
+    ],
+    "related_knowledge": [
+      "作用域",
+      "生命周期",
+      "RAII"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-031.md",
+    "embedding_text": "栈上对象和堆上对象有什么区别？\n\n栈\n堆\n生命周期\n\n先给结论：栈上对象通常随作用域自动创建和销毁，分配释放成本低；堆上对象需要显式管理或借助智能指针，生命周期更灵活。实际工程里，优先使用栈对象和 RAII 往往更安全。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么并不是所有大对象都必须放堆上？\n栈空间过大时会遇到什么问题？"
+  },
+  {
+    "id": "CPP-T-032",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "delete",
+      "malloc",
+      "memory_management",
+      "new",
+      "technical"
+    ],
+    "question": "new/delete 和 malloc/free 有什么核心区别？",
+    "key_points": [
+      "new",
+      "delete",
+      "malloc"
+    ],
+    "answer": "先给结论：malloc/free 是 C 风格内存分配接口，只管字节块；new/delete 除了分配释放内存，还会负责对象构造和析构。C++ 里如果对象有非平凡构造或析构，混用两套体系非常危险。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "placement new 和普通 new 的关系是什么？",
+      "new 失败时和 malloc 失败时的行为有什么区别？"
+    ],
+    "related_knowledge": [
+      "构造函数",
+      "析构函数",
+      "异常行为"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-032.md",
+    "embedding_text": "new/delete 和 malloc/free 有什么核心区别？\n\nnew\ndelete\nmalloc\n\n先给结论：malloc/free 是 C 风格内存分配接口，只管字节块；new/delete 除了分配释放内存，还会负责对象构造和析构。C++ 里如果对象有非平凡构造或析构，混用两套体系非常危险。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nplacement new 和普通 new 的关系是什么？\nnew 失败时和 malloc 失败时的行为有什么区别？"
+  },
+  {
+    "id": "CPP-T-033",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "shared_ptr",
+      "technical",
+      "unique_ptr",
+      "智能指针"
+    ],
+    "question": "unique_ptr、shared_ptr 和 weak_ptr 分别适合什么场景？",
+    "key_points": [
+      "智能指针",
+      "unique_ptr",
+      "shared_ptr"
+    ],
+    "answer": "先给结论：unique_ptr 表达独占所有权，shared_ptr 表达共享所有权，weak_ptr 用来观察 shared_ptr 管理的对象而不增加引用计数。答题时要强调：智能指针不是越多越好，关键是正确表达所有权关系。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么默认应优先考虑 unique_ptr？",
+      "weak_ptr 为什么不参与对象生命周期拥有？"
+    ],
+    "related_knowledge": [
+      "所有权",
+      "引用计数",
+      "资源管理"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-033.md",
+    "embedding_text": "unique_ptr、shared_ptr 和 weak_ptr 分别适合什么场景？\n\n智能指针\nunique_ptr\nshared_ptr\n\n先给结论：unique_ptr 表达独占所有权，shared_ptr 表达共享所有权，weak_ptr 用来观察 shared_ptr 管理的对象而不增加引用计数。答题时要强调：智能指针不是越多越好，关键是正确表达所有权关系。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么默认应优先考虑 unique_ptr？\nweak_ptr 为什么不参与对象生命周期拥有？"
+  },
+  {
+    "id": "CPP-T-034",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "technical",
+      "内存安全",
+      "悬空指针",
+      "野指针"
+    ],
+    "question": "什么是悬空指针和野指针？如何在工程里避免？",
+    "key_points": [
+      "悬空指针",
+      "野指针",
+      "内存安全"
+    ],
+    "answer": "先给结论：悬空指针通常指原来有效、后来指向的对象已经释放；野指针则更强调从一开始就没有初始化或没有可靠来源。避免它们的关键是减少裸指针所有权管理、明确生命周期，并在边界处优先使用 RAII 封装。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "把指针置空为什么不是万能解法？",
+      "智能指针能否完全杜绝悬空引用问题？"
+    ],
+    "related_knowledge": [
+      "生命周期",
+      "裸指针",
+      "所有权约束"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-034.md",
+    "embedding_text": "什么是悬空指针和野指针？如何在工程里避免？\n\n悬空指针\n野指针\n内存安全\n\n先给结论：悬空指针通常指原来有效、后来指向的对象已经释放；野指针则更强调从一开始就没有初始化或没有可靠来源。避免它们的关键是减少裸指针所有权管理、明确生命周期，并在边界处优先使用 RAII 封装。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n把指针置空为什么不是万能解法？\n智能指针能否完全杜绝悬空引用问题？"
+  },
+  {
+    "id": "CPP-T-035",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "rule_of_five",
+      "rule_of_three",
+      "rule_of_zero",
+      "technical"
+    ],
+    "question": "Rule of Three、Rule of Five 和 Rule of Zero 应该怎么理解？",
+    "key_points": [
+      "Rule of Three",
+      "Rule of Five",
+      "Rule of Zero"
+    ],
+    "answer": "先给结论：这些规则本质都在提醒你：一旦类自己接管资源，就要认真考虑拷贝、移动和析构的一致性；如果能把资源管理交给标准库类型，就尽量让编译器生成默认特殊成员函数。现代 C++ 更鼓励 Rule of Zero。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "什么时候显式 default 或 delete 这些特殊成员函数更合适？",
+      "为什么 Rule of Zero 更利于维护？"
+    ],
+    "related_knowledge": [
+      "特殊成员函数",
+      "资源管理",
+      "现代 C++"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-035.md",
+    "embedding_text": "Rule of Three、Rule of Five 和 Rule of Zero 应该怎么理解？\n\nRule of Three\nRule of Five\nRule of Zero\n\n先给结论：这些规则本质都在提醒你：一旦类自己接管资源，就要认真考虑拷贝、移动和析构的一致性；如果能把资源管理交给标准库类型，就尽量让编译器生成默认特殊成员函数。现代 C++ 更鼓励 Rule of Zero。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n什么时候显式 default 或 delete 这些特殊成员函数更合适？\n为什么 Rule of Zero 更利于维护？"
+  },
+  {
+    "id": "CPP-T-036",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "technical",
+      "性能",
+      "移动语义",
+      "资源转移"
+    ],
+    "question": "移动语义为什么能提升性能？它的边界在哪里？",
+    "key_points": [
+      "移动语义",
+      "资源转移",
+      "性能"
+    ],
+    "answer": "先给结论：移动语义的关键不是‘快’，而是允许对象把内部资源所有权转交给新对象，避免昂贵的深拷贝。它最适合拥有动态资源的类型，但如果对象本身很轻量，收益就未必明显。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "std::move 为什么本身不移动任何东西？",
+      "为什么移动后对象仍要保持有效状态？"
+    ],
+    "related_knowledge": [
+      "右值引用",
+      "资源转移",
+      "轻重对象"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-036.md",
+    "embedding_text": "移动语义为什么能提升性能？它的边界在哪里？\n\n移动语义\n资源转移\n性能\n\n先给结论：移动语义的关键不是‘快’，而是允许对象把内部资源所有权转交给新对象，避免昂贵的深拷贝。它最适合拥有动态资源的类型，但如果对象本身很轻量，收益就未必明显。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nstd::move 为什么本身不移动任何东西？\n为什么移动后对象仍要保持有效状态？"
+  },
+  {
+    "id": "CPP-T-037",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "padding",
+      "technical",
+      "内存布局",
+      "对齐"
+    ],
+    "question": "对象对齐、padding 和 sizeof 为什么会影响内存布局？",
+    "key_points": [
+      "对齐",
+      "padding",
+      "内存布局"
+    ],
+    "answer": "先给结论：编译器会按对齐要求插入填充字节，以提升访问效率并满足平台约束。所以成员声明顺序、目标平台和类型宽度都会影响 sizeof 结果。性能敏感结构体里，这往往直接关系到缓存命中和传输开销。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么调整成员顺序可能显著改变 sizeof？",
+      "packed 结构为什么要谨慎使用？"
+    ],
+    "related_knowledge": [
+      "缓存行",
+      "结构体布局",
+      "对齐规则"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-037.md",
+    "embedding_text": "对象对齐、padding 和 sizeof 为什么会影响内存布局？\n\n对齐\npadding\n内存布局\n\n先给结论：编译器会按对齐要求插入填充字节，以提升访问效率并满足平台约束。所以成员声明顺序、目标平台和类型宽度都会影响 sizeof 结果。性能敏感结构体里，这往往直接关系到缓存命中和传输开销。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么调整成员顺序可能显著改变 sizeof？\npacked 结构为什么要谨慎使用？"
+  },
+  {
+    "id": "CPP-T-038",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "shared_ptr",
+      "technical",
+      "内存泄漏",
+      "循环引用"
+    ],
+    "question": "shared_ptr 循环引用为什么会导致对象无法释放？",
+    "key_points": [
+      "shared_ptr",
+      "循环引用",
+      "内存泄漏"
+    ],
+    "answer": "先给结论：shared_ptr 基于引用计数释放对象，只要计数不归零，对象就不会析构。两个对象互相持有 shared_ptr 时，即使外部都不再引用，它们的计数也可能互相撑住，因此需要用 weak_ptr 打破环。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么父子节点关系常常要引入 weak_ptr？",
+      "循环引用和普通内存泄漏在排查上有什么差别？"
+    ],
+    "related_knowledge": [
+      "引用计数",
+      "weak_ptr",
+      "对象图"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-038.md",
+    "embedding_text": "shared_ptr 循环引用为什么会导致对象无法释放？\n\nshared_ptr\n循环引用\n内存泄漏\n\n先给结论：shared_ptr 基于引用计数释放对象，只要计数不归零，对象就不会析构。两个对象互相持有 shared_ptr 时，即使外部都不再引用，它们的计数也可能互相撑住，因此需要用 weak_ptr 打破环。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么父子节点关系常常要引入 weak_ptr？\n循环引用和普通内存泄漏在排查上有什么差别？"
+  },
+  {
+    "id": "CPP-T-039",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "placement_new",
+      "technical",
+      "对象重建",
+      "手动生命周期"
+    ],
+    "question": "placement new 适合什么场景？使用时有什么风险？",
+    "key_points": [
+      "placement new",
+      "对象重建",
+      "手动生命周期"
+    ],
+    "answer": "先给结论：placement new 允许你在一块已分配好的内存上原地构造对象，常见于对象池、共享内存或自定义容器。它的风险在于对象生命周期需要你手动管理，析构和重建顺序一旦处理错，问题会非常隐蔽。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "placement new 为什么通常要配合显式析构？",
+      "它和普通 new 的职责边界有什么不同？"
+    ],
+    "related_knowledge": [
+      "对象池",
+      "显式析构",
+      "自定义内存"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-039.md",
+    "embedding_text": "placement new 适合什么场景？使用时有什么风险？\n\nplacement new\n对象重建\n手动生命周期\n\n先给结论：placement new 允许你在一块已分配好的内存上原地构造对象，常见于对象池、共享内存或自定义容器。它的风险在于对象生命周期需要你手动管理，析构和重建顺序一旦处理错，问题会非常隐蔽。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nplacement new 为什么通常要配合显式析构？\n它和普通 new 的职责边界有什么不同？"
+  },
+  {
+    "id": "CPP-T-040",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "memory_management",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "memory_management",
+      "technical",
+      "use_after_free",
+      "内存泄漏",
+      "排查工具"
+    ],
+    "question": "线上遇到内存泄漏和 use-after-free 时，你会如何定位？",
+    "key_points": [
+      "内存泄漏",
+      "use-after-free",
+      "排查工具"
+    ],
+    "answer": "先给结论：这类问题通常要借助工具和证据链一起定位：内存泄漏更看增长对象和持有路径，use-after-free 更看访问时机和生命周期失配。稳定做法是先用 Sanitizer、valgrind 或 core dump 复现，再结合代码路径收缩范围。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "AddressSanitizer 和 valgrind 的适用差异是什么？",
+      "为什么有些 use-after-free 只在线上高并发下出现？"
+    ],
+    "related_knowledge": [
+      "ASan",
+      "valgrind",
+      "core dump"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/memory_management/CPP-T-040.md",
+    "embedding_text": "线上遇到内存泄漏和 use-after-free 时，你会如何定位？\n\n内存泄漏\nuse-after-free\n排查工具\n\n先给结论：这类问题通常要借助工具和证据链一起定位：内存泄漏更看增长对象和持有路径，use-after-free 更看访问时机和生命周期失配。稳定做法是先用 Sanitizer、valgrind 或 core dump 复现，再结合代码路径收缩范围。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nAddressSanitizer 和 valgrind 的适用差异是什么？\n为什么有些 use-after-free 只在线上高并发下出现？"
+  }
+]

@@ -1,0 +1,15 @@
+# Install from repo root:
+#   pip install -r requirements.txt
+#
+# Main backend app dependencies.
+-r backend/requirements.txt
+#
+# Repo-level data preparation utilities now live under `interview_system/`.
+# Notes:
+# - `playwright` still needs a one-time browser install:
+#     playwright install
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+playwright>=1.49,<2
+chromadb>=0.5,<1
+openai>=1.0,<2

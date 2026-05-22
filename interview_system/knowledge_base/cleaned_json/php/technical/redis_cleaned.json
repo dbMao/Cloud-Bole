@@ -1,0 +1,266 @@
+[
+  {
+    "id": "PHP-T-047",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "data_structure",
+      "php",
+      "redis",
+      "redis_basic",
+      "technical"
+    ],
+    "question": "Redis 的 String、Hash、List、Set、ZSet 分别适合什么场景？",
+    "key_points": [
+      "基础数据结构",
+      "业务建模",
+      "结构选择"
+    ],
+    "answer": "先讲结论：这些结构的区别不只是 API 不同，而是它们适合的数据访问模式不同。String 适合简单 KV，Hash 适合对象字段，List 适合顺序队列，Set 适合去重集合，ZSet 适合带权重排序。\n\n在工程里，实际业务里选结构时要看是否需要范围排序、去重、随机访问、计数或对象拆分。\n\n容易踩坑的是 如果只会背定义，不会把结构和业务场景对应起来，回答就不够落地。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "排行榜为什么常用 ZSet？",
+      "对象缓存为什么常有人用 Hash？"
+    ],
+    "related_knowledge": [
+      "Redis 数据结构",
+      "排行榜",
+      "对象缓存"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-047.md",
+    "embedding_text": "Redis 的 String、Hash、List、Set、ZSet 分别适合什么场景？\n\n基础数据结构\n业务建模\n结构选择\n\n先讲结论：这些结构的区别不只是 API 不同，而是它们适合的数据访问模式不同。String 适合简单 KV，Hash 适合对象字段，List 适合顺序队列，Set 适合去重集合，ZSet 适合带权重排序。\n\n在工程里，实际业务里选结构时要看是否需要范围排序、去重、随机访问、计数或对象拆分。\n\n容易踩坑的是 如果只会背定义，不会把结构和业务场景对应起来，回答就不够落地。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n排行榜为什么常用 ZSet？\n对象缓存为什么常有人用 Hash？"
+  },
+  {
+    "id": "PHP-T-048",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cache_issue",
+      "high_concurrency",
+      "php",
+      "redis",
+      "technical"
+    ],
+    "question": "缓存穿透、击穿、雪崩分别是什么意思？",
+    "key_points": [
+      "缓存常见问题",
+      "高并发风险",
+      "治理思路"
+    ],
+    "answer": "先讲结论：穿透是查不存在的数据、击穿是热点 key 失效瞬间被打穿、雪崩是大量 key 同时失效或缓存整体不可用。\n\n在工程里，三者都可能把压力重新打到数据库，但触发条件和治理手段不完全相同，比如布隆过滤、互斥重建、随机过期和多级降级。\n\n容易踩坑的是 面试里容易失分的地方是把三个概念混成一个“大缓存问题”。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "热点 key 击穿为什么常见于爆款商品？",
+      "随机过期时间为什么能缓解雪崩？"
+    ],
+    "related_knowledge": [
+      "缓存穿透",
+      "缓存击穿",
+      "缓存雪崩"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-048.md",
+    "embedding_text": "缓存穿透、击穿、雪崩分别是什么意思？\n\n缓存常见问题\n高并发风险\n治理思路\n\n先讲结论：穿透是查不存在的数据、击穿是热点 key 失效瞬间被打穿、雪崩是大量 key 同时失效或缓存整体不可用。\n\n在工程里，三者都可能把压力重新打到数据库，但触发条件和治理手段不完全相同，比如布隆过滤、互斥重建、随机过期和多级降级。\n\n容易踩坑的是 面试里容易失分的地方是把三个概念混成一个“大缓存问题”。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n热点 key 击穿为什么常见于爆款商品？\n随机过期时间为什么能缓解雪崩？"
+  },
+  {
+    "id": "PHP-T-049",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "persistence",
+      "php",
+      "rdb_aof",
+      "redis",
+      "technical"
+    ],
+    "question": "Redis 的 RDB 和 AOF 持久化机制分别适合什么场景？",
+    "key_points": [
+      "持久化方式",
+      "恢复速度与数据安全",
+      "运维权衡"
+    ],
+    "answer": "先讲结论：RDB 更像定期快照，恢复速度通常更快；AOF 记录写命令，数据完整性通常更好。很多生产环境会结合两者取平衡。\n\n在工程里，如果业务更看重启动恢复速度、备份迁移，RDB 很有价值；如果更看重故障时的数据损失窗口，AOF 更重要。\n\n容易踩坑的是 回答这题时最好顺带提到重写、刷盘策略和性能影响，而不是只说一个快、一个安全。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "AOF 重写是为了解决什么问题？",
+      "为什么混合持久化在一些场景里更常见？"
+    ],
+    "related_knowledge": [
+      "RDB",
+      "AOF",
+      "持久化"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-049.md",
+    "embedding_text": "Redis 的 RDB 和 AOF 持久化机制分别适合什么场景？\n\n持久化方式\n恢复速度与数据安全\n运维权衡\n\n先讲结论：RDB 更像定期快照，恢复速度通常更快；AOF 记录写命令，数据完整性通常更好。很多生产环境会结合两者取平衡。\n\n在工程里，如果业务更看重启动恢复速度、备份迁移，RDB 很有价值；如果更看重故障时的数据损失窗口，AOF 更重要。\n\n容易踩坑的是 回答这题时最好顺带提到重写、刷盘策略和性能影响，而不是只说一个快、一个安全。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\nAOF 重写是为了解决什么问题？\n为什么混合持久化在一些场景里更常见？"
+  },
+  {
+    "id": "PHP-T-050",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "eviction",
+      "expire",
+      "php",
+      "redis",
+      "technical"
+    ],
+    "question": "Redis 的过期删除和内存淘汰策略分别在解决什么问题？",
+    "key_points": [
+      "过期机制",
+      "内存控制",
+      "缓存稳定性"
+    ],
+    "answer": "先讲结论：过期删除解决的是 key 到期后何时清理的问题，内存淘汰解决的是内存达到上限后该留下谁、淘汰谁的问题。\n\n在工程里，这两个机制都会影响缓存命中率和系统稳定性，所以配置时要结合业务访问特征、热数据分布和可接受的数据丢失范围。\n\n容易踩坑的是 很多人只记住几个淘汰策略名字，却说不出为什么业务要选 LRU、LFU 或 noeviction。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "过期 key 为什么不一定会立刻被删除？",
+      "LFU 和 LRU 的适用差别是什么？"
+    ],
+    "related_knowledge": [
+      "过期删除",
+      "淘汰策略",
+      "内存上限"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-050.md",
+    "embedding_text": "Redis 的过期删除和内存淘汰策略分别在解决什么问题？\n\n过期机制\n内存控制\n缓存稳定性\n\n先讲结论：过期删除解决的是 key 到期后何时清理的问题，内存淘汰解决的是内存达到上限后该留下谁、淘汰谁的问题。\n\n在工程里，这两个机制都会影响缓存命中率和系统稳定性，所以配置时要结合业务访问特征、热数据分布和可接受的数据丢失范围。\n\n容易踩坑的是 很多人只记住几个淘汰策略名字，却说不出为什么业务要选 LRU、LFU 或 noeviction。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n过期 key 为什么不一定会立刻被删除？\nLFU 和 LRU 的适用差别是什么？"
+  },
+  {
+    "id": "PHP-T-051",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "distributed_lock",
+      "lua",
+      "php",
+      "redis",
+      "technical"
+    ],
+    "question": "用 Redis 做分布式锁时，为什么不能只会 `setnx` 就结束？",
+    "key_points": [
+      "分布式锁正确性",
+      "过期时间",
+      "误删问题"
+    ],
+    "answer": "先讲结论：分布式锁要同时考虑加锁原子性、过期时间、业务超时、释放时只删自己的锁以及异常恢复，单靠一个 `setnx` 不足以保证安全。\n\n在工程里，工程上通常会用 `SET key value NX EX` 这类原子命令，并在释放时校验 value，避免把别人后来加上的锁删掉。\n\n容易踩坑的是 如果业务本身对一致性要求极高，还要重新评估 Redis 锁是不是合适，而不是默认它万能。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么释放锁时要校验唯一 value？",
+      "哪些场景不适合只靠 Redis 锁保证一致性？"
+    ],
+    "related_knowledge": [
+      "分布式锁",
+      "SET NX EX",
+      "Lua 校验删除"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-051.md",
+    "embedding_text": "用 Redis 做分布式锁时，为什么不能只会 `setnx` 就结束？\n\n分布式锁正确性\n过期时间\n误删问题\n\n先讲结论：分布式锁要同时考虑加锁原子性、过期时间、业务超时、释放时只删自己的锁以及异常恢复，单靠一个 `setnx` 不足以保证安全。\n\n在工程里，工程上通常会用 `SET key value NX EX` 这类原子命令，并在释放时校验 value，避免把别人后来加上的锁删掉。\n\n容易踩坑的是 如果业务本身对一致性要求极高，还要重新评估 Redis 锁是不是合适，而不是默认它万能。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么释放锁时要校验唯一 value？\n哪些场景不适合只靠 Redis 锁保证一致性？"
+  },
+  {
+    "id": "PHP-T-052",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "big_key",
+      "hot_key",
+      "php",
+      "redis",
+      "technical"
+    ],
+    "question": "什么是 Redis 的 big key 和 hot key？为什么它们会带来问题？",
+    "key_points": [
+      "热点与大对象问题",
+      "单线程特性",
+      "治理手段"
+    ],
+    "answer": "先讲结论：big key 指单个 key 数据量过大，hot key 指访问过于集中。前者会拖慢序列化、网络传输和删除操作，后者会把单个节点打成瓶颈。\n\n在工程里，这在商品详情、配置中心、排行榜和秒杀场景里都很常见，所以需要提前做拆分、分片、过期治理和监控。\n\n容易踩坑的是 很多线上抖动不是 Redis 整体不行，而是少数 key 把系统拖住了。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "删除 big key 为什么有时会卡顿？",
+      "hot key 常见的缓解手段有哪些？"
+    ],
+    "related_knowledge": [
+      "big key",
+      "hot key",
+      "热点治理"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-052.md",
+    "embedding_text": "什么是 Redis 的 big key 和 hot key？为什么它们会带来问题？\n\n热点与大对象问题\n单线程特性\n治理手段\n\n先讲结论：big key 指单个 key 数据量过大，hot key 指访问过于集中。前者会拖慢序列化、网络传输和删除操作，后者会把单个节点打成瓶颈。\n\n在工程里，这在商品详情、配置中心、排行榜和秒杀场景里都很常见，所以需要提前做拆分、分片、过期治理和监控。\n\n容易踩坑的是 很多线上抖动不是 Redis 整体不行，而是少数 key 把系统拖住了。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n删除 big key 为什么有时会卡顿？\nhot key 常见的缓解手段有哪些？"
+  },
+  {
+    "id": "PHP-T-053",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cache_consistency",
+      "double_write",
+      "php",
+      "redis",
+      "technical"
+    ],
+    "question": "Redis 和 MySQL 双写时，为什么容易出现数据不一致？",
+    "key_points": [
+      "缓存一致性",
+      "双写顺序",
+      "失败补偿"
+    ],
+    "answer": "先讲结论：只要涉及两个系统写入，就会面临顺序、失败重试和延迟传播问题，所以不一致不是偶发现象，而是必须设计面对的常态。\n\n在工程里，常见做法是先更新数据库再删缓存、延迟双删、订阅 binlog 或消息做异步修正，但每种方案都有窗口期和复杂度。\n\n容易踩坑的是 如果面试里只说“先删缓存再改库”或“先改库再删缓存”而不讨论失败场景，回答通常不够完整。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么删除缓存往往比直接更新缓存更常见？",
+      "延迟双删的价值和局限分别是什么？"
+    ],
+    "related_knowledge": [
+      "缓存一致性",
+      "双写顺序",
+      "binlog 同步"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-053.md",
+    "embedding_text": "Redis 和 MySQL 双写时，为什么容易出现数据不一致？\n\n缓存一致性\n双写顺序\n失败补偿\n\n先讲结论：只要涉及两个系统写入，就会面临顺序、失败重试和延迟传播问题，所以不一致不是偶发现象，而是必须设计面对的常态。\n\n在工程里，常见做法是先更新数据库再删缓存、延迟双删、订阅 binlog 或消息做异步修正，但每种方案都有窗口期和复杂度。\n\n容易踩坑的是 如果面试里只说“先删缓存再改库”或“先改库再删缓存”而不讨论失败场景，回答通常不够完整。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么删除缓存往往比直接更新缓存更常见？\n延迟双删的价值和局限分别是什么？"
+  },
+  {
+    "id": "PHP-T-054",
+    "role": "php",
+    "type": "technical",
+    "topic": "redis",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "flash_sale",
+      "inventory",
+      "php",
+      "redis",
+      "technical"
+    ],
+    "question": "秒杀或热点库存场景下，Redis 层通常要怎样设计才能既快又稳？",
+    "key_points": [
+      "热点库存设计",
+      "削峰与限流",
+      "一致性边界"
+    ],
+    "answer": "先讲结论：热点库存场景里，Redis 常用于承接高并发读写和快速扣减，但它不能单独解决所有一致性问题。\n\n在工程里，设计上通常会配合预热库存、Lua 原子扣减、请求限流、异步下单、幂等校验和失败回补，让热点流量先在缓存层被收敛。\n\n容易踩坑的是 关键不是“把库存放 Redis 就完了”，而是明确 Redis 在整个秒杀链路里承担的是削峰、判定还是最终落库前置校验。。面试回答时，最好把原理、适用场景和成本一起说出来。",
+    "follow_ups": [
+      "为什么秒杀系统里常会配合消息队列？",
+      "库存回补通常在哪些失败场景下发生？"
+    ],
+    "related_knowledge": [
+      "秒杀系统",
+      "Lua 原子扣减",
+      "异步削峰"
+    ],
+    "original_md_path": "question_bank/php/01_technical/redis/PHP-T-054.md",
+    "embedding_text": "秒杀或热点库存场景下，Redis 层通常要怎样设计才能既快又稳？\n\n热点库存设计\n削峰与限流\n一致性边界\n\n先讲结论：热点库存场景里，Redis 常用于承接高并发读写和快速扣减，但它不能单独解决所有一致性问题。\n\n在工程里，设计上通常会配合预热库存、Lua 原子扣减、请求限流、异步下单、幂等校验和失败回补，让热点流量先在缓存层被收敛。\n\n容易踩坑的是 关键不是“把库存放 Redis 就完了”，而是明确 Redis 在整个秒杀链路里承担的是削峰、判定还是最终落库前置校验。。面试回答时，最好把原理、适用场景和成本一起说出来。\n\n为什么秒杀系统里常会配合消息队列？\n库存回补通常在哪些失败场景下发生？"
+  }
+]

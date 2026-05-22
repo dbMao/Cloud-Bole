@@ -1,0 +1,342 @@
+[
+  {
+    "id": "CPP-T-021",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "deque",
+      "list",
+      "stl",
+      "technical",
+      "vector"
+    ],
+    "question": "vector、deque 和 list 分别适合什么场景？",
+    "key_points": [
+      "vector",
+      "deque",
+      "list"
+    ],
+    "answer": "先给结论：vector 连续内存、缓存友好、随机访问快，是默认首选；deque 适合头尾都频繁操作；list 适合在已知位置插入删除，但内存局部性差、额外指针开销大。工程里 list 的使用远比很多人想象得少。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么很多场景即使频繁插入也未必首选 list？",
+      "deque 和 vector 在内存布局上有什么不同？"
+    ],
+    "related_knowledge": [
+      "连续内存",
+      "缓存友好",
+      "随机访问"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-021.md",
+    "embedding_text": "vector、deque 和 list 分别适合什么场景？\n\nvector\ndeque\nlist\n\n先给结论：vector 连续内存、缓存友好、随机访问快，是默认首选；deque 适合头尾都频繁操作；list 适合在已知位置插入删除，但内存局部性差、额外指针开销大。工程里 list 的使用远比很多人想象得少。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么很多场景即使频繁插入也未必首选 list？\ndeque 和 vector 在内存布局上有什么不同？"
+  },
+  {
+    "id": "CPP-T-022",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "map",
+      "stl",
+      "technical",
+      "unordered_map",
+      "有序性"
+    ],
+    "question": "map 和 unordered_map 该如何选？",
+    "key_points": [
+      "map",
+      "unordered_map",
+      "有序性"
+    ],
+    "answer": "先给结论：如果需要有序遍历、范围查询或稳定的复杂度上界，map 更合适；如果更看重平均查找效率且不需要顺序，unordered_map 常常更合适。面试里别忘了补充哈希质量和最坏情况退化。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 unordered_map 不一定总比 map 快？",
+      "什么时候有序性本身就是功能需求？"
+    ],
+    "related_knowledge": [
+      "红黑树",
+      "哈希表",
+      "最坏复杂度"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-022.md",
+    "embedding_text": "map 和 unordered_map 该如何选？\n\nmap\nunordered_map\n有序性\n\n先给结论：如果需要有序遍历、范围查询或稳定的复杂度上界，map 更合适；如果更看重平均查找效率且不需要顺序，unordered_map 常常更合适。面试里别忘了补充哈希质量和最坏情况退化。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 unordered_map 不一定总比 map 快？\n什么时候有序性本身就是功能需求？"
+  },
+  {
+    "id": "CPP-T-023",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "multiset",
+      "set",
+      "stl",
+      "technical",
+      "unordered_set"
+    ],
+    "question": "set、multiset 和 unordered_set 各自适合什么场景？",
+    "key_points": [
+      "set",
+      "multiset",
+      "unordered_set"
+    ],
+    "answer": "先给结论：set 适合去重且保持有序，multiset 允许重复元素并维持排序，unordered_set 更偏向快速判重。选择时要看你是更需要顺序语义，还是更看重平均查询效率。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "multiset 删除元素时为什么要留意接口差异？",
+      "有序 set 为什么适合做区间查询？"
+    ],
+    "related_knowledge": [
+      "有序容器",
+      "哈希容器",
+      "判重"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-023.md",
+    "embedding_text": "set、multiset 和 unordered_set 各自适合什么场景？\n\nset\nmultiset\nunordered_set\n\n先给结论：set 适合去重且保持有序，multiset 允许重复元素并维持排序，unordered_set 更偏向快速判重。选择时要看你是更需要顺序语义，还是更看重平均查询效率。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\nmultiset 删除元素时为什么要留意接口差异？\n有序 set 为什么适合做区间查询？"
+  },
+  {
+    "id": "CPP-T-024",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "stl",
+      "technical",
+      "安全遍历",
+      "容器修改",
+      "迭代器失效"
+    ],
+    "question": "STL 里常见的迭代器失效场景有哪些？",
+    "key_points": [
+      "迭代器失效",
+      "容器修改",
+      "安全遍历"
+    ],
+    "answer": "先给结论：不同容器在插入、删除、扩容时，对已有迭代器、引用和指针的影响并不一样。真正实战里最重要的是先知道你用的容器失效规则，再决定遍历中能否边删边改。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 vector 扩容会导致迭代器整体失效？",
+      "list 为什么在这方面相对稳定？"
+    ],
+    "related_knowledge": [
+      "扩容",
+      "删除策略",
+      "容器特性"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-024.md",
+    "embedding_text": "STL 里常见的迭代器失效场景有哪些？\n\n迭代器失效\n容器修改\n安全遍历\n\n先给结论：不同容器在插入、删除、扩容时，对已有迭代器、引用和指针的影响并不一样。真正实战里最重要的是先知道你用的容器失效规则，再决定遍历中能否边删边改。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 vector 扩容会导致迭代器整体失效？\nlist 为什么在这方面相对稳定？"
+  },
+  {
+    "id": "CPP-T-025",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "emplace_back",
+      "push_back",
+      "stl",
+      "technical",
+      "原位构造"
+    ],
+    "question": "emplace_back 和 push_back 有什么区别？",
+    "key_points": [
+      "emplace_back",
+      "push_back",
+      "原位构造"
+    ],
+    "answer": "先给结论：push_back 更像把一个已有对象放进容器，emplace_back 则是把构造参数直接交给容器，在内部原位构造对象。它不一定永远更快，但在避免中间临时对象时确实更有优势。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "什么时候 emplace_back 的收益并不明显？",
+      "为什么错误的参数转发也可能让 emplace 变复杂？"
+    ],
+    "related_knowledge": [
+      "原位构造",
+      "临时对象",
+      "完美转发"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-025.md",
+    "embedding_text": "emplace_back 和 push_back 有什么区别？\n\nemplace_back\npush_back\n原位构造\n\n先给结论：push_back 更像把一个已有对象放进容器，emplace_back 则是把构造参数直接交给容器，在内部原位构造对象。它不一定永远更快，但在避免中间临时对象时确实更有优势。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n什么时候 emplace_back 的收益并不明显？\n为什么错误的参数转发也可能让 emplace 变复杂？"
+  },
+  {
+    "id": "CPP-T-026",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "sort",
+      "stable_sort",
+      "stl",
+      "technical",
+      "稳定性"
+    ],
+    "question": "sort 和 stable_sort 的区别是什么？",
+    "key_points": [
+      "sort",
+      "stable_sort",
+      "稳定性"
+    ],
+    "answer": "先给结论：两者都能排序，但 stable_sort 额外保证相等元素的相对顺序不变，代价通常是更高的空间或实现成本。面试里要能说出‘稳定性是否是业务需求’而不是只背名字。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "什么场景下稳定排序非常关键？",
+      "为什么多关键字排序经常依赖稳定性？"
+    ],
+    "related_knowledge": [
+      "稳定排序",
+      "多关键字排序",
+      "复杂度"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-026.md",
+    "embedding_text": "sort 和 stable_sort 的区别是什么？\n\nsort\nstable_sort\n稳定性\n\n先给结论：两者都能排序，但 stable_sort 额外保证相等元素的相对顺序不变，代价通常是更高的空间或实现成本。面试里要能说出‘稳定性是否是业务需求’而不是只背名字。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n什么场景下稳定排序非常关键？\n为什么多关键字排序经常依赖稳定性？"
+  },
+  {
+    "id": "CPP-T-027",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "lower_bound",
+      "stl",
+      "technical",
+      "upper_bound",
+      "二分查找"
+    ],
+    "question": "lower_bound 和 upper_bound 适合解决什么问题？",
+    "key_points": [
+      "lower_bound",
+      "upper_bound",
+      "二分查找"
+    ],
+    "answer": "先给结论：它们本质是在有序区间里做边界查找：lower_bound 找第一个不小于目标的位置，upper_bound 找第一个大于目标的位置。很多计数、去重、区间统计问题都能借它们快速落地。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么必须先保证区间有序？",
+      "equal_range 和这两个接口是什么关系？"
+    ],
+    "related_knowledge": [
+      "二分边界",
+      "有序区间",
+      "equal_range"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-027.md",
+    "embedding_text": "lower_bound 和 upper_bound 适合解决什么问题？\n\nlower_bound\nupper_bound\n二分查找\n\n先给结论：它们本质是在有序区间里做边界查找：lower_bound 找第一个不小于目标的位置，upper_bound 找第一个大于目标的位置。很多计数、去重、区间统计问题都能借它们快速落地。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么必须先保证区间有序？\nequal_range 和这两个接口是什么关系？"
+  },
+  {
+    "id": "CPP-T-028",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "priority_queue",
+      "stl",
+      "technical",
+      "堆",
+      "比较器"
+    ],
+    "question": "priority_queue 自定义比较器时要注意什么？",
+    "key_points": [
+      "priority_queue",
+      "比较器",
+      "堆"
+    ],
+    "answer": "先给结论：priority_queue 默认是大顶堆，自定义比较器时最容易出错的点是‘比较器语义和你想要的堆顶元素方向相反’。回答时最好配合最大堆、最小堆和 pair 结构举个例子。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么很多人会把比较器方向写反？",
+      "Top K 问题里通常更偏向最小堆还是最大堆？"
+    ],
+    "related_knowledge": [
+      "堆",
+      "比较器",
+      "Top K"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-028.md",
+    "embedding_text": "priority_queue 自定义比较器时要注意什么？\n\npriority_queue\n比较器\n堆\n\n先给结论：priority_queue 默认是大顶堆，自定义比较器时最容易出错的点是‘比较器语义和你想要的堆顶元素方向相反’。回答时最好配合最大堆、最小堆和 pair 结构举个例子。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么很多人会把比较器方向写反？\nTop K 问题里通常更偏向最小堆还是最大堆？"
+  },
+  {
+    "id": "CPP-T-029",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "cpp",
+      "rehash",
+      "stl",
+      "technical",
+      "unordered_map",
+      "哈希冲突"
+    ],
+    "question": "unordered_map 在哈希冲突和 rehash 时会发生什么？",
+    "key_points": [
+      "unordered_map",
+      "哈希冲突",
+      "rehash"
+    ],
+    "answer": "先给结论：unordered_map 平时看起来像 O(1)，但冲突严重时桶内查找会退化。rehash 会重新分桶并迁移元素，这既影响性能，也会影响迭代器稳定性，所以热点路径上要对负载因子和容量预估有概念。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 reserve 能帮助降低 rehash 次数？",
+      "最坏情况下 unordered_map 复杂度会退化成什么？"
+    ],
+    "related_knowledge": [
+      "负载因子",
+      "桶",
+      "容量预估"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-029.md",
+    "embedding_text": "unordered_map 在哈希冲突和 rehash 时会发生什么？\n\nunordered_map\n哈希冲突\nrehash\n\n先给结论：unordered_map 平时看起来像 O(1)，但冲突严重时桶内查找会退化。rehash 会重新分桶并迁移元素，这既影响性能，也会影响迭代器稳定性，所以热点路径上要对负载因子和容量预估有概念。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 reserve 能帮助降低 rehash 次数？\n最坏情况下 unordered_map 复杂度会退化成什么？"
+  },
+  {
+    "id": "CPP-T-030",
+    "role": "cpp",
+    "type": "technical",
+    "topic": "stl",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "allocator",
+      "cpp",
+      "stl",
+      "technical",
+      "内存分配",
+      "定制化"
+    ],
+    "question": "allocator 在 STL 里扮演什么角色？什么时候你会真的关注它？",
+    "key_points": [
+      "allocator",
+      "内存分配",
+      "定制化"
+    ],
+    "answer": "先给结论：allocator 是容器和底层内存获取策略之间的接口层。大多数业务代码不需要自己实现 allocator，但在性能敏感、对象池化、共享内存或特殊内存区域场景下，它会直接影响系统行为。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。",
+    "follow_ups": [
+      "为什么 polymorphic allocator 在某些场景更实用？",
+      "自定义 allocator 时最容易踩哪些坑？"
+    ],
+    "related_knowledge": [
+      "对象池",
+      "pmr",
+      "内存资源"
+    ],
+    "original_md_path": "question_bank/cpp/01_technical/stl/CPP-T-030.md",
+    "embedding_text": "allocator 在 STL 里扮演什么角色？什么时候你会真的关注它？\n\nallocator\n内存分配\n定制化\n\n先给结论：allocator 是容器和底层内存获取策略之间的接口层。大多数业务代码不需要自己实现 allocator，但在性能敏感、对象池化、共享内存或特殊内存区域场景下，它会直接影响系统行为。\n\n面试里比较稳的回答方式，是先讲清概念边界，再补充底层机制、常见场景和易错点。这样既能体现你理解这项 C++ 语言或系统能力本身，也能说明你知道它在真实工程里为什么重要。\n\n为什么 polymorphic allocator 在某些场景更实用？\n自定义 allocator 时最容易踩哪些坑？"
+  }
+]

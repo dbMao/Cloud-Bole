@@ -1,0 +1,266 @@
+[
+  {
+    "id": "PHP-T-067",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "easy",
+    "source": "ai_generated",
+    "tags": [
+      "bytecode",
+      "opcache",
+      "performance",
+      "php",
+      "technical"
+    ],
+    "question": "OPcache 在 PHP 项目里主要解决什么问题？",
+    "key_points": [
+      "字节码缓存",
+      "请求性能",
+      "部署注意点"
+    ],
+    "answer": "先讲结论：OPcache 会把 PHP 脚本编译后的字节码缓存起来，避免每次请求都重复做解析和编译，从而降低 CPU 开销。\n\n在工程里，这对访问频繁、文件数量多的 PHP 应用很有价值，通常也是线上环境的基础优化项。\n\n容易踩坑的是 但它不是所有性能问题的答案，遇到慢 SQL、慢依赖或业务逻辑热点时，根因仍在别处。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么开启 OPcache 后发布流程要考虑缓存刷新？",
+      "CLI 场景会不会也受 OPcache 影响？"
+    ],
+    "related_knowledge": [
+      "OPcache",
+      "字节码缓存",
+      "部署刷新"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-067.md",
+    "embedding_text": "OPcache 在 PHP 项目里主要解决什么问题？\n\n字节码缓存\n请求性能\n部署注意点\n\n先讲结论：OPcache 会把 PHP 脚本编译后的字节码缓存起来，避免每次请求都重复做解析和编译，从而降低 CPU 开销。\n\n在工程里，这对访问频繁、文件数量多的 PHP 应用很有价值，通常也是线上环境的基础优化项。\n\n容易踩坑的是 但它不是所有性能问题的答案，遇到慢 SQL、慢依赖或业务逻辑热点时，根因仍在别处。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么开启 OPcache 后发布流程要考虑缓存刷新？\nCLI 场景会不会也受 OPcache 影响？"
+  },
+  {
+    "id": "PHP-T-068",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "performance",
+      "php",
+      "php_fpm",
+      "technical",
+      "tuning"
+    ],
+    "question": "PHP-FPM 的 worker 数量和进程模型为什么会影响接口性能？",
+    "key_points": [
+      "进程池模型",
+      "并发承载",
+      "资源配置"
+    ],
+    "answer": "先讲结论：PHP-FPM 通过 worker 进程处理请求，worker 太少会导致排队，太多又会挤占 CPU 和内存，所以参数配置会直接影响吞吐和延迟。\n\n在工程里，调优时不能只看 QPS，还要结合单请求内存、CPU 使用率、队列等待、慢日志和上下游依赖情况。\n\n容易踩坑的是 很多线上抖动并不是代码突然变差，而是 FPM 参数和真实流量模型不匹配。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "`pm.max_children` 为什么不能盲目调大？",
+      "慢日志在 FPM 调优里有什么帮助？"
+    ],
+    "related_knowledge": [
+      "PHP-FPM",
+      "进程池",
+      "慢日志"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-068.md",
+    "embedding_text": "PHP-FPM 的 worker 数量和进程模型为什么会影响接口性能？\n\n进程池模型\n并发承载\n资源配置\n\n先讲结论：PHP-FPM 通过 worker 进程处理请求，worker 太少会导致排队，太多又会挤占 CPU 和内存，所以参数配置会直接影响吞吐和延迟。\n\n在工程里，调优时不能只看 QPS，还要结合单请求内存、CPU 使用率、队列等待、慢日志和上下游依赖情况。\n\n容易踩坑的是 很多线上抖动并不是代码突然变差，而是 FPM 参数和真实流量模型不匹配。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n`pm.max_children` 为什么不能盲目调大？\n慢日志在 FPM 调优里有什么帮助？"
+  },
+  {
+    "id": "PHP-T-069",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "n_plus_one",
+      "orm_perf",
+      "performance",
+      "php",
+      "technical"
+    ],
+    "question": "什么是 N+1 查询问题？在 PHP 框架项目里通常怎么识别和优化？",
+    "key_points": [
+      "ORM 性能问题",
+      "关联查询",
+      "批量加载"
+    ],
+    "answer": "先讲结论：N+1 指的是先查一次主数据，再针对每条结果分别查一次关联数据，导致 SQL 数量随结果集线性增长。\n\n在工程里，这在 ORM 场景很常见，比如列表页渲染订单时再逐个取用户、商品或状态信息。优化通常会用预加载、批量查询、缓存或重写查询结构。\n\n容易踩坑的是 如果接口功能看起来很简单却数据库压力很大，N+1 往往是首批怀疑对象之一。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "预加载为什么能解决很多 N+1？",
+      "什么时候预加载又可能查得太多？"
+    ],
+    "related_knowledge": [
+      "N+1",
+      "预加载",
+      "ORM 优化"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-069.md",
+    "embedding_text": "什么是 N+1 查询问题？在 PHP 框架项目里通常怎么识别和优化？\n\nORM 性能问题\n关联查询\n批量加载\n\n先讲结论：N+1 指的是先查一次主数据，再针对每条结果分别查一次关联数据，导致 SQL 数量随结果集线性增长。\n\n在工程里，这在 ORM 场景很常见，比如列表页渲染订单时再逐个取用户、商品或状态信息。优化通常会用预加载、批量查询、缓存或重写查询结构。\n\n容易踩坑的是 如果接口功能看起来很简单却数据库压力很大，N+1 往往是首批怀疑对象之一。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n预加载为什么能解决很多 N+1？\n什么时候预加载又可能查得太多？"
+  },
+  {
+    "id": "PHP-T-070",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "batch",
+      "cursor",
+      "performance",
+      "php",
+      "technical"
+    ],
+    "question": "处理大批量数据时，为什么很多 PHP 项目会用 `chunk`、`cursor` 或分批处理？",
+    "key_points": [
+      "内存控制",
+      "批处理",
+      "长任务稳定性"
+    ],
+    "answer": "先讲结论：一次性把大量数据全读进内存，往往会让 PHP 进程内存飙升，甚至把 worker 拖死。分批处理和游标式遍历可以把内存和单次处理成本控制在更稳的范围内。\n\n在工程里，这在数据修复、导出、离线统计和批量通知等任务里非常常见。\n\n容易踩坑的是 不过分批也不是万能的，还要考虑排序稳定性、主键游标、重复处理和断点续跑。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "`chunk` 和 `chunkById` 适用场景有什么不同？",
+      "为什么导出任务通常不适合一次性把全量结果集读出来？"
+    ],
+    "related_knowledge": [
+      "chunk",
+      "cursor",
+      "批处理"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-070.md",
+    "embedding_text": "处理大批量数据时，为什么很多 PHP 项目会用 `chunk`、`cursor` 或分批处理？\n\n内存控制\n批处理\n长任务稳定性\n\n先讲结论：一次性把大量数据全读进内存，往往会让 PHP 进程内存飙升，甚至把 worker 拖死。分批处理和游标式遍历可以把内存和单次处理成本控制在更稳的范围内。\n\n在工程里，这在数据修复、导出、离线统计和批量通知等任务里非常常见。\n\n容易踩坑的是 不过分批也不是万能的，还要考虑排序稳定性、主键游标、重复处理和断点续跑。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n`chunk` 和 `chunkById` 适用场景有什么不同？\n为什么导出任务通常不适合一次性把全量结果集读出来？"
+  },
+  {
+    "id": "PHP-T-071",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "medium",
+    "source": "ai_generated",
+    "tags": [
+      "cache",
+      "multi_level",
+      "performance",
+      "php",
+      "technical"
+    ],
+    "question": "接口性能优化时，什么时候应该上本地缓存，什么时候应该上 Redis 这类分布式缓存？",
+    "key_points": [
+      "缓存层次设计",
+      "一致性与命中率",
+      "多节点协同"
+    ],
+    "answer": "先讲结论：本地缓存延迟更低、实现更简单，适合配置、字典、热点只读数据；分布式缓存更适合多节点共享、需要统一失效和容量更大的场景。\n\n在工程里，选型时要同时看数据变更频率、节点数量、命中率和一致性要求，而不是默认“缓存就上 Redis”。\n\n容易踩坑的是 如果把强一致业务状态直接塞进多层缓存却不设计失效策略，很容易引入新的复杂问题。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "本地缓存为什么在多实例场景里容易不一致？",
+      "哪些数据更适合只做短期本地缓存？"
+    ],
+    "related_knowledge": [
+      "本地缓存",
+      "分布式缓存",
+      "缓存一致性"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-071.md",
+    "embedding_text": "接口性能优化时，什么时候应该上本地缓存，什么时候应该上 Redis 这类分布式缓存？\n\n缓存层次设计\n一致性与命中率\n多节点协同\n\n先讲结论：本地缓存延迟更低、实现更简单，适合配置、字典、热点只读数据；分布式缓存更适合多节点共享、需要统一失效和容量更大的场景。\n\n在工程里，选型时要同时看数据变更频率、节点数量、命中率和一致性要求，而不是默认“缓存就上 Redis”。\n\n容易踩坑的是 如果把强一致业务状态直接塞进多层缓存却不设计失效策略，很容易引入新的复杂问题。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n本地缓存为什么在多实例场景里容易不一致？\n哪些数据更适合只做短期本地缓存？"
+  },
+  {
+    "id": "PHP-T-072",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "long_worker",
+      "memory_leak",
+      "performance",
+      "php",
+      "technical"
+    ],
+    "question": "为什么长生命周期的 PHP worker 更容易暴露内存泄漏和状态污染问题？",
+    "key_points": [
+      "长驻进程风险",
+      "对象残留",
+      "资源释放"
+    ],
+    "answer": "先讲结论：传统 FPM 请求结束后很多状态会被回收，而长生命周期 worker 会持续处理任务，任何未释放对象、静态状态和连接残留都会慢慢累积。\n\n在工程里，这就是为什么消费者、Swoole、队列 worker 更需要关注对象生命周期、循环引用、缓存堆积和第三方 SDK 状态。\n\n容易踩坑的是 很多问题不会在压测前几分钟就出现，而是跑几个小时后才暴露，这也是排查难点。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么长驻 worker 更需要定期重启和监控内存曲线？",
+      "哪些代码写法最容易造成状态污染？"
+    ],
+    "related_knowledge": [
+      "长驻进程",
+      "内存泄漏",
+      "状态污染"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-072.md",
+    "embedding_text": "为什么长生命周期的 PHP worker 更容易暴露内存泄漏和状态污染问题？\n\n长驻进程风险\n对象残留\n资源释放\n\n先讲结论：传统 FPM 请求结束后很多状态会被回收，而长生命周期 worker 会持续处理任务，任何未释放对象、静态状态和连接残留都会慢慢累积。\n\n在工程里，这就是为什么消费者、Swoole、队列 worker 更需要关注对象生命周期、循环引用、缓存堆积和第三方 SDK 状态。\n\n容易踩坑的是 很多问题不会在压测前几分钟就出现，而是跑几个小时后才暴露，这也是排查难点。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么长驻 worker 更需要定期重启和监控内存曲线？\n哪些代码写法最容易造成状态污染？"
+  },
+  {
+    "id": "PHP-T-073",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "async_perf",
+      "performance",
+      "php",
+      "queue",
+      "technical"
+    ],
+    "question": "为什么消息队列和异步化能提升系统吞吐，但又不能无脑上？",
+    "key_points": [
+      "削峰解耦",
+      "异步边界",
+      "一致性成本"
+    ],
+    "answer": "先讲结论：异步化的价值在于把主链路里的重操作拆出去，减轻同步等待和瞬时峰值压力，所以吞吐会更稳。\n\n在工程里，但一旦引入队列，也会带来消息丢失、重复消费、顺序性、补偿和可观测性问题，因此要先明确什么操作真的适合异步。\n\n容易踩坑的是 如果核心强一致流程都被随意丢进队列，问题不会变少，只会更难排查。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "什么业务动作适合异步，什么不适合？",
+      "为什么消息队列通常要配合幂等设计？"
+    ],
+    "related_knowledge": [
+      "消息队列",
+      "异步削峰",
+      "幂等消费"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-073.md",
+    "embedding_text": "为什么消息队列和异步化能提升系统吞吐，但又不能无脑上？\n\n削峰解耦\n异步边界\n一致性成本\n\n先讲结论：异步化的价值在于把主链路里的重操作拆出去，减轻同步等待和瞬时峰值压力，所以吞吐会更稳。\n\n在工程里，但一旦引入队列，也会带来消息丢失、重复消费、顺序性、补偿和可观测性问题，因此要先明确什么操作真的适合异步。\n\n容易踩坑的是 如果核心强一致流程都被随意丢进队列，问题不会变少，只会更难排查。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n什么业务动作适合异步，什么不适合？\n为什么消息队列通常要配合幂等设计？"
+  },
+  {
+    "id": "PHP-T-074",
+    "role": "php",
+    "type": "technical",
+    "topic": "performance",
+    "difficulty": "hard",
+    "source": "ai_generated",
+    "tags": [
+      "methodology",
+      "performance",
+      "php",
+      "profiling",
+      "technical"
+    ],
+    "question": "如果一个 PHP 接口变慢了，你会按什么思路做性能优化，而不是直接拍脑袋改代码？",
+    "key_points": [
+      "性能分析方法论",
+      "指标分层",
+      "验证闭环"
+    ],
+    "answer": "先讲结论：我会先确认问题边界：是所有接口都慢、某个接口慢，还是某个时间段慢；再看监控和链路数据，区分瓶颈主要在 Nginx、PHP-FPM、应用代码、Redis、MySQL 还是下游服务。\n\n在工程里，只有先定位热点，后面的优化动作才有意义。否则很容易在错误方向上花大量时间。\n\n容易踩坑的是 优化完成后还要通过压测和线上指标验证收益，避免出现“局部看起来更快，整体反而更不稳”的情况。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。",
+    "follow_ups": [
+      "为什么性能优化要先看指标而不是先猜框架？",
+      "压测和线上验证各自解决什么问题？"
+    ],
+    "related_knowledge": [
+      "Profiling",
+      "链路分析",
+      "压测验证"
+    ],
+    "original_md_path": "question_bank/php/01_technical/performance/PHP-T-074.md",
+    "embedding_text": "如果一个 PHP 接口变慢了，你会按什么思路做性能优化，而不是直接拍脑袋改代码？\n\n性能分析方法论\n指标分层\n验证闭环\n\n先讲结论：我会先确认问题边界：是所有接口都慢、某个接口慢，还是某个时间段慢；再看监控和链路数据，区分瓶颈主要在 Nginx、PHP-FPM、应用代码、Redis、MySQL 还是下游服务。\n\n在工程里，只有先定位热点，后面的优化动作才有意义。否则很容易在错误方向上花大量时间。\n\n容易踩坑的是 优化完成后还要通过压测和线上指标验证收益，避免出现“局部看起来更快，整体反而更不稳”的情况。。面试里如果能把风险、治理方式和业务影响连起来讲，会更有说服力。\n\n为什么性能优化要先看指标而不是先猜框架？\n压测和线上验证各自解决什么问题？"
+  }
+]
