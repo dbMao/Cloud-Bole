@@ -12,3 +12,9 @@ frontend/.vite/
 .DS_Store
 Thumbs.db
 legacy_rag_archive/data/gold_chroma_db/**
+# 数据库
+*.sqlite3
+*.sqlite
+# Chroma / RAG 本地数据
+legacy_rag_archive/data/gold_chroma_db/
+legacy_rag_archive/data/interview_demo.sqlite3
